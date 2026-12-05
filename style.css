@@ -218,7 +218,14 @@ h3 { text-wrap: balance; }
 .foot-wm span { font: 800 clamp(40px, 4vw, 54px)/1 var(--display); letter-spacing: -.02em; }
 .foot-brand { grid-area: brand; }
 .foot-cols { grid-area: links; display: block; }
-.site-foot .foot-cols ul { grid-template-columns: 1fr; gap: 12px; }
+.site-foot .foot-cols ul { display: flex; flex-wrap: nowrap; gap: 0; }
+.site-foot .foot-cols li { display: flex; align-items: center; white-space: nowrap; }
+.site-foot .foot-cols li + li::before { content: ""; width: 4px; height: 4px; margin: 0 14px; border-radius: 50%; background: rgba(11, 59, 55, .45); }
+.foot-cols .foot-col a { font-size: 16px; }
+@media (max-width: 560px) {
+  .site-foot .foot-cols li + li::before { margin: 0 8px; }
+  .foot-cols .foot-col a { font-size: min(14px, 3.6vw); }
+}
 .foot-write { grid-area: write; }
 .site-foot h2 { margin: 0 0 14px; font: 700 15px/1.2 var(--display); letter-spacing: 0; color: var(--teal); }
 .site-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -1332,3 +1339,12 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
   .jr-end { margin-top: 48px; justify-content: center; font-size: 26px; }
 }
 
+/* Help: then the four links, all on one line */
+.foot-cols .foot-col { display: flex; align-items: center; flex-wrap: nowrap; }
+.foot-cols .foot-col h2 { margin: 0 12px 0 0; font-size: 16px; white-space: nowrap; }
+.foot-cols .foot-col h2::after { content: ":"; }
+@media (max-width: 560px) {
+  .foot-cols .foot-col h2 { margin-right: 8px; font-size: min(14px, 3.4vw); }
+  .foot-cols .foot-col a { font-size: min(14px, 3.4vw); }
+  .site-foot .foot-cols li + li::before { margin: 0 6px; }
+}
