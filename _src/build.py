@@ -188,7 +188,7 @@ def social_links():
     if not items:
         return ""
     return '<div class="foot-social">' + "".join(
-        f'<a href="{url}" target="_blank" rel="noopener me">{svg}<span>{name}</span><small>{handle}</small></a>'
+        f'<a class="soc-{name.lower()}" href="{url}" target="_blank" rel="noopener me">{svg}<span>{name}</span><small>{handle}</small></a>'
         for url, svg, name, handle in items) + "</div>"
 
 
@@ -197,30 +197,22 @@ UP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-
 
 def footer(on_home=False):
     """Footer on every page, on marigold (the page opens and closes in the same yellow): the logo and
-    a hand-lettered মনমেলা, two link groups, a dark card to write to us, the social buttons, then
-    Back to top and the copyright line. The section links only scroll on the home page; elsewhere
-    they open the home page there."""
-    home = "" if on_home else "./"
+    name, the Help links, a dark card to write to us, the Instagram / Facebook buttons in their own
+    colours, then Back to top and the copyright line. (The section links live in the header.)"""
 
     def group(title_en, title_bn, items):
         lis = "".join(f'<li><a href="{href}">{both(en, bn)}</a></li>' for href, en, bn in items)
         return f'<div class="foot-col"><h2>{both(title_en, title_bn)}</h2><ul>{lis}</ul></div>'
 
-    explore = group("Explore", "ঘুরে দেখুন", [
-        (f"{home}#how", "How it works", "কীভাবে কাজ করে"), (f"{home}#adda-h", "Adda Tables", "আড্ডা টেবিল"),
-        (f"{home}#safe", "Safety", "নিরাপত্তা"), (f"{home}#qa", "Questions", "প্রশ্ন"),
-        ("join.html", "Join us", "যুক্ত হোন")])
     help_ = group("Help", "সাহায্য", [
         ("terms.html", "Terms", "শর্তাবলি"), ("privacy.html", "Privacy", "প্রাইভেসি"),
         ("child-safety.html", "Child safety", "শিশু সুরক্ষা"), ("delete-account.html", "Delete account", "অ্যাকাউন্ট মুছুন")])
     return f"""<footer class="site-foot">
   <div class="foot-inner">
     <div class="foot-brand">
-      <a class="foot-wm" href="./" aria-label="Mon Mela">{LOGO}<span lang="bn">মনমেলা</span></a>
-      <p>{both("Friends who think like you, across West Bengal.", "মনের মতো বন্ধু, সারা পশ্চিমবঙ্গে।")}</p>
+      <a class="foot-wm" href="./">{LOGO}<span lang="en">Mon Mela</span></a>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      {explore}
       {help_}
     </nav>
     <div class="foot-write">
@@ -845,7 +837,6 @@ def home():
 
   {story_section()}
 
-{home_match()}
 
   <section class="adda" aria-labelledby="adda-h">
     <div class="adda-text">
