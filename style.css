@@ -1325,14 +1325,19 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
 .jr-end { display: flex; align-items: center; gap: 14px; margin: 4px 0 0; font: 700 22px/1.2 var(--display); color: var(--dusk); }
 .jr-cup { flex: none; font-style: normal; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--marigold-soft); font-size: 22px; }
 
-/* wide screens: the path runs across, three stops side by side */
+/* wide screens: centred; the path runs across, three stops side by side, each centred in its column */
 @media (min-width: 900px) {
-  .jr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 52px; }
-  .jr::before { content: ""; position: absolute; left: 24px; right: calc((100% - 80px) / 3 - 24px); top: 23px; border-top: 3px dashed rgba(15, 118, 110, .45); }
-  .jr li { grid-template-columns: 1fr; gap: 18px; padding: 0; }
+  .home .how-jr h2, .jr-sub { text-align: center; margin-left: auto; margin-right: auto; }
+  .jr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1100px; margin: 56px auto 0; }
+  .jr::before {
+    content: ""; position: absolute; top: 23px; left: calc((100% - 80px) / 6); right: calc((100% - 80px) / 6);
+    border-top: 3px dashed rgba(15, 118, 110, .45);
+  }
+  .jr li { grid-template-columns: 1fr; justify-items: center; gap: 18px; padding: 0; text-align: center; }
   .jr li::after { display: none; }
   .jr-text h3 { margin-top: 0; font-size: 24px; }
-  .jr-shot { width: min(190px, 62%); margin-top: 4px; }
-  .jr-end { margin-top: 44px; justify-content: center; font-size: 26px; }
+  .jr-text p { max-width: 22em; margin-left: auto; margin-right: auto; }
+  .jr-shot { width: min(200px, 62%); margin-top: 6px; }
+  .jr-end { margin-top: 48px; justify-content: center; font-size: 26px; }
 }
 
