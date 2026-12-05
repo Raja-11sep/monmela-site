@@ -196,9 +196,10 @@ UP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-
 
 
 def footer(on_home=False):
-    """Footer on every page: alpana border, brand and Download, three link groups, then the closing
-    scene (mela lights over a huge, fading মনমেলা) and the copyright line with Back to top.
-    The section links only scroll on the home page; elsewhere they open the home page there."""
+    """Footer on every page, on marigold (the page opens and closes in the same yellow): the logo and
+    a hand-lettered মনমেলা, two link groups, a dark card to write to us, the social buttons, then
+    Back to top and the copyright line. The section links only scroll on the home page; elsewhere
+    they open the home page there."""
     home = "" if on_home else "./"
 
     def group(title_en, title_bn, items):
@@ -215,24 +216,25 @@ def footer(on_home=False):
     return f"""<footer class="site-foot">
   <div class="foot-inner">
     <div class="foot-brand">
-      <a class="brand" href="./">{LOGO}{both("Mon Mela", "মনমেলা")}</a>
+      <a class="foot-wm" href="./" aria-label="Mon Mela">{LOGO}<span lang="bn">মনমেলা</span></a>
       <p>{both("Friends who think like you, across West Bengal.", "মনের মতো বন্ধু, সারা পশ্চিমবঙ্গে।")}</p>
-      {get_app_button("foot-get")}
     </div>
     <nav class="foot-cols" aria-label="Footer">
       {explore}
       {help_}
-      <div class="foot-col foot-write">
+    </nav>
+    <div class="foot-write">
+      <div class="foot-card">
         <h2>{both("Write to us", "আমাদের লিখুন")}</h2>
         <a class="foot-mail" href="mailto:{EMAIL}">{EMAIL}</a>
         <p>{both("Grievance Officer: Dhritisha Palmal", "অভিযোগ আধিকারিক: Dhritisha Palmal")}</p>
-        {social_links()}
       </div>
-    </nav>
+      {social_links()}
+    </div>
   </div>
   <div class="foot-base">
-    <p>{both("© 2026 Mon Mela. Made in West Bengal.", "© ২০২৬ মনমেলা। পশ্চিমবঙ্গে তৈরি।")}</p>
     <a class="foot-up" href="#">{UP_ICON}<span>{both("Back to top", "ওপরে যান")}</span></a>
+    <p>{both("© 2026 Mon Mela · Made in West Bengal", "© ২০২৬ মনমেলা · পশ্চিমবঙ্গে তৈরি")}</p>
   </div>
 </footer>
 {music_player()}"""
