@@ -655,19 +655,28 @@ def home_hero_marigold():
 
 
 def home_how_steps():
-    """How it works as three bordered step cards (goes with the marigold hero)."""
+    """How it works as a journey: a dashed path with numbered stops, a small app screen beside each,
+    ending in "Then, adda." (cream section between the yellow hero and the green story)."""
     steps = [
-        ("Make your profile", "প্রোফাইল বানান", "Add a photo and verify it with a live selfie.",
-         "ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।"),
-        ("Get daily picks", "রোজ নতুন মানুষ", "People near you, with what you have in common.",
-         "আপনার কাছের মানুষ, সঙ্গে কোথায় কোথায় মিল।"),
-        ("Wave and meet", "হাত নাড়ুন, দেখা করুন", "The chat opens when both say yes. Then, adda.",
-         "দুজনেই রাজি হলে চ্যাট খোলে। তারপর আড্ডা।"),
+        ("app-verify", "Make your profile", "প্রোফাইল বানান",
+         "Add a photo and verify it with a live selfie.", "ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।",
+         "Day 1 · 2 minutes", "প্রথম দিন · ২ মিনিট"),
+        ("app-picks", "Get daily picks", "রোজ নতুন মানুষ",
+         "People near you, with what you have in common.", "আপনার কাছের মানুষ, সঙ্গে কোথায় কোথায় মিল।",
+         "Every morning", "রোজ সকালে"),
+        ("app-chats", "Wave and chat", "হাত নাড়ুন, চ্যাট করুন",
+         "The chat opens only when both say yes.", "দুজনেই রাজি হলে তবেই চ্যাট খোলে।",
+         "When you're both ready", "যখন দুজনেই তৈরি"),
     ]
-    lis = "".join(f"<li><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></li>" for t_en, t_bn, d_en, d_bn in steps)
-    return f"""<section class="how-mg" id="how" aria-labelledby="how-h">
-    <h2 id="how-h">{both("Three steps to your first adda", "প্রথম আড্ডা, তিন ধাপে")}</h2>
-    <ol>{lis}</ol>
+    lis = "".join(
+        f"""<li><div class="jr-text"><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p><small>{both(w_en, w_bn)}</small></div>
+        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="1520" loading="lazy"></div></li>"""
+        for img, t_en, t_bn, d_en, d_bn, w_en, w_bn in steps)
+    return f"""<section class="how-jr" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">{both("Your first adda, in three steps", "প্রথম আড্ডা, তিন ধাপে")}</h2>
+    <p class="jr-sub">{both("This is the whole journey. No swiping, no endless chatting.", "পুরো পথটা এটুকুই। সোয়াইপ নেই, অন্তহীন চ্যাটও নেই।")}</p>
+    <ol class="jr">{lis}</ol>
+    <p class="jr-end"><i class="jr-cup" aria-hidden="true">☕</i>{both("Then, adda.", "তারপর, আড্ডা।")}</p>
   </section>"""
 
 

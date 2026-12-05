@@ -1302,16 +1302,37 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
   .mg-phone { width: min(280px, 68%); }
 }
 
-.home .how-mg { background: var(--paper); }
-.home .how-mg h2 { color: var(--dusk); font-size: clamp(30px, 3.6vw, 48px); }
-.how-mg ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: mg; }
-.how-mg li {
-  counter-increment: mg; padding: 28px; border-radius: 24px; background: #fff;
-  border: 2px solid var(--dusk); box-shadow: 6px 6px 0 var(--dusk);
+/* How it works: a journey on cream (dashed path, numbered stops, an app screen beside each step) */
+.home .how-jr {
+  background: radial-gradient(circle at 100% 0, rgba(245, 176, 35, .28), transparent 45%), var(--paper); color: var(--dusk);
 }
-.how-mg li::before {
-  content: counter(mg); display: block; font: 800 40px/1 var(--display); color: var(--marigold); -webkit-text-stroke: 1.5px var(--dusk);
+.home .how-jr h2 { color: var(--dusk); font-size: clamp(32px, 3.8vw, 52px); }
+.jr-sub { margin: 10px 0 0; max-width: 34em; color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); }
+.jr { position: relative; margin: 40px 0 0; padding: 0; list-style: none; counter-reset: jr; }
+.jr li { counter-increment: jr; position: relative; display: grid; grid-template-columns: 48px 1fr 96px; gap: 12px; align-items: start; padding-bottom: 30px; }
+.jr li::before {
+  content: counter(jr); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--dusk); color: var(--marigold-soft); font: 800 24px/1 var(--display); box-shadow: 0 0 0 6px var(--paper);
+  position: relative; z-index: 1;
 }
-.how-mg h3 { margin: 14px 0 6px; font: 700 24px/1.2 var(--display); color: var(--dusk); }
-.how-mg p { margin: 0; color: var(--muted); font-size: 17px; }
-@media (max-width: 760px) { .how-mg ol { grid-template-columns: 1fr; } }
+.jr li::after { content: ""; position: absolute; left: 23px; top: 54px; bottom: 6px; border-left: 3px dashed rgba(15, 118, 110, .45); }
+.jr-text h3 { margin: 8px 0 0; font: 700 20px/1.2 var(--display); color: var(--dusk); }
+.jr-text p { margin: 4px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.jr-text small { display: inline-block; margin-top: 8px; color: var(--teal); font-weight: 600; font-size: 14px; }
+.jr-shot { padding: 4px; border-radius: 16px; background: #111; transform: rotate(4deg); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .45); }
+.jr li:nth-child(2) .jr-shot { transform: rotate(-3deg); }
+.jr-shot img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.jr-end { display: flex; align-items: center; gap: 14px; margin: 4px 0 0; font: 700 22px/1.2 var(--display); color: var(--dusk); }
+.jr-cup { flex: none; font-style: normal; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--marigold-soft); font-size: 22px; }
+
+/* wide screens: the path runs across, three stops side by side */
+@media (min-width: 900px) {
+  .jr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 52px; }
+  .jr::before { content: ""; position: absolute; left: 24px; right: calc((100% - 80px) / 3 - 24px); top: 23px; border-top: 3px dashed rgba(15, 118, 110, .45); }
+  .jr li { grid-template-columns: 1fr; gap: 18px; padding: 0; }
+  .jr li::after { display: none; }
+  .jr-text h3 { margin-top: 0; font-size: 24px; }
+  .jr-shot { width: min(190px, 62%); margin-top: 4px; }
+  .jr-end { margin-top: 44px; justify-content: center; font-size: 26px; }
+}
+
