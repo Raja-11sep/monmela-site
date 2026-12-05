@@ -1241,3 +1241,77 @@ html[data-lang="bn"] .how-l li::before { content: counter(hs, bengali); }
 
 .foot-inner { padding-top: clamp(48px, 6vw, 72px); }
 .foot-base { border-top: 1px solid rgba(255, 246, 229, .12); }
+
+/* ---------- marigold home (Dec 2026): same look as the Play Store screenshots */
+.home-mg .top { background: #FFC64A; }
+.home-mg .top.scrolled { background: transparent; }
+.home-mg .top-inner { background: rgba(11, 59, 55, .96); }
+.btn-dark { background: var(--dusk); color: var(--on-dusk); }
+.btn-dark:hover { background: var(--teal-deep); color: #fff; }
+
+.home .hero-mg {
+  padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(56px, 7vw, 96px); overflow: clip;
+  background: radial-gradient(circle at 75% 42%, #FFE08A 0, #FFC64A 45%, var(--marigold) 100%); color: var(--dusk);
+}
+.hero-mg-inner { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+
+/* heading: the boxed, tilted word, then a smaller second line (same two lines on phones) */
+.hero-mg h1 {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .2em; margin: 18px 0 22px;
+  color: var(--dusk); font: 800 clamp(48px, 7vw, 96px)/.95 var(--display); letter-spacing: -.02em;
+}
+.mg-word {
+  display: inline-block; padding: .02em .32em .1em; border-radius: .22em;
+  background: var(--dusk); color: var(--marigold-soft); transform: rotate(-3deg); transform-origin: left bottom;
+  box-shadow: 0 14px 30px -12px rgba(11, 59, 55, .55);
+}
+.mg-rest { display: block; white-space: nowrap; font-size: .62em; line-height: 1.05; }
+html[data-lang="bn"] .hero-mg h1 { gap: .32em; margin-bottom: 34px; font-size: clamp(42px, 5.6vw, 80px); line-height: 1.12; letter-spacing: 0; }
+html[data-lang="bn"] .mg-word { padding: 0 .3em .06em; line-height: 1.3; }
+html[data-lang="bn"] .mg-rest { line-height: 1.45; }
+.hero-mg h1 [lang="bn"] { line-height: inherit; }
+
+.mg-lede { margin: 0; max-width: 30em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.mg-lede [lang="bn"] { line-height: 1.5; }
+.mg-actions { margin-top: 32px; }
+.mg-play { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 470px; padding: 20px 28px; font-size: 21px; }
+.mg-play .play-icon { width: 28px; height: 28px; flex: none; }
+.mg-ticks { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 28px 0 0; padding: 0; list-style: none; font-weight: 600; }
+.mg-ticks li { display: flex; align-items: center; gap: 8px; }
+.mg-ticks li::before {
+  content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--teal); color: #fff; font-size: 12px;
+}
+
+.hero-mg-art { margin: 0; display: grid; place-items: center; }
+.mg-phone {
+  width: min(330px, 70%); padding: 10px; border-radius: 38px; background: #111;
+  transform: rotate(3deg); box-shadow: 0 30px 60px rgba(0, 0, 0, .28);
+}
+.mg-phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+
+@media (max-width: 900px) {
+  .hero-mg-inner { grid-template-columns: 1fr; }
+  .hero-mg-text { text-align: center; }
+  .hero-mg h1 { align-items: center; font-size: min(96px, 19vw); }
+  .mg-word { transform-origin: center; }
+  .mg-rest { font-size: min(.62em, 9.4vw); }
+  .mg-lede, .mg-play { margin-left: auto; margin-right: auto; }
+  .mg-ticks { justify-content: center; }
+  .hero-mg-art { margin-top: 16px; }
+  .mg-phone { width: min(280px, 68%); }
+}
+
+.home .how-mg { background: var(--paper); }
+.home .how-mg h2 { color: var(--dusk); font-size: clamp(30px, 3.6vw, 48px); }
+.how-mg ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: mg; }
+.how-mg li {
+  counter-increment: mg; padding: 28px; border-radius: 24px; background: #fff;
+  border: 2px solid var(--dusk); box-shadow: 6px 6px 0 var(--dusk);
+}
+.how-mg li::before {
+  content: counter(mg); display: block; font: 800 40px/1 var(--display); color: var(--marigold); -webkit-text-stroke: 1.5px var(--dusk);
+}
+.how-mg h3 { margin: 14px 0 6px; font: 700 24px/1.2 var(--display); color: var(--dusk); }
+.how-mg p { margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 760px) { .how-mg ol { grid-template-columns: 1fr; } }

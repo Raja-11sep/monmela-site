@@ -28,12 +28,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=97ba9550">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/anek-bangla-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=33582ff3">
+<link rel="stylesheet" href="style.css?v=b67e66da">
 <script src="site.js?v=0142f06d"></script>
 <script src="music.js?v=c5ed64b2" defer></script>
 <script src="story.js?v=9dbe66ba" defer></script><script src="motion.js?v=42ac7a38" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monmela.in/#org", "name": "Mon Mela", "alternateName": "মনমেলা", "url": "https://monmela.in/", "logo": "https://monmela.in/icon-512.png", "email": "monmela.team@gmail.com", "areaServed": "West Bengal, India", "sameAs": ["https://www.instagram.com/monmela.in/", "https://www.facebook.com/profile.php?id=61596312788249"]}, {"@type": "WebSite", "@id": "https://monmela.in/#website", "name": "Mon Mela", "alternateName": "মনমেলা", "url": "https://monmela.in/", "inLanguage": ["en", "bn"], "publisher": {"@id": "https://monmela.in/#org"}}, {"@type": "MobileApplication", "name": "Mon Mela", "alternateName": "মনমেলা", "operatingSystem": "Android", "applicationCategory": "SocialNetworkingApplication", "description": "Mon Mela (মনমেলা) is a free Bengali friendship app for Kolkata and West Bengal. Find friends nearby who love what you love, and join adda meetups. Not a dating app.", "url": "https://monmela.in/", "downloadUrl": "https://monmela.in/download", "inLanguage": ["bn", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://monmela.in/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Mon Mela a dating app?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's for friendship: adda, study partners, travel buddies, people to go pandal hopping with."}}, {"@type": "Question", "name": "What are Adda Tables?", "acceptedAnswer": {"@type": "Answer", "text": "Small group meetups of 3 to 6 people at a café, phuchka stall, park or College Street. A photo-verified member hosts, you ask for a seat, and the host says yes. The exact spot and the group chat open only for the people at the table, and women can host women-only addas."}}, {"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mon Mela is free, with no ads, and we never sell your data."}}, {"@type": "Question", "name": "Who can see my photos?", "acceptedAnswer": {"@type": "Answer", "text": "Only members who get you as a suggestion, and people you have a connection request with. Never anyone you block, and never the open internet."}}, {"@type": "Question", "name": "When can I download it?", "acceptedAnswer": {"@type": "Answer", "text": "Now, on Android: download Mon Mela here. It comes to Google Play soon; iPhone follows later."}}, {"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app: Profile, then Delete account. More about deleting your account."}}, {"@type": "Question", "name": "Who runs Mon Mela?", "acceptedAnswer": {"@type": "Answer", "text": "Mon Mela is run by Dhritisha Palmal in West Bengal, who is also our Grievance Officer. Write to monmela.team@gmail.com."}}]}]}</script>
 </head>
-<body class="home">
+<body class="home home-mg">
 <header class="top"><div class="top-inner">
   <a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/>
 <circle cx="19" cy="24" r="9" fill="none" stroke="#0F766E" stroke-width="3.2"/>
@@ -48,27 +48,25 @@
     <a class="btn btn-primary btn-small top-cta" href="https://play.google.com/store/apps/details?id=com.monmela.app"><span class="l" lang="en">Get the app</span><span class="l" lang="bn">অ্যাপ নিন</span></a>
   </div>
 </div></header>
-<section class="hero-l">
-  <div class="hero-l-frame">
-    <picture>
-      <source media="(max-width: 760px)" srcset="img/home-hero-m.webp?v=a48f8705" width="1080" height="647">
-      <img src="img/home-hero.webp?v=ea4f5b33" alt="Five friends laughing round a phone on the grass by the river at sunset, Howrah Bridge behind them"
-           width="1884" height="835" fetchpriority="high">
-    </picture>
-    <div class="hero-l-text">
-      <h1><span class="l" lang="en">Mon Mela</span><span class="l" lang="bn">মনমেলা</span></h1>
-      <p><span class="l" lang="en">Find your people, join addas, and be a part of Bengal's friendliest community.</span><span class="l" lang="bn">নিজের মানুষ খুঁজুন, আড্ডায় যোগ দিন, আর হয়ে উঠুন বাংলার সবচেয়ে বন্ধুত্বপূর্ণ দলের অংশ।</span><svg class="swoosh" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C80 5 180 3 296 9"/></svg></p>
+<section class="hero-mg">
+  <div class="hero-mg-inner">
+    <div class="hero-mg-text">
+      <h1><span class="mg-word"><span class="l" lang="en">Bengali</span><span class="l" lang="bn">বাঙালি</span></span><span class="mg-rest"><span class="l" lang="en">friends, near you.</span><span class="l" lang="bn">বন্ধু, আপনার কাছেই।</span></span></h1>
+      <p class="mg-lede"><span class="l" lang="en">Every member is checked with a live selfie, and the chat opens only when both of you say yes. Find friends nearby who love what you love.</span><span class="l" lang="bn">প্রত্যেক সদস্যকে লাইভ সেলফিতে যাচাই করা হয়, আর দুজনেই রাজি হলে তবেই চ্যাট খোলে। কাছেই খুঁজে নিন মনের মতো বন্ধু।</span></p>
+      <div class="mg-actions"><a class="btn btn-dark btn-big mg-play" href="https://play.google.com/store/apps/details?id=com.monmela.app"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l11.2 9.5L4 21.5z" fill="#34A853"/><path d="M4 2.5l14.5 8.2-3.3 1.3z" fill="#4285F4"/><path d="M4 21.5l14.5-8.2-3.3-1.3z" fill="#EA4335"/><path d="M18.5 10.7l2.5 1.3-2.5 1.3-3.3-1.3z" fill="#FBBC04"/></svg><span class="l" lang="en">Get it on Google Play</span><span class="l" lang="bn">Google Play থেকে নিন</span></a></div>
+      <ul class="mg-ticks"><li><span class="l" lang="en">Photo verified</span><span class="l" lang="bn">ছবি যাচাই করা</span></li><li><span class="l" lang="en">Free, no ads</span><span class="l" lang="bn">বিনামূল্যে, বিজ্ঞাপন নেই</span></li><li><span class="l" lang="en">বাংলা + English</span><span class="l" lang="bn">বাংলা + English</span></li></ul>
     </div>
-    <svg class="hero-l-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C240 6 520 4 760 30c260 28 470 40 680 2v58H0z"/></svg>
+    <figure class="hero-mg-art">
+      <div class="mg-phone"><img src="img/app-picks.webp?v=73f6072a" alt="The Mon Mela app showing today's picks, with a match % and shared interests"
+           width="720" height="1520" fetchpriority="high"></div>
+    </figure>
   </div>
-  <ul class="hero-l-row"><li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 15c2.4-.4 4.6.8 5.5 3.5"/></svg><span><span class="l" lang="en">Find your<br>people</span><span class="l" lang="bn">নিজের<br>মানুষ খুঁজুন</span></span></li><li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.5 1.5 1.5 1.5 3M12 3.5c0 1.5 1.5 1.5 1.5 3"/></svg><span><span class="l" lang="en">Join<br>addas</span><span class="l" lang="bn">আড্ডায়<br>যোগ দিন</span></span></li><li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span><span class="l" lang="en">Explore<br>your city</span><span class="l" lang="bn">নিজের শহর<br>ঘুরে দেখুন</span></span></li><li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.6 2.5L16 9.5"/></svg><span><span class="l" lang="en">Safe and<br>trusted</span><span class="l" lang="bn">নিরাপদ আর<br>ভরসার</span></span></li><li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg><span><span class="l" lang="en">Feel at<br>home</span><span class="l" lang="bn">আপন<br>মনে হবে</span></span></li></ul>
 </section>
 
 <main class="home-main">
-  <section class="how-l" id="how" aria-labelledby="how-h">
-    <h2 id="how-h"><span class="l" lang="en">How Mon Mela works</span><span class="l" lang="bn">মনমেলা কীভাবে কাজ করে</span></h2>
-    <ol><li><div><h3><span class="l" lang="en">Create your profile</span><span class="l" lang="bn">প্রোফাইল তৈরি করুন</span></h3><p><span class="l" lang="en">Tell us about yourself: your interests, city and more.</span><span class="l" lang="bn">নিজের কথা বলুন: আপনার শখ, শহর আর আরও অনেক কিছু।</span></p></div></li><li><div><h3><span class="l" lang="en">Find and join addas</span><span class="l" lang="bn">আড্ডা খুঁজুন, যোগ দিন</span></h3><p><span class="l" lang="en">Join an Adda Table nearby, or host your own.</span><span class="l" lang="bn">কাছের আড্ডা টেবিলে যোগ দিন, বা নিজেই বসান।</span></p></div></li><li><div><h3><span class="l" lang="en">Make new friends</span><span class="l" lang="bn">নতুন বন্ধু পান</span></h3><p><span class="l" lang="en">Chat, meet and enjoy great conversations.</span><span class="l" lang="bn">চ্যাট করুন, দেখা করুন, জমিয়ে আড্ডা দিন।</span></p></div></li></ol>
-    <img class="skyline-strip" src="img/skyline-strip.webp?v=193f53c8" alt="" loading="lazy" width="1672" height="103">
+  <section class="how-mg" id="how" aria-labelledby="how-h">
+    <h2 id="how-h"><span class="l" lang="en">Three steps to your first adda</span><span class="l" lang="bn">প্রথম আড্ডা, তিন ধাপে</span></h2>
+    <ol><li><h3><span class="l" lang="en">Make your profile</span><span class="l" lang="bn">প্রোফাইল বানান</span></h3><p><span class="l" lang="en">Add a photo and verify it with a live selfie.</span><span class="l" lang="bn">ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।</span></p></li><li><h3><span class="l" lang="en">Get daily picks</span><span class="l" lang="bn">রোজ নতুন মানুষ</span></h3><p><span class="l" lang="en">People near you, with what you have in common.</span><span class="l" lang="bn">আপনার কাছের মানুষ, সঙ্গে কোথায় কোথায় মিল।</span></p></li><li><h3><span class="l" lang="en">Wave and meet</span><span class="l" lang="bn">হাত নাড়ুন, দেখা করুন</span></h3><p><span class="l" lang="en">The chat opens when both say yes. Then, adda.</span><span class="l" lang="bn">দুজনেই রাজি হলে চ্যাট খোলে। তারপর আড্ডা।</span></p></li></ol>
   </section>
 
   <section class="story" aria-labelledby="story-h">

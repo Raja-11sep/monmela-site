@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "11 November 2026"
-UPDATED_BN = "১১ নভেম্বর ২০২৬"
+UPDATED_EN = "3 December 2026"
+UPDATED_BN = "৩ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -52,7 +52,7 @@ HERO_PHOTO = "img/hero-friends.webp"
 HERO_PHOTO_FALLBACK = "img/story-3.webp"
 # HERO_STYLE "poster": the friends-on-the-ghat poster (img/hero-poster.webp; its old logo and words removed)
 # with our own chips, logo and words laid over it. "photo": the photo on the right, words on the left.
-HERO_STYLE = "light"   # "light": the bright riverside home page (Nov 2026); "poster" / "photo": earlier versions
+HERO_STYLE = "marigold"   # "marigold": yellow hero with the app and pick cards (Dec 2026); "light" / "poster" / "photo": earlier versions
 
 # The "Join us" pages (join, ambassador, partners, creators, host) all send people to ONE Google Form,
 # so every application lands in one sheet. The form's first question is "How would you like to be
@@ -627,6 +627,50 @@ def home_hero_light():
 </section>"""
 
 
+PLAY_ICON = ('<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l11.2 9.5L4 21.5z" fill="#34A853"/>'
+             '<path d="M4 2.5l14.5 8.2-3.3 1.3z" fill="#4285F4"/><path d="M4 21.5l14.5-8.2-3.3-1.3z" fill="#EA4335"/>'
+             '<path d="M18.5 10.7l2.5 1.3-2.5 1.3-3.3-1.3z" fill="#FBBC04"/></svg>')
+
+
+def home_hero_marigold():
+    """The marigold home page hero (Dec 2026), same look as the Play Store screenshots: tagline, big line,
+    the app button, three trust ticks, and on the right the app's Picks screen."""
+    ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in [
+        ("Photo verified", "ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"), ("বাংলা + English", "বাংলা + English")])
+    return f"""<section class="hero-mg">
+  <div class="hero-mg-inner">
+    <div class="hero-mg-text">
+      <h1><span class="mg-word">{both("Bengali", "বাঙালি")}</span><span class="mg-rest">{both("friends, near you.", "বন্ধু, আপনার কাছেই।")}</span></h1>
+      <p class="mg-lede">{both("Every member is checked with a live selfie, and the chat opens only when both of you say yes. Find friends nearby who love what you love.",
+                               "প্রত্যেক সদস্যকে লাইভ সেলফিতে যাচাই করা হয়, আর দুজনেই রাজি হলে তবেই চ্যাট খোলে। কাছেই খুঁজে নিন মনের মতো বন্ধু।")}</p>
+      <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
+      <ul class="mg-ticks">{ticks}</ul>
+    </div>
+    <figure class="hero-mg-art">
+      <div class="mg-phone"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing today's picks, with a match % and shared interests"
+           width="720" height="1520" fetchpriority="high"></div>
+    </figure>
+  </div>
+</section>"""
+
+
+def home_how_steps():
+    """How it works as three bordered step cards (goes with the marigold hero)."""
+    steps = [
+        ("Make your profile", "প্রোফাইল বানান", "Add a photo and verify it with a live selfie.",
+         "ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।"),
+        ("Get daily picks", "রোজ নতুন মানুষ", "People near you, with what you have in common.",
+         "আপনার কাছের মানুষ, সঙ্গে কোথায় কোথায় মিল।"),
+        ("Wave and meet", "হাত নাড়ুন, দেখা করুন", "The chat opens when both say yes. Then, adda.",
+         "দুজনেই রাজি হলে চ্যাট খোলে। তারপর আড্ডা।"),
+    ]
+    lis = "".join(f"<li><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></li>" for t_en, t_bn, d_en, d_bn in steps)
+    return f"""<section class="how-mg" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">{both("Three steps to your first adda", "প্রথম আড্ডা, তিন ধাপে")}</h2>
+    <ol>{lis}</ol>
+  </section>"""
+
+
 def home_match():
     """Matched by what you share: the words and a strip of common interests on the left, two
     profile cards with their match % on the right (img/match-cards.webp, a transparent picture),
@@ -781,12 +825,12 @@ def home():
     # Title and description: the words people actually search for (Bengali friendship app,
     # Kolkata, West Bengal, adda), in under ~60 and ~155 characters so Google shows them whole.
     html = f"""{head(HOME_TITLE_EN, HOME_TITLE_BN, HOME_DESCRIPTION, "", script("story.js") + script("motion.js") + home_schema(faq))}
-<body class="home">
+<body class="home{" home-mg" if HERO_STYLE == "marigold" else ""}">
 {header(on_home=True)}
-{home_hero_light() if HERO_STYLE == "light" else home_hero_poster() if HERO_STYLE == "poster" else home_hero()}
+{home_hero_marigold() if HERO_STYLE == "marigold" else home_hero_light() if HERO_STYLE == "light" else home_hero_poster() if HERO_STYLE == "poster" else home_hero()}
 
 <main class="home-main">
-  {home_how() if HERO_STYLE == "light" else home_gives()}
+  {home_how_steps() if HERO_STYLE == "marigold" else home_how() if HERO_STYLE == "light" else home_gives()}
 
   {story_section()}
 
