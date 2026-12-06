@@ -779,9 +779,9 @@ def home_ready():
       {SKYLINE}
       <div class="ready-text">
         <h2 id="ready-h">{both("Ready to be part of Mon Mela?", "মনমেলার অংশ হতে তৈরি?")}</h2>
-        <p>{both("Download the app and find your adda.", "অ্যাপটা নিন, আর খুঁজে নিন আপনার আড্ডা।")}</p>
+        <p>{both("It's free. Find your adda near you.", "বিনামূল্যে। খুঁজে নিন কাছের আড্ডা।")}</p>
       </div>
-      {get_app_button("btn btn-primary btn-big")}
+      {get_app_button("btn btn-primary btn-big", label=("Download the app", "অ্যাপ ডাউনলোড করুন"))}
     </div>
   </section>"""
 
@@ -986,11 +986,13 @@ def sitemap():
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
 
 
-def get_app_button(cls="btn btn-primary", short=False):
-    """The site's one 'get the app' button: Google Play (the test now, the public app after launch)."""
+def get_app_button(cls="btn btn-primary", short=False, label=None):
+    """The site's one download button, to Google Play. Says "Download": the word people look for.
+    `label` (en, bn) overrides the text, e.g. for the closing band."""
     play = PLAY_URL or TEST_PLAY_URL
     if play:
-        label = ("Get the app", "অ্যাপ নিন") if short else ("Get it on Google Play", "Google Play থেকে নিন")
+        label = label or (("Download", "ডাউনলোড") if short else
+                          ("Download free on Google Play", "Google Play-তে ফ্রি ডাউনলোড"))
         return f'<a class="{cls}" href="{play}">{both(*label)}</a>'
     label = ("Download", "ডাউনলোড") if short else ("Download for Android", "অ্যান্ড্রয়েডে ডাউনলোড করুন")
     return f'<a class="{cls}" href="download.html">{both(*label)}</a>'
@@ -1032,7 +1034,7 @@ def download():
       <p class="lede">{both(
           "The free Bengali friendship app for Kolkata and West Bengal. Meet photo-verified people near you who love what you love.",
           "কলকাতা আর পশ্চিমবঙ্গের বিনামূল্যের বাঙালি বন্ধুত্বের অ্যাপ। কাছের ছবি-যাচাই করা মানুষের সঙ্গে আলাপ করুন, যাঁদের সঙ্গে পছন্দ মেলে।")}</p>
-      <a class="btn btn-primary btn-big" href="{PLAY_URL}" rel="noopener">{both("Get it on Google Play", "Google Play থেকে নিন")}</a>
+      <a class="btn btn-primary btn-big" href="{PLAY_URL}" rel="noopener">{both("Download free on Google Play", "Google Play থেকে ফ্রি ডাউনলোড")}</a>
       <ul class="dl-ticks">{ticks}</ul>
       <p class="dl-meta">{both("On iPhone? The iPhone version comes later.", "iPhone? iPhone ভার্সন পরে আসবে।")}</p>
     </div>
@@ -1245,7 +1247,7 @@ def adda():
           "অ্যাপ নেই? বোতামটা আপনাকে Google Play-তে নিয়ে যাবে।")}</p>
 
       <div class="actions" id="get">
-        <a class="btn btn-ghost" href="{get_url}">{both("Get the app", "অ্যাপ নিন")}</a>
+        <a class="btn btn-ghost" href="{get_url}">{both("Download the app", "অ্যাপ ডাউনলোড করুন")}</a>
       </div>
 
       <!-- Shown by adda.js on iPhone and iPad -->

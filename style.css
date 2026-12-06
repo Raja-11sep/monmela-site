@@ -1381,3 +1381,4 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
 @media (min-width: 901px) { .foot-social a { flex: none; } }   /* desktop: buttons stacked in a column, natural height */
 .foot-social .soc-whatsapp { background: #128C4A; }
 .foot-social small span { font: inherit; }
+@media (max-width: 480px) { .mg-play { font-size: 17px; padding: 18px 16px; gap: 10px; white-space: nowrap; } .mg-play .play-icon { width: 24px; height: 24px; } }
