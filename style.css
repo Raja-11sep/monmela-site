@@ -1324,43 +1324,65 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
   .mg-phone { width: min(280px, 68%); }
 }
 
-/* How it works: a journey on cream (dashed path, numbered stops, an app screen beside each step) */
+/* How it works: three colour cards on cream; the real app screen rises from the bottom of each card */
 .home .how-jr {
   background: radial-gradient(circle at 100% 0, rgba(245, 176, 35, .28), transparent 45%), var(--paper); color: var(--dusk);
 }
 .home .how-jr h2 { color: var(--dusk); font-size: clamp(32px, 3.8vw, 52px); }
 .jr-sub { margin: 10px 0 0; max-width: 34em; color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); }
-.jr { position: relative; margin: 40px 0 0; padding: 0; list-style: none; counter-reset: jr; }
-.jr li { counter-increment: jr; position: relative; display: grid; grid-template-columns: 48px 1fr 96px; gap: 12px; align-items: start; padding-bottom: 30px; }
-.jr li::before {
-  content: counter(jr); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-  background: var(--dusk); color: var(--marigold-soft); font: 800 24px/1 var(--display); box-shadow: 0 0 0 6px var(--paper);
-  position: relative; z-index: 1;
+.jr { display: grid; gap: 20px; max-width: 520px; margin: 36px auto 0; padding: 0; list-style: none; }
+/* one card: text on top, phone below it in the flow; the card's fixed height cuts the phone */
+.jr li {
+  position: relative; isolation: isolate; height: 440px; overflow: hidden; border-radius: 28px;
+  padding: 26px 24px 0; color: #fff;
 }
-.jr li::after { content: ""; position: absolute; left: 23px; top: 54px; bottom: 6px; border-left: 3px dashed rgba(15, 118, 110, .45); }
-.jr-text h3 { margin: 8px 0 0; font: 700 20px/1.2 var(--display); color: var(--dusk); }
-.jr-text p { margin: 4px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
-.jr-text small { display: inline-block; margin-top: 8px; color: var(--teal); font-weight: 600; font-size: 14px; }
-.jr-shot { padding: 4px; border-radius: 16px; background: #111; transform: rotate(4deg); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .45); }
-.jr li:nth-child(2) .jr-shot { transform: rotate(-3deg); }
-.jr-shot img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.jr-end { display: flex; align-items: center; gap: 14px; margin: 4px 0 0; font: 700 22px/1.2 var(--display); color: var(--dusk); }
+.jr .jr-c1 { background: linear-gradient(160deg, #14776D, var(--dusk)); }
+.jr .jr-c2 { background: linear-gradient(160deg, var(--marigold-soft), #F09A1A); color: var(--dusk); }
+.jr .jr-c3 { background: linear-gradient(160deg, #E8735A, #B8402E); }
+.jr-n { position: absolute; z-index: -1; right: 16px; bottom: 26px; font: 800 130px/.8 var(--display); opacity: .16; }
+.jr-text h3 { margin: 0; font: 800 26px/1.1 var(--display); color: inherit; }
+.jr-text p { margin: 8px 0 0; max-width: 20em; font-size: 16px; line-height: 1.5; opacity: .92; }
+.jr-text small {
+  display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 99px;
+  background: rgba(255, 255, 255, .2); font-weight: 600; font-size: 14px;
+}
+.jr-c2 .jr-text small { background: rgba(11, 59, 55, .12); }
+.jr-shot {
+  width: 210px; margin: 24px auto 0; padding: 6px; border-radius: 30px; background: #111;
+  transform: rotate(-4deg); box-shadow: 0 30px 60px rgba(0, 0, 0, .4);
+}
+.jr-c2 .jr-shot { transform: rotate(3deg); }
+.jr-shot img { display: block; width: 100%; height: auto; border-radius: 24px; }
+/* floating chips over the screen */
+.jr-chip {
+  position: absolute; display: flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 99px;
+  background: #fff; color: var(--dusk); font: 600 14px/1.2 var(--sans); white-space: nowrap;
+  box-shadow: 0 14px 30px -10px rgba(11, 59, 55, .45);
+}
+.jr-chip i { font-style: normal; color: var(--teal); font-weight: 700; }
+.jr-chip b { color: var(--teal); }
+.jr-c1 .jr-chip-a { right: 14px; bottom: 96px; }
+.jr-c2 .jr-chip-a { left: 14px; bottom: 80px; }
+.jr-c3 .jr-chip-a { right: 14px; bottom: 120px; }
+.jr-c3 .jr-chip-b { left: 14px; bottom: 54px; }
+.jr-end { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 36px 0 0; font: 700 24px/1.2 var(--display); color: var(--dusk); }
 .jr-cup { flex: none; font-style: normal; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--marigold-soft); font-size: 22px; }
 
-/* wide screens: centred; the path runs across, three stops side by side, each centred in its column */
+/* wide screens: centred heading, three cards side by side, taller */
 @media (min-width: 900px) {
   .home .how-jr h2, .jr-sub { text-align: center; margin-left: auto; margin-right: auto; }
-  .jr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1100px; margin: 56px auto 0; }
-  .jr::before {
-    content: ""; position: absolute; top: 23px; left: calc((100% - 80px) / 6); right: calc((100% - 80px) / 6);
-    border-top: 3px dashed rgba(15, 118, 110, .45);
-  }
-  .jr li { grid-template-columns: 1fr; justify-items: center; gap: 18px; padding: 0; text-align: center; }
-  .jr li::after { display: none; }
-  .jr-text h3 { margin-top: 0; font-size: 24px; }
-  .jr-text p { max-width: 22em; margin-left: auto; margin-right: auto; }
-  .jr-shot { width: min(200px, 62%); margin-top: 6px; }
-  .jr-end { margin-top: 48px; justify-content: center; font-size: 26px; }
+  .jr { grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1160px; margin-top: 50px; }
+  .jr li { height: 580px; padding: 30px 28px 0; border-radius: 34px; }
+  .jr-text h3 { font-size: 30px; }
+  .jr-text p { font-size: 17px; }
+  .jr-n { font-size: 150px; bottom: auto; top: 290px; }
+  .jr-shot { width: min(240px, 78%); margin-top: 30px; }
+  .jr-chip { font-size: 15px; padding: 9px 14px; }
+  .jr-c1 .jr-chip-a { right: 20px; bottom: 130px; }
+  .jr-c2 .jr-chip-a { left: 20px; bottom: 110px; }
+  .jr-c3 .jr-chip-a { right: 20px; bottom: 170px; }
+  .jr-c3 .jr-chip-b { left: 20px; bottom: 80px; }
+  .jr-end { margin-top: 46px; font-size: 28px; }
 }
 
 /* the policy links: one line, no heading on screen (the "Help" heading stays for screen readers) */

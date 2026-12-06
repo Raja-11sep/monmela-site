@@ -664,27 +664,35 @@ def home_hero_marigold():
 
 
 def home_how_steps():
-    """How it works as a journey: a dashed path with numbered stops, a small app screen beside each,
-    ending in "Then, adda." (cream section between the yellow hero and the green story)."""
+    """How it works as three colour cards (green, marigold, coral). Each card: the step, a big faded
+    number, the real app screen rising from the bottom (cut by the card), and small floating chips."""
+    # (image, title en/bn, line en/bn, when en/bn, chips [(class, icon, en, bn)])
     steps = [
         ("app-verify", "Make your profile", "প্রোফাইল বানান",
          "Add a photo and verify it with a live selfie.", "ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।",
-         "Day 1 · 2 minutes", "প্রথম দিন · ২ মিনিট"),
+         "Day 1 · 2 minutes", "প্রথম দিন · ২ মিনিট",
+         [("a", "✓", "Verified by our team", "আমাদের টিম যাচাই করেছে")]),
         ("app-picks", "Get daily picks", "রোজ নতুন মানুষ",
          "People near you, with what you have in common.", "আপনার কাছের মানুষ, সঙ্গে কোথায় কোথায় মিল।",
-         "Every morning", "রোজ সকালে"),
+         "Every morning", "রোজ সকালে",
+         [("a", "🎯", "<b>86%</b> match", "<b>৮৬%</b> মিল")]),
         ("app-chats", "Wave and chat", "হাত নাড়ুন, চ্যাট করুন",
          "The chat opens only when both say yes.", "দুজনেই রাজি হলে তবেই চ্যাট খোলে।",
-         "When you're both ready", "যখন দুজনেই তৈরি"),
+         "When you're both ready", "যখন দুজনেই তৈরি",
+         [("a", "👋", "Wave back!", "পাল্টা হাত নাড়ুন!"), ("b", "💬", "Chat opened", "চ্যাট খুলে গেছে")]),
     ]
-    lis = "".join(
-        f"""<li><div class="jr-text"><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p><small>{both(w_en, w_bn)}</small></div>
-        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="1520" loading="lazy"></div></li>"""
-        for img, t_en, t_bn, d_en, d_bn, w_en, w_bn in steps)
+    cards = []
+    for n, (img, t_en, t_bn, d_en, d_bn, w_en, w_bn, chips) in enumerate(steps, 1):
+        # chips repeat what the text says, so screen readers skip them
+        chip_html = "".join(f'<span class="jr-chip jr-chip-{c}" aria-hidden="true"><i>{ic}</i>{both(en, bn)}</span>'
+                            for c, ic, en, bn in chips)
+        cards.append(f"""<li class="jr-c{n}"><span class="jr-n" aria-hidden="true">{n}</span>
+        <div class="jr-text"><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p><small>{both(w_en, w_bn)}</small></div>
+        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="1520" loading="lazy"></div>{chip_html}</li>""")
     return f"""<section class="how-jr" id="how" aria-labelledby="how-h">
     <h2 id="how-h">{both("Your first adda, in three steps", "প্রথম আড্ডা, তিন ধাপে")}</h2>
     <p class="jr-sub">{both("This is the whole journey. No swiping, no endless chatting.", "পুরো পথটা এটুকুই। সোয়াইপ নেই, অন্তহীন চ্যাটও নেই।")}</p>
-    <ol class="jr">{lis}</ol>
+    <ol class="jr">{"".join(cards)}</ol>
     <p class="jr-end"><i class="jr-cup" aria-hidden="true">☕</i>{both("Then, adda.", "তারপর, আড্ডা।")}</p>
   </section>"""
 
