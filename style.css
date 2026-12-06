@@ -1373,3 +1373,11 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
 /* footer: the sister site's story contest */
 .foot-sister { margin: 12px 0 0; }
 .foot-sister a { color: var(--dusk); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* three social buttons: they share the row, and wrap to two rows on narrow cards */
+.foot-social { flex-wrap: wrap; }
+.foot-social a { flex: 1 1 140px; }
+.foot-social .soc-youtube { background: #FF0000; }
+@media (min-width: 901px) { .foot-social a { flex: none; } }   /* desktop: buttons stacked in a column, natural height */
+.foot-social .soc-whatsapp { background: #128C4A; }
+.foot-social small span { font: inherit; }

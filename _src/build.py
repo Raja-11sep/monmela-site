@@ -77,7 +77,10 @@ ROLES = {
 # None hides one (footer and structured data).
 INSTAGRAM_URL = "https://www.instagram.com/monmela.in/"
 # Add these when the profiles exist (they join the site's structured data, "sameAs").
-YOUTUBE_URL = ""
+YOUTUBE_URL = "https://www.youtube.com/@monmelaapp"
+YOUTUBE_HANDLE = "@monmelaapp"
+# WhatsApp community (announcements). A chat invite, not a profile: shown in the footer, not in "sameAs".
+WHATSAPP_URL = "https://chat.whatsapp.com/Kpe88vxA8cq04TCBDJ1a35"
 LINKEDIN_URL = ""
 INSTAGRAM_HANDLE = "@monmela.in"
 FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596312788249"
@@ -180,6 +183,10 @@ def header(on_home=False):
 INSTAGRAM_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" '
                   'fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" '
                   'stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>')
+WHATSAPP_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/>'
+                 '<path fill="currentColor" d="M16.6 14c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>')
+YOUTUBE_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z"/>'
+                '<path fill="#FF0000" d="M10 15.2V8.8l5.4 3.2z"/></svg>')
 FACEBOOK_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4.2V11H7.5v3.5H10V21h3.5'
                  'v-6.5H16l.5-3.5h-3V9c0-.6.4-1 1-1z" fill="currentColor"/></svg>')
 
@@ -188,7 +195,9 @@ def social_links():
     """Instagram / Facebook as labelled buttons, with the handle under the name. rel="me" says the
     pages are ours."""
     items = [(INSTAGRAM_URL, INSTAGRAM_ICON, "Instagram", INSTAGRAM_HANDLE),
-             (FACEBOOK_URL, FACEBOOK_ICON, "Facebook", "Mon Mela")]
+             (FACEBOOK_URL, FACEBOOK_ICON, "Facebook", "Mon Mela"),
+             (YOUTUBE_URL, YOUTUBE_ICON, "YouTube", YOUTUBE_HANDLE),
+             (WHATSAPP_URL, WHATSAPP_ICON, "WhatsApp", both("Community", "কমিউনিটি"))]
     items = [item for item in items if item[0]]  # only pages that exist
     if not items:
         return ""
