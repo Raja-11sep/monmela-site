@@ -28,12 +28,14 @@ EMAIL = "monmela.team@gmail.com"
 # PLAY_URL: set at public launch, e.g. "https://play.google.com/store/apps/details?id=<package>".
 #   Then every download button goes to Google Play and /download redirects there (APK no longer offered).
 APK_FILE = "app/mon-mela.apk"
-PLAY_URL = ""
+PLAY_URL = "https://play.google.com/store/apps/details?id=com.monmela.app"
 # Closed test (until launch): the site is for testers only, so every download button opens the
 # app's Google Play page straight away (testers are already in; no group / "become a tester"
 # steps). The APK stays on /download under "Can't use Google Play?".
 # Empty it to go back to the two-step tester flow below (TEST_GROUP_URL + TEST_JOIN_URL).
 TEST_PLAY_URL = "https://play.google.com/store/apps/details?id=com.monmela.app"
+# Sister site: stories + the Golper Mela story contest (prize sponsored by Mon Mela).
+BENGALI_ADDA_URL = "https://bengaliadda.in/"
 # Two-step tester flow, used only while TEST_PLAY_URL is empty: join the group, then become a tester.
 # Empty both to hide the Google Play steps and offer only the APK.
 TEST_GROUP_URL = "https://groups.google.com/g/mon-mela-testers"
@@ -74,6 +76,9 @@ ROLES = {
 # which tells Google these pages belong to the same Mon Mela.
 # None hides one (footer and structured data).
 INSTAGRAM_URL = "https://www.instagram.com/monmela.in/"
+# Add these when the profiles exist (they join the site's structured data, "sameAs").
+YOUTUBE_URL = ""
+LINKEDIN_URL = ""
 INSTAGRAM_HANDLE = "@monmela.in"
 FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596312788249"
 
@@ -211,6 +216,7 @@ def footer(on_home=False):
   <div class="foot-inner">
     <div class="foot-brand">
       <a class="foot-wm" href="./">{LOGO}<span lang="en">Mon Mela</span></a>
+      <p class="foot-sister"><a href="{BENGALI_ADDA_URL}">{both("Golper Mela story contest on Bengali Adda", "Bengali Adda-য় গল্পের মেলা")}</a></p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
       {help_}
@@ -887,7 +893,7 @@ def home():
 
 # ------------------------------------------------------------ app download
 
-HOME_TITLE_EN = "Mon Mela – Bengali Friendship App for Kolkata &amp; West Bengal"
+HOME_TITLE_EN = "Mon Mela (মনমেলা) – Bengali Friendship App for Kolkata &amp; West Bengal"
 HOME_TITLE_BN = "মনমেলা – কলকাতা ও পশ্চিমবঙ্গের বন্ধুত্বের অ্যাপ"
 HOME_DESCRIPTION = ("Mon Mela (মনমেলা) is a free Bengali friendship app for Kolkata and West Bengal. "
                     "Find friends nearby who love what you love, and join adda meetups. Not a dating app.")
@@ -909,12 +915,13 @@ def home_schema(faq):
                 "@type": "Organization",
                 "@id": f"{SITE}/#org",
                 "name": "Mon Mela",
-                "alternateName": "মনমেলা",
+                "alternateName": ["মনমেলা", "Monmela", "Mon Mela app"],
                 "url": f"{SITE}/",
                 "logo": f"{SITE}/icon-512.png",
                 "email": EMAIL,
                 "areaServed": "West Bengal, India",
-                "sameAs": [url for url in (INSTAGRAM_URL, FACEBOOK_URL) if url],
+                # every official profile: helps Google join them into one "Mon Mela" (and a knowledge panel)
+                "sameAs": [url for url in (PLAY_URL, INSTAGRAM_URL, FACEBOOK_URL, YOUTUBE_URL, LINKEDIN_URL) if url],
             },
             {
                 "@type": "WebSite",
@@ -928,12 +935,13 @@ def home_schema(faq):
             {
                 "@type": "MobileApplication",
                 "name": "Mon Mela",
-                "alternateName": "মনমেলা",
+                "alternateName": ["মনমেলা", "Monmela"],
                 "operatingSystem": "Android",
                 "applicationCategory": "SocialNetworkingApplication",
                 "description": HOME_DESCRIPTION,
                 "url": f"{SITE}/",
                 "downloadUrl": PLAY_URL or f"{SITE}/download",
+                "installUrl": PLAY_URL or f"{SITE}/download",
                 "inLanguage": ["bn", "en"],
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
                 "publisher": {"@id": f"{SITE}/#org"},
@@ -992,13 +1000,35 @@ def download():
     """monmela.in/download: the address to share everywhere. Its target changes, the link never does."""
     page_url = f"{SITE}/download"
 
-    if PLAY_URL:  # after launch: send everyone to Google Play
-        html = f"""{head("Download Mon Mela", "মনমেলা ডাউনলোড", "Get Mon Mela on Google Play.", "download",
-                        f'<meta http-equiv="refresh" content="0; url={PLAY_URL}">')}
-<body class="home">
+    if PLAY_URL:  # after launch: a real page with the Google Play button (Google can list it; a redirect it would drop)
+        points = [
+            ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
+            ("Every member photo-verified with a live selfie", "প্রত্যেক সদস্য লাইভ সেলফিতে ছবি-যাচাই করা"),
+            ("Chat opens only when both say yes", "দুজনে রাজি হলে তবেই চ্যাট"),
+            ("বাংলা and English", "বাংলা আর English"),
+            ("Android 7 or newer", "Android 7 বা তার নতুন"),
+        ]
+        ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in points)
+        html = f"""{head("Download Mon Mela – Free Bengali Friendship App on Google Play",
+                        "মনমেলা ডাউনলোড – Google Play-তে বিনামূল্যে",
+                        "Download Mon Mela (মনমেলা), the free Bengali friendship app for Kolkata and West Bengal, from Google Play. "
+                        "Photo-verified people near you. Friendship, not dating.", "download")}
+<body class="home dl">
 {header()}
-<section class="intro"><p>{both("Opening Google Play…", "Google Play খুলছে…")}
-  <a href="{PLAY_URL}">{both("Tap here if it doesn't open.", "না খুললে এখানে চাপুন।")}</a></p></section>
+<section class="intro">
+  {festoon()}
+  <div class="intro-inner">
+    <div>
+      <h1>{both("Download Mon Mela", "মনমেলা ডাউনলোড করুন")}</h1>
+      <p class="lede">{both(
+          "The free Bengali friendship app for Kolkata and West Bengal. Meet photo-verified people near you who love what you love.",
+          "কলকাতা আর পশ্চিমবঙ্গের বিনামূল্যের বাঙালি বন্ধুত্বের অ্যাপ। কাছের ছবি-যাচাই করা মানুষের সঙ্গে আলাপ করুন, যাঁদের সঙ্গে পছন্দ মেলে।")}</p>
+      <a class="btn btn-primary btn-big" href="{PLAY_URL}" rel="noopener">{both("Get it on Google Play", "Google Play থেকে নিন")}</a>
+      <ul class="dl-ticks">{ticks}</ul>
+      <p class="dl-meta">{both("On iPhone? The iPhone version comes later.", "iPhone? iPhone ভার্সন পরে আসবে।")}</p>
+    </div>
+  </div>
+</section>
 {footer()}
 </body>
 </html>
