@@ -650,8 +650,8 @@ def home_hero_marigold():
   <div class="hero-mg-inner">
     <div class="hero-mg-text">
       <h1><span class="mg-word">{both("Bengali", "বাঙালি")}</span><span class="mg-rest">{both("friends, near you.", "বন্ধু, আপনার কাছেই।")}</span></h1>
-      <p class="mg-lede">{both("Every member is checked with a live selfie, and the chat opens only when both of you say yes. Find friends nearby who love what you love.",
-                               "প্রত্যেক সদস্যকে লাইভ সেলফিতে যাচাই করা হয়, আর দুজনেই রাজি হলে তবেই চ্যাট খোলে। কাছেই খুঁজে নিন মনের মতো বন্ধু।")}</p>
+      <p class="mg-lede">{both("Every member is checked with a live selfie before they can see anyone, and the chat opens only when both of you say yes. Find friends nearby who love what you love.",
+                               "কাউকে দেখার আগে প্রত্যেক সদস্যকে লাইভ সেলফিতে যাচাই করা হয়, আর দুজনেই রাজি হলে তবেই চ্যাট খোলে। কাছেই খুঁজে নিন মনের মতো বন্ধু।")}</p>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="mg-ticks">{ticks}</ul>
     </div>
@@ -805,8 +805,8 @@ def home():
     safety = [
         ("chat", "The chat opens only when both of you say yes. Until then, nobody can message you.",
          "দুজনেই রাজি হলে তবেই চ্যাট খোলে। তার আগে কেউ আপনাকে মেসেজ করতে পারে না।"),
-        ("people", "Want to meet only people of your own gender? Turn it on, and only they will see you.",
-         "শুধু নিজের লিঙ্গের মানুষের সঙ্গে আলাপ করতে চান? চালু করুন, তখন শুধু তাঁরাই আপনাকে দেখবেন।"),
+        ("people", "Want to meet only women, or only men? Pick it in Show me. It works both ways: only they see you too.",
+         "শুধু মহিলা বা শুধু পুরুষদের সঙ্গে আলাপ করতে চান? 'দেখাও' থেকে বেছে নিন। দু-দিকেই কাজ করে: তখন শুধু তাঁরাই আপনাকে দেখবেন।"),
         ("badge", "A ✓ Photo verified badge shows who has matched a live selfie to their photos.",
          "✓ ছবি যাচাই ব্যাজ দেখায় কে লাইভ সেলফি দিয়ে নিজের ছবি মিলিয়েছেন।"),
         ("flag", "Block or report anyone in two taps. Our team reviews reports.",
