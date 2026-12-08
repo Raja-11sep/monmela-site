@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=97ba9550">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/anek-bangla-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=a3872b87">
+<link rel="stylesheet" href="style.css?v=20aec7e2">
 <script src="site.js?v=0142f06d"></script>
 <script src="music.js?v=c5ed64b2" defer></script>
 <script src="story.js?v=9dbe66ba" defer></script><script src="motion.js?v=42ac7a38" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monmela.in/#org", "name": "Mon Mela", "alternateName": ["মনমেলা", "Monmela", "Mon Mela app"], "url": "https://monmela.in/", "logo": "https://monmela.in/icon-512.png", "email": "monmela.team@gmail.com", "areaServed": "West Bengal, India", "sameAs": ["https://play.google.com/store/apps/details?id=com.monmela.app", "https://www.instagram.com/monmela.in/", "https://www.facebook.com/profile.php?id=61596312788249", "https://www.youtube.com/@monmelaapp"]}, {"@type": "WebSite", "@id": "https://monmela.in/#website", "name": "Mon Mela", "alternateName": "মনমেলা", "url": "https://monmela.in/", "inLanguage": ["en", "bn"], "publisher": {"@id": "https://monmela.in/#org"}}, {"@type": "MobileApplication", "name": "Mon Mela", "alternateName": ["মনমেলা", "Monmela"], "operatingSystem": "Android", "applicationCategory": "SocialNetworkingApplication", "description": "Mon Mela (মনমেলা) is a free Bengali friendship app for Kolkata and West Bengal. Find friends nearby who love what you love, and join adda meetups. Not a dating app.", "url": "https://monmela.in/", "downloadUrl": "https://play.google.com/store/apps/details?id=com.monmela.app", "installUrl": "https://play.google.com/store/apps/details?id=com.monmela.app", "inLanguage": ["bn", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@id": "https://monmela.in/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Mon Mela a dating app?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's for friendship: adda, study partners, travel buddies, people to go pandal hopping with."}}, {"@type": "Question", "name": "What are Adda Tables?", "acceptedAnswer": {"@type": "Answer", "text": "Small group meetups of 3 to 6 people at a café, phuchka stall, park or College Street. A photo-verified member hosts, you ask for a seat, and the host says yes. The exact spot and the group chat open only for the people at the table, and women can host women-only addas."}}, {"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mon Mela is free, with no ads, and we never sell your data."}}, {"@type": "Question", "name": "Who can see my photos?", "acceptedAnswer": {"@type": "Answer", "text": "Only members who get you as a suggestion, and people you have a connection request with. Never anyone you block, and never the open internet."}}, {"@type": "Question", "name": "When can I download it?", "acceptedAnswer": {"@type": "Answer", "text": "Now, on Android: download Mon Mela here. It comes to Google Play soon; iPhone follows later."}}, {"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app: Profile, then Delete account. More about deleting your account."}}, {"@type": "Question", "name": "Who runs Mon Mela?", "acceptedAnswer": {"@type": "Answer", "text": "Mon Mela is run by Dhritisha Palmal in West Bengal, who is also our Grievance Officer. Write to monmela.team@gmail.com."}}]}]}</script>
@@ -64,6 +64,34 @@
 </section>
 
 <main class="home-main">
+  <section class="hv" aria-labelledby="hv-h">
+    <div class="hv-text">
+      <h2 id="hv-h"><span class="l" lang="en">Mon Mela in 25 seconds</span><span class="l" lang="bn">২৫ সেকেন্ডে মনমেলা</span></h2>
+      <p><span class="l" lang="en">Raj is new in the city. Watch how he finds friends who love what he loves, and his first adda.</span><span class="l" lang="bn">রাজ শহরে নতুন। দেখুন কীভাবে সে খুঁজে পেল মনের মতো বন্ধু, আর প্রথম আড্ডা।</span></p>
+      <ul class="hv-ticks">
+        <li><span class="l" lang="en">Every member photo-verified</span><span class="l" lang="bn">প্রত্যেকে ছবি-যাচাই করা</span></li>
+        <li><span class="l" lang="en">Chat opens only when both say yes</span><span class="l" lang="bn">দুজনেই রাজি হলে তবেই চ্যাট</span></li>
+        <li><span class="l" lang="en">Free. Friendship, not dating</span><span class="l" lang="bn">ফ্রি। বন্ধুত্ব, ডেটিং নয়</span></li>
+      </ul>
+    </div>
+    <div class="hv-player">
+      <video id="hv-video" playsinline preload="none" width="720" height="1280"
+             poster="video/mon-mela-story-poster.webp?v=ef9a0855">
+        <source src="video/mon-mela-story.mp4?v=ad949f3c" type="video/mp4">
+      </video>
+      <button class="hv-play" type="button" aria-label="Play the video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <script>
+      (() => {
+        // Tap the big button: play with sound and show the normal controls.
+        const v = document.getElementById("hv-video"), b = v.nextElementSibling;
+        b.addEventListener("click", () => { v.controls = true; v.play(); b.hidden = true; });
+      })();
+    </script>
+  </section>
+
   <section class="how-jr" id="how" aria-labelledby="how-h">
     <h2 id="how-h"><span class="l" lang="en">Your first adda, in three steps</span><span class="l" lang="bn">প্রথম আড্ডা, তিন ধাপে</span></h2>
     <p class="jr-sub"><span class="l" lang="en">This is the whole journey. No swiping, no endless chatting.</span><span class="l" lang="bn">পুরো পথটা এটুকুই। সোয়াইপ নেই, অন্তহীন চ্যাটও নেই।</span></p>

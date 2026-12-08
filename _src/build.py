@@ -663,6 +663,39 @@ def home_hero_marigold():
 </section>"""
 
 
+def home_video():
+    """'Mon Mela in 25 seconds': the story video. Only the poster loads with the page; the
+    video downloads when someone taps play (preload="none"), so the page stays fast."""
+    return f"""<section class="hv" aria-labelledby="hv-h">
+    <div class="hv-text">
+      <h2 id="hv-h">{both("Mon Mela in 25 seconds", "২৫ সেকেন্ডে মনমেলা")}</h2>
+      <p>{both("Raj is new in the city. Watch how he finds friends who love what he loves, and his first adda.",
+               "রাজ শহরে নতুন। দেখুন কীভাবে সে খুঁজে পেল মনের মতো বন্ধু, আর প্রথম আড্ডা।")}</p>
+      <ul class="hv-ticks">
+        <li>{both("Every member photo-verified", "প্রত্যেকে ছবি-যাচাই করা")}</li>
+        <li>{both("Chat opens only when both say yes", "দুজনেই রাজি হলে তবেই চ্যাট")}</li>
+        <li>{both("Free. Friendship, not dating", "ফ্রি। বন্ধুত্ব, ডেটিং নয়")}</li>
+      </ul>
+    </div>
+    <div class="hv-player">
+      <video id="hv-video" playsinline preload="none" width="720" height="1280"
+             poster="{asset("video/mon-mela-story-poster.webp")}">
+        <source src="{asset("video/mon-mela-story.mp4")}" type="video/mp4">
+      </video>
+      <button class="hv-play" type="button" aria-label="Play the video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+    <script>
+      (() => {{
+        // Tap the big button: play with sound and show the normal controls.
+        const v = document.getElementById("hv-video"), b = v.nextElementSibling;
+        b.addEventListener("click", () => {{ v.controls = true; v.play(); b.hidden = true; }});
+      }})();
+    </script>
+  </section>"""
+
+
 def home_how_steps():
     """How it works as three colour cards (green, marigold, coral). Each card: the step, a big faded
     number, the real app screen rising from the bottom (cut by the card), and small floating chips."""
@@ -856,6 +889,8 @@ def home():
 {home_hero_marigold() if HERO_STYLE == "marigold" else home_hero_light() if HERO_STYLE == "light" else home_hero_poster() if HERO_STYLE == "poster" else home_hero()}
 
 <main class="home-main">
+  {home_video()}
+
   {home_how_steps() if HERO_STYLE == "marigold" else home_how() if HERO_STYLE == "light" else home_gives()}
 
   {story_section()}

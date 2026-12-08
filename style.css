@@ -1404,3 +1404,35 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
 .foot-social .soc-whatsapp { background: #128C4A; }
 .foot-social small span { font: inherit; }
 @media (max-width: 480px) { .mg-play { font-size: 17px; padding: 18px 16px; gap: 10px; white-space: nowrap; } .mg-play .play-icon { width: 24px; height: 24px; } }
+
+/* "Mon Mela in 25 seconds": dusk band between the marigold hero and the cream steps */
+.hv {
+  display: grid; gap: 28px; justify-items: center; padding: 56px 22px;
+  background: radial-gradient(circle at 80% 20%, rgba(245, 176, 35, .18), transparent 50%), var(--dusk); color: var(--on-dusk);
+}
+.home .hv h2 { margin: 0; color: var(--on-dusk); font-size: clamp(30px, 3.6vw, 48px); text-align: center; }
+.hv-text p { margin: 10px auto 0; max-width: 30em; color: var(--on-dusk-muted); font-size: 17px; text-align: center; }
+.hv-ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 600; font-size: 15px; }
+.hv-ticks li::before { content: "✓ "; color: var(--marigold); }
+/* the player: a phone-shaped frame */
+.hv-player {
+  position: relative; width: min(300px, 78vw); aspect-ratio: 9 / 16; border-radius: 34px; padding: 8px;
+  background: #0a0a0a; box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.hv-player video { display: block; width: 100%; height: 100%; border-radius: 27px; object-fit: cover; background: #000; }
+.hv-play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center;
+  width: 84px; height: 84px; border: 0; border-radius: 50%; background: var(--marigold); color: var(--dusk);
+  cursor: pointer; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); transition: scale .15s ease;
+}
+.hv-play svg { width: 38px; height: 38px; margin-left: 4px; fill: currentColor; }
+.hv-play:hover { scale: 1.06; }
+.hv-play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .hv-play { transition: none; } .hv-play:hover { scale: none; } }
+/* wide screens: text on the left, phone on the right */
+@media (min-width: 900px) {
+  .hv { grid-template-columns: minmax(0, 460px) auto; justify-content: center; align-items: center; gap: 70px; padding: 80px 40px; }
+  .home .hv h2, .hv-text p { text-align: left; margin-left: 0; }
+  .hv-ticks { flex-direction: column; justify-content: flex-start; font-size: 17px; gap: 10px; }
+  .hv-player { width: 320px; }
+}
