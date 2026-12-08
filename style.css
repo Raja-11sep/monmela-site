@@ -1476,3 +1476,130 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
   .jr::-webkit-scrollbar { display: none; }
   .jr li { flex: 0 0 82%; scroll-snap-align: center; height: 420px; }
 }
+
+/* ticket card: real cut-outs (a mask) instead of yellow dots, so the footer's gradient shows through;
+   no cut-outs on phones, where the card is stacked */
+.foot-write::before, .foot-write::after { display: none; }
+.foot-write {
+  box-shadow: none;
+  -webkit-mask: radial-gradient(circle 15px at 54.5% 0, #0000 96%, #000 100%) top / 100% 51% no-repeat,
+                radial-gradient(circle 15px at 54.5% 100%, #0000 96%, #000 100%) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 15px at 54.5% 0, #0000 96%, #000 100%) top / 100% 51% no-repeat,
+                radial-gradient(circle 15px at 54.5% 100%, #0000 96%, #000 100%) bottom / 100% 51% no-repeat;
+}
+.foot-card { display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 900px) { .foot-write { -webkit-mask: none; mask: none; } }
+
+/* ---------- final look (Dec 2026, "evening mela"): three colours only. Dark green opens and closes
+   the page (hero, footer), everything between is paper or white, marigold is only for Download
+   buttons and the "Bengali" word. One card style, one icon style, no gradients. */
+
+/* phones: header is one row (logo, language, Download); the section links stay on wide screens */
+@media (max-width: 860px) { .top-nav { display: none; } }
+
+/* hero: dark green, marigold word and button */
+.home-mg .top { background: var(--dusk); }
+.home .hero-mg { background: var(--dusk); color: var(--on-dusk); }
+.hero-mg h1 { color: var(--on-dusk); }
+.mg-word { background: var(--marigold); color: var(--dusk); box-shadow: none; }
+.mg-warm { color: var(--on-dusk-muted); font-weight: 600; }
+.hero-mg .mg-ticks li { color: var(--on-dusk); }
+.hero-mg .mg-ticks li::before { background: var(--marigold); color: var(--dusk); }
+.hero-mg .btn-dark { background: var(--marigold); color: var(--dusk); }
+.hero-mg .btn-dark:hover { background: var(--marigold-soft); color: var(--dusk); }
+.hero-mg-art { position: relative; }
+.hero-mg-art::before {     /* soft lamp glow behind the phone, so the dark screen stands off the dark hero */
+  content: ""; position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 176, 35, .22), transparent 68%);
+}
+.mg-phone { position: relative; }
+
+/* light middle: paper and white take turns */
+.hv { background: var(--paper); color: var(--ink); }
+.home .hv h2 { color: var(--dusk); }
+.hv-text p { color: var(--muted); }
+.home .how-jr { background: #fff; }
+.home .adda { background: var(--paper); }
+.home .adda-lede { color: var(--muted); }
+.home .safety { background: #fff; }
+.home .ask { background: var(--paper); }
+
+/* one icon style: green line on a light disc */
+.icon { background: var(--paper); stroke: var(--dusk); box-shadow: none; }
+.home .safety .icon { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* steps: three matching light cards, marigold numbers */
+.jr .jr-c1, .jr .jr-c2, .jr .jr-c3 { background: var(--paper); color: var(--dusk); box-shadow: inset 0 0 0 1px var(--line); }
+.jr-n { color: var(--marigold); opacity: .5; }
+.jr-text p { opacity: .85; }
+
+/* safety: no boxes, just icon + line */
+.home .safety li { background: none; box-shadow: none; padding: 6px 10px; }
+
+/* adda cards and questions in green instead of teal and pink */
+.ac-tag { color: var(--dusk); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.ac-dots i { box-shadow: inset 0 0 0 1.5px var(--dusk); }
+.ac-dots i.on { background: var(--dusk); }
+.ac-host { color: var(--dusk); }
+.ac-host .icon { background: var(--paper); }
+.ac-btn { background: var(--dusk); }
+.ask summary { box-shadow: inset 0 0 0 1.5px rgba(11, 59, 55, .25); color: var(--dusk); }
+.ask summary:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--dusk); }
+.ask details[open] summary { background: var(--dusk); color: #fff; }
+.ask-more a, .ask details p a { color: var(--dusk); }
+
+/* phone Download bar: marigold like every other Download button */
+.sticky-dl { background: var(--marigold); color: var(--dusk); }
+
+/* footer (every page): flat green, no ticket, no scallops, round social icons */
+.site-foot { background: var(--dusk); color: var(--on-dusk); margin-top: 0; }
+.site-foot::before { display: none; }
+.foot-wm, .foot-wm:hover { color: var(--on-dusk); }
+.foot-wm svg { filter: none; }
+.site-foot .foot-inner { gap: 20px; }
+.foot-write { display: flex; flex-direction: column; align-items: center; background: none; box-shadow: none; -webkit-mask: none; mask: none; }
+.foot-write::before, .foot-write::after { display: none; }
+.foot-card, .site-foot .foot-card { border: 0; padding: 0; text-align: center; }
+.site-foot .foot-card h2 { color: var(--on-dusk-muted); }
+.site-foot .foot-social { flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: 12px; padding: 0; margin-top: 18px; }
+.site-foot .foot-social a {
+  flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0;
+  border-radius: 50%; background: rgba(255, 246, 229, .08); box-shadow: inset 0 0 0 1px rgba(255, 246, 229, .22);
+}
+.site-foot .foot-social a:hover { background: var(--marigold); }
+.site-foot .foot-social a:hover svg { color: var(--dusk); }
+.foot-social a > span, .foot-social a > small {    /* name + handle: read aloud, not shown */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.site-foot .foot-social svg { grid-row: auto; width: 21px; height: 21px; color: var(--on-dusk); }
+.site-foot .foot-col a { color: var(--on-dusk); }
+.site-foot .foot-cols li + li::before { background: rgba(255, 246, 229, .35); }
+.site-foot .foot-base p { color: var(--on-dusk-muted); }
+.site-foot .foot-up { color: var(--on-dusk); }
+.site-foot .foot-up svg { background: rgba(255, 246, 229, .1); }
+.site-foot .foot-social svg path[fill="#FF0000"] { fill: var(--dusk); }   /* YouTube play mark: cut-out, not red */
+.site-foot .foot-social a:hover svg path[fill="#FF0000"] { fill: var(--marigold); }
+
+/* ---------- desktop polish (Dec 2026): fuller video, safety and questions rows; phones unchanged */
+.hv-dl, .safety-shot { display: none; }
+@media (min-width: 900px) {
+  .home section { padding-top: 104px; padding-bottom: 104px; }
+  /* video: bigger words, phone closer, one Download button */
+  .hv { grid-template-columns: minmax(0, 480px) auto; gap: 72px; }
+  .home .hv h2 { font-size: 56px; line-height: 1.05; }
+  .hv-text p { font-size: 20px; max-width: 24em; }
+  .hv-dl { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; }
+  .hv-dl .play-icon { width: 24px; height: 24px; }
+  /* safety: text and list on the left, the app's Safety screen on the right */
+  .home .safety { display: grid; grid-template-columns: minmax(0, 520px) 300px; justify-content: center; align-items: center; gap: 96px; text-align: left; }
+  .home .safety h2 { margin-bottom: 30px; }
+  .home .safety ul { grid-template-columns: 1fr; gap: 22px; max-width: none; margin: 0; }
+  .home .safety li { display: flex; align-items: center; gap: 20px; padding: 0; text-align: left; }
+  .home .safety .icon { width: 58px; height: 58px; padding: 14px; }
+  .home .safety li p { font-size: 20px; line-height: 1.4; }
+  .safety-shot { display: block; padding: 7px; border-radius: 34px; background: #111; transform: rotate(3deg); box-shadow: 0 30px 60px -20px rgba(11, 59, 55, .45); }
+  .safety-shot img { display: block; width: 100%; height: auto; border-radius: 28px; }
+  /* questions: "can't find your answer?" under the questions, not alone on the left */
+  .home .ask { grid-template-areas: "head chat" ". more"; grid-template-rows: auto auto; max-width: 1100px; margin: 0 auto; box-sizing: content-box; }
+  .ask-more { justify-self: end; }
+}

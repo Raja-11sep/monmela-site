@@ -34,8 +34,6 @@ PLAY_URL = "https://play.google.com/store/apps/details?id=com.monmela.app"
 # steps). The APK stays on /download under "Can't use Google Play?".
 # Empty it to go back to the two-step tester flow below (TEST_GROUP_URL + TEST_JOIN_URL).
 TEST_PLAY_URL = "https://play.google.com/store/apps/details?id=com.monmela.app"
-# Sister site: stories + the Golper Mela story contest (prize sponsored by Mon Mela).
-BENGALI_ADDA_URL = "https://bengaliadda.in/"
 # Two-step tester flow, used only while TEST_PLAY_URL is empty: join the group, then become a tester.
 # Empty both to hide the Google Play steps and offer only the APK.
 TEST_GROUP_URL = "https://groups.google.com/g/mon-mela-testers"
@@ -79,8 +77,6 @@ INSTAGRAM_URL = "https://www.instagram.com/monmela.in/"
 # Add these when the profiles exist (they join the site's structured data, "sameAs").
 YOUTUBE_URL = "https://www.youtube.com/@monmelaapp"
 YOUTUBE_HANDLE = "@monmelaapp"
-# WhatsApp community (announcements). A chat invite, not a profile: shown in the footer, not in "sameAs".
-WHATSAPP_URL = "https://chat.whatsapp.com/Kpe88vxA8cq04TCBDJ1a35"
 LINKEDIN_URL = ""
 INSTAGRAM_HANDLE = "@monmela.in"
 FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596312788249"
@@ -183,8 +179,6 @@ def header(on_home=False):
 INSTAGRAM_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" '
                   'fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" '
                   'stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>')
-WHATSAPP_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/>'
-                 '<path fill="currentColor" d="M16.6 14c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>')
 YOUTUBE_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z"/>'
                 '<path fill="#FF0000" d="M10 15.2V8.8l5.4 3.2z"/></svg>')
 FACEBOOK_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4.2V11H7.5v3.5H10V21h3.5'
@@ -192,12 +186,11 @@ FACEBOOK_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5
 
 
 def social_links():
-    """Instagram / Facebook as labelled buttons, with the handle under the name. rel="me" says the
-    pages are ours."""
+    """Instagram, Facebook and YouTube as round icon buttons; the name and handle stay in the
+    link for screen readers. rel="me" says the pages are ours."""
     items = [(INSTAGRAM_URL, INSTAGRAM_ICON, "Instagram", INSTAGRAM_HANDLE),
              (FACEBOOK_URL, FACEBOOK_ICON, "Facebook", "Mon Mela"),
-             (YOUTUBE_URL, YOUTUBE_ICON, "YouTube", YOUTUBE_HANDLE),
-             (WHATSAPP_URL, WHATSAPP_ICON, "WhatsApp", both("Community", "কমিউনিটি"))]
+             (YOUTUBE_URL, YOUTUBE_ICON, "YouTube", YOUTUBE_HANDLE)]
     items = [item for item in items if item[0]]  # only pages that exist
     if not items:
         return ""
@@ -209,18 +202,10 @@ def social_links():
 UP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
 
 
-def foot_cta():
-    """Home page only: the one closing line and button, at the top of the footer."""
-    return f"""<div class="foot-cta">
-      <p>{both("It's free. Find your adda near you.", "বিনামূল্যে। খুঁজে নিন কাছের আড্ডা।")}</p>
-      {get_app_button("btn btn-dark btn-big", label=("Download free on Google Play", "Google Play-তে ফ্রি ডাউনলোড")).replace('">', '">' + PLAY_ICON, 1)}
-    </div>"""
-
-
 def footer(on_home=False):
-    """Footer on every page, on marigold (the page opens and closes in the same yellow): the logo and
-    name, the Help links, a dark card to write to us, the Instagram / Facebook buttons in their own
-    colours, then Back to top and the copyright line. (The section links live in the header.)"""
+    """Footer on every page, flat dark green: the logo and name, the email and Grievance Officer,
+    round social icons, the Help links, then Back to top and the copyright line.
+    (The section links live in the header.)"""
 
     def group(title_en, title_bn, items):
         lis = "".join(f'<li><a href="{href}">{both(en, bn)}</a></li>' for href, en, bn in items)
@@ -230,11 +215,9 @@ def footer(on_home=False):
         ("terms.html", "Terms", "শর্তাবলি"), ("privacy.html", "Privacy", "প্রাইভেসি"),
         ("child-safety.html", "Child safety", "শিশু সুরক্ষা"), ("delete-account.html", "Delete account", "অ্যাকাউন্ট মুছুন")])
     return f"""<footer class="site-foot">
-  {foot_cta() if on_home else ""}
   <div class="foot-inner">
     <div class="foot-brand">
       <a class="foot-wm" href="./">{LOGO}<span lang="en">Mon Mela</span></a>
-      <p class="foot-sister"><a href="{BENGALI_ADDA_URL}">{both("Golper Mela story contest on Bengali Adda", "Bengali Adda-য় গল্পের মেলা")}</a></p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
       {help_}
@@ -660,8 +643,6 @@ def home_hero_marigold():
     <div class="hero-mg-text">
       <h1><span class="mg-word">{both("Bengali", "বাঙালি")}</span><span class="mg-rest">{both("friends, near you.", "বন্ধু, আপনার কাছেই।")}</span></h1>
       <p class="mg-warm">{both("Your own adda, even in a new city.", "নতুন শহরেও নিজের আড্ডা।")}</p>
-      <p class="mg-lede">{both("Every member is checked with a live selfie before they can see anyone, and the chat opens only when both of you say yes.",
-                               "কাউকে দেখার আগে প্রত্যেক সদস্যকে লাইভ সেলফিতে যাচাই করা হয়, আর দুজনেই রাজি হলে তবেই চ্যাট খোলে।")}</p>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="mg-ticks">{ticks}</ul>
     </div>
@@ -681,11 +662,7 @@ def home_video():
       <h2 id="hv-h">{both("Mon Mela in 25 seconds", "২৫ সেকেন্ডে মনমেলা")}</h2>
       <p>{both("Raj is new in the city. Watch how he finds friends who love what he loves, and his first adda.",
                "রাজ শহরে নতুন। দেখুন কীভাবে সে খুঁজে পেল মনের মতো বন্ধু, আর প্রথম আড্ডা।")}</p>
-      <ul class="hv-ticks">
-        <li>{both("Every member photo-verified", "প্রত্যেকে ছবি-যাচাই করা")}</li>
-        <li>{both("Chat opens only when both say yes", "দুজনেই রাজি হলে তবেই চ্যাট")}</li>
-        <li>{both("Free. Friendship, not dating", "ফ্রি। বন্ধুত্ব, ডেটিং নয়")}</li>
-      </ul>
+      {get_app_button("btn btn-primary btn-big hv-dl").replace('">', '">' + PLAY_ICON, 1)}
     </div>
     <div class="hv-player">
       <video id="hv-video" playsinline preload="none" width="720" height="1280"
@@ -707,8 +684,8 @@ def home_video():
 
 
 def home_how_steps():
-    """How it works as three colour cards (green, marigold, coral). Each card: the step, a big faded
-    number, the real app screen rising from the bottom (cut by the card), and small floating chips."""
+    """How it works as three matching cards. Each card: the step, a big faded number, and the real
+    app screen rising from the bottom (cut by the card)."""
     # (image, title en/bn, line en/bn, when en/bn, chips [(class, icon, en, bn)])
     steps = [
         ("app-verify", "Make your profile", "প্রোফাইল বানান",
@@ -726,15 +703,11 @@ def home_how_steps():
     ]
     cards = []
     for n, (img, t_en, t_bn, d_en, d_bn, w_en, w_bn, chips) in enumerate(steps, 1):
-        # chips repeat what the text says, so screen readers skip them
-        chip_html = "".join(f'<span class="jr-chip jr-chip-{c}" aria-hidden="true"><i>{ic}</i>{both(en, bn)}</span>'
-                            for c, ic, en, bn in chips)
         cards.append(f"""<li class="jr-c{n}"><span class="jr-n" aria-hidden="true">{n}</span>
-        <div class="jr-text"><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p><small>{both(w_en, w_bn)}</small></div>
-        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="1520" loading="lazy"></div>{chip_html}</li>""")
+        <div class="jr-text"><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></div>
+        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="1520" loading="lazy"></div></li>""")
     return f"""<section class="how-jr" id="how" aria-labelledby="how-h">
     <h2 id="how-h">{both("Your first adda, in three steps", "প্রথম আড্ডা, তিন ধাপে")}</h2>
-    <p class="jr-sub">{both("This is the whole journey. No swiping, no endless chatting.", "পুরো পথটা এটুকুই। সোয়াইপ নেই, অন্তহীন চ্যাটও নেই।")}</p>
     <ol class="jr">{"".join(cards)}</ol>
     <p class="jr-end"><i class="jr-cup" aria-hidden="true">☕</i>{both("Then, adda.", "তারপর, আড্ডা।")}</p>
   </section>"""
@@ -910,16 +883,18 @@ def home():
   </section>
 
   <section class="safety" aria-labelledby="safe">
-    <div class="safety-head">
-      <h2 id="safe">{both("Safe by design", "শুরু থেকেই নিরাপদ")}</h2>
+    <div class="safety-main">
+      <div class="safety-head">
+        <h2 id="safe">{both("Safe by design", "শুরু থেকেই নিরাপদ")}</h2>
+      </div>
+      <ul>{safety_html}</ul>
     </div>
-    <ul>{safety_html}</ul>
+    <div class="safety-shot" aria-hidden="true"><img src="{asset("img/app-safety.webp")}" alt="" width="720" height="1520" loading="lazy"></div>
   </section>
 
   <section class="faq ask" aria-labelledby="qa">
     <div class="ask-head">
       <h2 id="qa">{both("Questions", "প্রশ্ন")}</h2>
-      <p class="ask-lede">{both("Ask us anything. Tap a question and Mon Mela replies.", "যা খুশি জিজ্ঞেস করুন। প্রশ্নে ট্যাপ করুন, মনমেলা উত্তর দেবে।")}</p>
     </div>
     <div class="ask-chat">{faq_html}</div>
     <p class="ask-more">{both("Can't find your answer?", "উত্তর পেলেন না?")} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
