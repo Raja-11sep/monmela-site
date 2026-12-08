@@ -209,6 +209,14 @@ def social_links():
 UP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
 
 
+def foot_cta():
+    """Home page only: the one closing line and button, at the top of the footer."""
+    return f"""<div class="foot-cta">
+      <p>{both("It's free. Find your adda near you.", "বিনামূল্যে। খুঁজে নিন কাছের আড্ডা।")}</p>
+      {get_app_button("btn btn-dark btn-big", label=("Download free on Google Play", "Google Play-তে ফ্রি ডাউনলোড")).replace('">', '">' + PLAY_ICON, 1)}
+    </div>"""
+
+
 def footer(on_home=False):
     """Footer on every page, on marigold (the page opens and closes in the same yellow): the logo and
     name, the Help links, a dark card to write to us, the Instagram / Facebook buttons in their own
@@ -222,6 +230,7 @@ def footer(on_home=False):
         ("terms.html", "Terms", "শর্তাবলি"), ("privacy.html", "Privacy", "প্রাইভেসি"),
         ("child-safety.html", "Child safety", "শিশু সুরক্ষা"), ("delete-account.html", "Delete account", "অ্যাকাউন্ট মুছুন")])
     return f"""<footer class="site-foot">
+  {foot_cta() if on_home else ""}
   <div class="foot-inner">
     <div class="foot-brand">
       <a class="foot-wm" href="./">{LOGO}<span lang="en">Mon Mela</span></a>
@@ -650,8 +659,9 @@ def home_hero_marigold():
   <div class="hero-mg-inner">
     <div class="hero-mg-text">
       <h1><span class="mg-word">{both("Bengali", "বাঙালি")}</span><span class="mg-rest">{both("friends, near you.", "বন্ধু, আপনার কাছেই।")}</span></h1>
-      <p class="mg-lede">{both("Every member is checked with a live selfie before they can see anyone, and the chat opens only when both of you say yes. Find friends nearby who love what you love.",
-                               "কাউকে দেখার আগে প্রত্যেক সদস্যকে লাইভ সেলফিতে যাচাই করা হয়, আর দুজনেই রাজি হলে তবেই চ্যাট খোলে। কাছেই খুঁজে নিন মনের মতো বন্ধু।")}</p>
+      <p class="mg-warm">{both("Your own adda, even in a new city.", "নতুন শহরেও নিজের আড্ডা।")}</p>
+      <p class="mg-lede">{both("Every member is checked with a live selfie before they can see anyone, and the chat opens only when both of you say yes.",
+                               "কাউকে দেখার আগে প্রত্যেক সদস্যকে লাইভ সেলফিতে যাচাই করা হয়, আর দুজনেই রাজি হলে তবেই চ্যাট খোলে।")}</p>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="mg-ticks">{ticks}</ul>
     </div>
@@ -836,18 +846,9 @@ def with_home_brand(html):
 
 def home():
     safety = [
-        ("chat", "The chat opens only when both of you say yes. Until then, nobody can message you.",
-         "দুজনেই রাজি হলে তবেই চ্যাট খোলে। তার আগে কেউ আপনাকে মেসেজ করতে পারে না।"),
-        ("people", "Want to meet only women, or only men? Pick it in Show me. It works both ways: only they see you too.",
-         "শুধু মহিলা বা শুধু পুরুষদের সঙ্গে আলাপ করতে চান? 'দেখাও' থেকে বেছে নিন। দু-দিকেই কাজ করে: তখন শুধু তাঁরাই আপনাকে দেখবেন।"),
-        ("badge", "A ✓ Photo verified badge shows who has matched a live selfie to their photos.",
-         "✓ ছবি যাচাই ব্যাজ দেখায় কে লাইভ সেলফি দিয়ে নিজের ছবি মিলিয়েছেন।"),
-        ("flag", "Block or report anyone in two taps. Our team reviews reports.",
-         "দু-ট্যাপে ব্লক বা রিপোর্ট। রিপোর্ট আমাদের টিম খতিয়ে দেখে।"),
-        ("phone", "Call 112 (emergency) or 181 (women's helpline) straight from any chat.",
-         "যেকোনো চ্যাট থেকে সরাসরি ১১২ (জরুরি) বা ১৮১ (মহিলা হেল্পলাইন)-এ ফোন।"),
-        ("lock", "Screenshots and screen recording are blocked in the app, and others see only your district, never your exact location.",
-         "অ্যাপে স্ক্রিনশট আর স্ক্রিন রেকর্ডিং বন্ধ, আর অন্যরা শুধু আপনার জেলা দেখেন, সঠিক লোকেশন কখনও নয়।"),
+        ("badge", "Every member is checked with a live selfie.", "প্রত্যেক সদস্য লাইভ সেলফিতে যাচাই করা।"),
+        ("chat", "Chat opens only when both of you say yes.", "দুজনেই রাজি হলে তবেই চ্যাট।"),
+        ("flag", "Block or report in two taps. Call 112 or 181 from any chat.", "দু-ট্যাপে ব্লক বা রিপোর্ট। যেকোনো চ্যাট থেকে ১১২ বা ১৮১-এ ফোন।"),
     ]
     safety_html = "".join(f'<li>{icon(i)}<p>{both(en, bn)}</p></li>' for i, en, bn in safety)
 
@@ -864,12 +865,6 @@ def home():
         ("Who can see my photos?", "আমার ছবি কারা দেখতে পান?",
          "Only members who get you as a suggestion, and people you have a connection request with. Never anyone you block, and never the open internet.",
          "শুধু সেই সদস্যরা যাঁদের তালিকায় আপনি আছেন, আর যাঁদের সঙ্গে কানেকশন রিকোয়েস্ট আছে। যাঁদের ব্লক করেছেন তাঁরা নন, আর ইন্টারনেটে খোলা কখনও নয়।"),
-        ("When can I download it?", "কবে ডাউনলোড করতে পারব?",
-         'Now, on Android: <a href="download.html">download Mon Mela here</a>. It comes to Google Play soon; iPhone follows later.',
-         'এখনই, অ্যান্ড্রয়েডে: <a href="download.html">এখান থেকে মনমেলা ডাউনলোড করুন</a>। শিগগিরই Google Play-তে আসছে; iPhone পরে।'),
-        ("How do I delete my account?", "অ্যাকাউন্ট কীভাবে মুছব?",
-         'In the app: Profile, then Delete account. <a href="delete-account.html">More about deleting your account</a>.',
-         'অ্যাপে: প্রোফাইল, তারপর অ্যাকাউন্ট মুছুন। <a href="delete-account.html">অ্যাকাউন্ট মোছা নিয়ে বিস্তারিত</a>।'),
         ("Who runs Mon Mela?", "মনমেলা কে চালান?",
          f'Mon Mela is run by Dhritisha Palmal in West Bengal, who is also our Grievance Officer. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
          f'মনমেলা পরিচালনা করেন পশ্চিমবঙ্গের Dhritisha Palmal, যিনি আমাদের অভিযোগ আধিকারিকও। লিখুন <a href="mailto:{EMAIL}">{EMAIL}</a>-এ।'),
@@ -878,7 +873,7 @@ def home():
     # reply (motion.js shows it "typing" first). The first one starts open to show how it works.
     typing = '<span class="ask-typing" aria-hidden="true"><i></i><i></i><i></i></span>'
     faq_html = "".join(
-        f'<details{" open" if i == 0 else ""}><summary>{both(q_en, q_bn)}</summary>{typing}<p>{both(a_en, a_bn)}</p></details>'
+        f'<details><summary>{both(q_en, q_bn)}</summary>{typing}<p>{both(a_en, a_bn)}</p></details>'
         for i, (q_en, q_bn, a_en, a_bn) in enumerate(faq))
 
     # Title and description: the words people actually search for (Bengali friendship app,
@@ -893,20 +888,18 @@ def home():
 
   {home_how_steps() if HERO_STYLE == "marigold" else home_how() if HERO_STYLE == "light" else home_gives()}
 
-  {story_section()}
 
 
   <section class="adda" aria-labelledby="adda-h">
     <div class="adda-text">
       <h2 id="adda-h">{both("Adda Tables: meet in a small group", "আড্ডা টেবিল: ছোট দলে দেখা")}</h2>
       <p class="adda-lede">{both(
-          "Rather meet a few people at once? Join a table of 3 to 6 at a café, a phuchka stall, a park or College Street.",
-          "একসঙ্গে কয়েকজনের সঙ্গে আলাপ করতে চান? ক্যাফে, ফুচকার দোকান, পার্ক বা কলেজ স্ট্রিটে ৩ থেকে ৬ জনের আড্ডায় যোগ দিন।")}</p>
+          "Meet 3 to 6 people at a café, a phuchka stall or a park.",
+          "ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ৬ জনের আড্ডা।")}</p>
       <ul class="adda-points">
         <li>{icon("badge")}<p>{both("A photo-verified member hosts every table.", "প্রতিটি আড্ডা বসান ছবি-যাচাই করা একজন সদস্য।")}</p></li>
         <li class="pt-wait">{icon("chat")}<p>{both("Ask for a seat. You join when the host says yes.", "জায়গা চান। আয়োজক রাজি হলে যোগ দিন।")}</p></li>
         <li class="pt-in">{icon("pin")}<p>{both("The exact spot and the group chat open only for the people at the table.", "ঠিক জায়গা আর গ্রুপ চ্যাট খোলে শুধু আড্ডার মানুষদের জন্য।")}</p></li>
-        <li>{icon("people")}<p>{both("Women can host women-only addas.", "মহিলারা শুধু মহিলাদের আড্ডা বসাতে পারেন।")}</p></li>
       </ul>
     </div>
     <div class="adda-art" aria-hidden="true">
@@ -919,8 +912,6 @@ def home():
   <section class="safety" aria-labelledby="safe">
     <div class="safety-head">
       <h2 id="safe">{both("Safe by design", "শুরু থেকেই নিরাপদ")}</h2>
-      <p>{both("Built first for the people who usually feel least safe on social apps.",
-               "সোশ্যাল অ্যাপে যাঁরা সবচেয়ে কম নিরাপদ বোধ করেন, তাঁদের কথা ভেবেই তৈরি।")}</p>
     </div>
     <ul>{safety_html}</ul>
   </section>
@@ -934,8 +925,22 @@ def home():
     <p class="ask-more">{both("Can't find your answer?", "উত্তর পেলেন না?")} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </section>
 
-  {home_ready()}
 </main>
+<a class="sticky-dl" href="{PLAY_URL or 'download.html'}" aria-hidden="true" tabindex="-1">{PLAY_ICON}{both("Download free on Google Play", "Google Play-তে ফ্রি ডাউনলোড")}</a>
+<script>
+  // Phones: a slim Download bar appears once the top section has scrolled away, and hides at the footer.
+  document.addEventListener("DOMContentLoaded", () => {{
+    const bar = document.querySelector(".sticky-dl"), hero = document.querySelector(".hero-mg"),
+          foot = document.querySelector(".site-foot");
+    if (!bar || !hero || !foot || !("IntersectionObserver" in window)) return;
+    const seen = new Map();
+    const io = new IntersectionObserver(es => {{
+      es.forEach(e => seen.set(e.target, e.isIntersecting));
+      bar.classList.toggle("on", !seen.get(hero) && !seen.get(foot));
+    }});
+    io.observe(hero); io.observe(foot);
+  }});
+</script>
 {footer(on_home=True)}
 </body>
 </html>

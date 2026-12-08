@@ -1436,3 +1436,43 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
   .hv-ticks { flex-direction: column; justify-content: flex-start; font-size: 17px; gap: 10px; }
   .hv-player { width: 320px; }
 }
+
+/* ---------- calmer home (Dec 2026): one warm line, light Adda + Safety bands, footer CTA, phone Download bar */
+.mg-warm { margin: 14px 0 0; font: 700 clamp(20px, 2vw, 26px)/1.3 var(--display); color: var(--dusk); }
+.home .adda { background: #fff; }
+.home .safety {
+  display: block; text-align: center; color: var(--ink);
+  background: radial-gradient(60% 80% at 50% 0%, rgba(245, 176, 35, .14), transparent 70%), var(--paper);
+}
+.home .safety h2 { color: var(--dusk); margin-bottom: 28px; }
+.home .safety ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1040px; margin: 0 auto; }
+.home .safety li { display: grid; justify-items: center; gap: 12px; padding: 24px 20px; border-radius: 22px; background: #fff; box-shadow: 0 14px 30px -22px rgba(11, 59, 55, .45); }
+.home .safety li p { margin: 0; font-size: 17px; color: var(--ink); }
+.home .safety .icon { background: var(--mint); stroke: var(--teal-deep); }
+@media (max-width: 860px) { .home .safety ul { grid-template-columns: 1fr; } .home .safety li { grid-template-columns: auto 1fr; justify-items: start; text-align: left; } }
+.foot-cta { max-width: 1160px; margin: 0 auto 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding-bottom: 28px; margin-bottom: 8px; border-bottom: 1px dashed rgba(11, 59, 55, .25); }
+.foot-cta p { margin: 0; font: 700 clamp(22px, 2.4vw, 30px)/1.25 var(--display); color: var(--dusk); }
+.sticky-dl { display: none; }
+@media (max-width: 899px) {
+  .foot-cta { justify-content: center; text-align: center; }
+  .sticky-dl {
+    display: flex; align-items: center; justify-content: center; gap: 10px; position: fixed; z-index: 40;
+    left: 14px; right: 14px; bottom: 14px; padding: 14px 18px; border-radius: 99px; background: var(--dusk); color: #fff;
+    font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+    translate: 0 140%; transition: translate .25s ease;
+  }
+  .sticky-dl.on { translate: 0 0; }
+  .sticky-dl svg { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-dl { transition: none; } }
+
+.foot-cta { padding: 8px 22px 28px; }
+.foot-cta svg { width: 22px; height: 22px; flex: none; }
+.foot-cta .btn { display: inline-flex; align-items: center; gap: 10px; }
+/* phones: the three step cards become a sideways swipe (one card + a peek of the next) */
+@media (max-width: 899px) {
+  .jr { display: flex; max-width: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+        margin-left: -22px; margin-right: -22px; padding: 0 22px 6px; scrollbar-width: none; }
+  .jr::-webkit-scrollbar { display: none; }
+  .jr li { flex: 0 0 82%; scroll-snap-align: center; height: 420px; }
+}
