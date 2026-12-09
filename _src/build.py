@@ -145,7 +145,6 @@ def head(title_en, title_bn, description, path="", extra=""):
 <link rel="preload" href="fonts/anek-bangla-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset("style.css")}">
 <script src="{asset("site.js")}"></script>
-{script("music.js")}
 {extra}
 </head>"""
 
@@ -235,8 +234,7 @@ def footer(on_home=False):
     <a class="foot-up" href="#">{UP_ICON}<span>{both("Back to top", "ওপরে যান")}</span></a>
     <p>{both("© 2026 Mon Mela · Made in West Bengal", "© ২০২৬ মনমেলা · পশ্চিমবঙ্গে তৈরি")}</p>
   </div>
-</footer>
-{music_player()}"""
+</footer>"""
 
 
 def page(file, title_en, title_bn, sub_en, sub_bn, body_en, body_bn):
@@ -443,21 +441,6 @@ STORY = [
 ]
 
 
-def music_button(cls="", play=("Play with music", "গান চালিয়ে দেখুন")):
-    """A music on/off button (music.js shows it; without JavaScript there's no music).
-    The story has one under its title."""
-    return (f'<button class="music-btn {cls}" type="button" aria-pressed="false" hidden>'
-            f'<span class="mb-icon" aria-hidden="true"><i></i><i></i><i></i></span>'
-            f'<span class="mb-play">{both(*play)}</span>'
-            f'<span class="mb-pause">{both("Pause music", "গান থামান")}</span></button>')
-
-
-def music_player():
-    """The site's music track (loaded only when it plays). Only the story's own button plays it;
-    the floating button on every page was retired (Nov 2026) for a calmer look."""
-    return f'<audio class="site-audio" src="{asset("audio/story-theme.mp3")}" preload="none" loop></audio>'
-
-
 def story_section():
     """Three chapters. Phones (and no JavaScript): each chapter is a picture card with its text.
     Wide screens with story.js: the pictures sit in one sticky frame on the right and cross-fade
@@ -480,8 +463,6 @@ def story_section():
     <div class="story-head">
       <h2 id="story-h">{both("A story of friendship", "একটা বন্ধুত্বের গল্প")}</h2>
       <p>{both("Three small moments, the way friendships start in Bengal.", "তিনটে ছোট মুহূর্ত, বাংলায় যেভাবে বন্ধুত্ব শুরু হয়।")}</p>
-      {music_button()}
-      <p class="music-tune" hidden>{both("Tune: Purano Sei Diner Kotha", "সুর: পুরানো সেই দিনের কথা")}</p>
     </div>
     <div class="story-body">
       <ol class="story-chapters">{"".join(chapters)}</ol>
