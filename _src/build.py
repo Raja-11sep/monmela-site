@@ -897,7 +897,6 @@ def home():
       <h2 id="qa">{both("Questions", "প্রশ্ন")}</h2>
     </div>
     <div class="ask-chat">{faq_html}</div>
-    <p class="ask-more">{both("Can't find your answer?", "উত্তর পেলেন না?")} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </section>
 
 </main>
