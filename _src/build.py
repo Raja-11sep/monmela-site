@@ -211,7 +211,7 @@ def footer(on_home=False):
         return f'<div class="foot-col"><h2>{both(title_en, title_bn)}</h2><ul>{lis}</ul></div>'
 
     help_ = group("Help", "সাহায্য", [
-        ("terms.html", "Terms", "শর্তাবলি"), ("privacy.html", "Privacy", "প্রাইভেসি"),
+        ("help.html", "Help", "সাহায্য"), ("terms.html", "Terms", "শর্তাবলি"), ("privacy.html", "Privacy", "প্রাইভেসি"),
         ("child-safety.html", "Child safety", "শিশু সুরক্ষা"), ("delete-account.html", "Delete account", "অ্যাকাউন্ট মুছুন")])
     return f"""<footer class="site-foot">
   <div class="foot-inner">
@@ -264,6 +264,119 @@ def page(file, title_en, title_bn, sub_en, sub_bn, body_en, body_bn):
 def load(name):
     return (PAGES / name).read_text(encoding="utf-8").replace("{EMAIL}", EMAIL) \
         .replace("{UPDATED_EN}", UPDATED_EN).replace("{UPDATED_BN}", UPDATED_BN)
+
+
+# ---------------------------------------------------------------- help page
+
+# Help: the questions real members ask, grouped by topic. Each answer is 1–3 sentences;
+# only what the app really does today (check against the current build before editing).
+HELP = [
+    (("Getting started", "শুরু করা"), [
+        (("Who can join Mon Mela?", "মনমেলায় কারা যোগ দিতে পারেন?"),
+         ("Anyone aged 18 or older in West Bengal. Your date of birth is checked when you sign up.",
+          "পশ্চিমবঙ্গের ১৮ বছর বা তার বেশি বয়সি যে কেউ। সাইন আপের সময় জন্মতারিখ যাচাই করা হয়।")),
+        (("Is it free?", "এটা কি ফ্রি?"),
+         ("Yes. Mon Mela is free, with no ads.", "হ্যাঁ। মনমেলা ফ্রি, কোনো বিজ্ঞাপন নেই।")),
+        (("Why do I sign in with Google?", "Google দিয়ে কেন সাইন ইন করতে হয়?"),
+         ("It's quick and safe, with no new password to remember. We get only your name and email, and we never post anything.",
+          "দ্রুত আর নিরাপদ, নতুন পাসওয়ার্ড মনে রাখতে হয় না। আমরা শুধু আপনার নাম আর ইমেল পাই, কিছুই পোস্ট করি না।")),
+        (("Is there an iPhone app?", "iPhone-এর অ্যাপ আছে?"),
+         ("Not yet. Mon Mela is on Android now, and iPhone is coming.", "এখনও নয়। মনমেলা এখন Android-এ আছে, iPhone শিগগিরই আসছে।")),
+        (("How do I switch between Bengali and English?", "বাংলা আর ইংরেজির মধ্যে কীভাবে বদলাব?"),
+         ("Tap বাংলা / English at the top of the Me tab.", "আমি ট্যাবের ওপরে বাংলা / English-এ ট্যাপ করুন।")),
+    ]),
+    (("Photo verification", "ছবি যাচাই"), [
+        (("How does verification work?", "যাচাই কীভাবে হয়?"),
+         ("You take a live selfie copying the hand signs shown on screen. Our team checks it against your profile photos, and verified profiles get a ✓.",
+          "স্ক্রিনে দেখানো হাতের ভঙ্গি নকল করে একটা লাইভ সেলফি তুলুন। আমাদের টিম সেটা আপনার প্রোফাইলের ছবির সঙ্গে মিলিয়ে দেখে, যাচাই হলে প্রোফাইলে ✓ বসে।")),
+        (("Why do I need to be verified?", "যাচাই কেন দরকার?"),
+         ("So everyone you meet is a real person. You see other members only after you're verified.",
+          "যাতে যাঁর সঙ্গেই আলাপ হোক, তিনি আসল মানুষ হন। যাচাই হওয়ার পরেই অন্য সদস্যদের দেখতে পাবেন।")),
+        (("How long does it take?", "কত সময় লাগে?"),
+         ("Usually a few hours, and at most a day.", "সাধারণত কয়েক ঘণ্টা, বড়জোর এক দিন।")),
+        (("My selfie was rejected. What now?", "আমার সেলফি বাতিল হয়েছে। এখন কী করব?"),
+         ("Usually the face wasn't clear, the hand signs didn't match, or your profile photos don't clearly show you. Use clear photos of yourself, find good light, and take the selfie again from the Me tab.",
+          "সাধারণত মুখ পরিষ্কার ছিল না, হাতের ভঙ্গি মেলেনি, বা প্রোফাইলের ছবিতে আপনাকে স্পষ্ট দেখা যায় না। নিজের পরিষ্কার ছবি দিন, ভালো আলোয় আমি ট্যাব থেকে আবার সেলফি তুলুন।")),
+    ]),
+    (("Picks and waves", "পছন্দ আর হাত নাড়া"), [
+        (("Why don't I see any picks?", "কোনো পছন্দ দেখাচ্ছে না কেন?"),
+         ("Check three things: you're verified, your profile and quiz are complete (at least 7 answers), and your filters aren't too narrow. New picks arrive every morning.",
+          "তিনটে জিনিস দেখুন: আপনি যাচাই হয়েছেন, প্রোফাইল আর কুইজ পুরো (অন্তত ৭টা উত্তর), আর ফিল্টার খুব সরু নয়। রোজ সকালে নতুন পছন্দ আসে।")),
+        (("How many picks do I get?", "কতজন পছন্দ পাব?"),
+         ("15 at a time, and up to 45 a day with Show more.", "একবারে ১৫ জন, আর \"আরও দেখুন\" দিয়ে দিনে ৪৫ জন পর্যন্ত।")),
+        (("What does the match % mean?", "মিল % মানে কী?"),
+         ("How well your quiz answers fit each other's, both ways. The chips under the photo show what you share.",
+          "দুজনের কুইজের উত্তর দুদিক থেকে কতটা মেলে। ছবির নিচের চিপগুলোয় দেখা যায় কোথায় মিল।")),
+        (("What's the difference between a wave and a friend request?", "হাত নাড়া আর ফ্রেন্ড রিকোয়েস্টের পার্থক্য কী?"),
+         ("If you both wave at each other, the chat opens. You can also send a friend request, and the chat opens when they accept.",
+          "দুজনেই একে অপরকে হাত নাড়লে চ্যাট খুলে যায়। চাইলে ফ্রেন্ড রিকোয়েস্টও পাঠাতে পারেন, উনি রাজি হলে চ্যাট খোলে।")),
+    ]),
+    (("Chats and addas", "চ্যাট আর আড্ডা"), [
+        (("Why can't I message someone?", "কাউকে মেসেজ করতে পারছি না কেন?"),
+         ("A chat opens only when both of you say yes. Until then, they can't message you either.",
+          "দুজনেই রাজি হলে তবেই চ্যাট খোলে। তার আগে উনিও আপনাকে মেসেজ করতে পারবেন না।")),
+        (("Can I send photos or voice notes?", "ছবি বা ভয়েস মেসেজ পাঠানো যায়?"),
+         ("Not for now. Chats are text only, for everyone's safety.", "আপাতত না। সবার নিরাপত্তার জন্য চ্যাটে শুধু লেখা।")),
+        (("What is an Adda Table?", "আড্ডা টেবিল কী?"),
+         ("A small meet-up at a public place. Anyone can host one with a topic, place, time and seats, and the host decides who joins.",
+          "কোনো পাবলিক জায়গায় ছোট একটা আড্ডা। যে কেউ বিষয়, জায়গা, সময় আর আসন ঠিক করে আড্ডা ডাকতে পারেন, কে আসবেন সেটা ঠিক করেন হোস্ট।")),
+        (("I asked to join an adda. What happens next?", "আড্ডায় যোগ দিতে চেয়েছি। এরপর কী?"),
+         ("The host sees your request and accepts or declines it. You'll get a notification, and the adda shows in your Adda tab.",
+          "হোস্ট আপনার অনুরোধ দেখে রাজি হন বা না করেন। আপনি নোটিফিকেশন পাবেন, আর আড্ডাটা আপনার আড্ডা ট্যাবে দেখাবে।")),
+    ]),
+    (("Safety", "নিরাপত্তা"), [
+        (("How do I block or report someone?", "কাউকে ব্লক বা রিপোর্ট কীভাবে করব?"),
+         ("Open their profile or chat, tap the ⋮ menu, and choose Block or Report. A block hides you from each other completely.",
+          "ওঁর প্রোফাইল বা চ্যাট খুলে ⋮ মেনুতে ট্যাপ করে ব্লক বা রিপোর্ট বাছুন। ব্লক করলে আপনারা একে অপরকে আর দেখতে পাবেন না।")),
+        (("What happens after I report?", "রিপোর্ট করার পর কী হয়?"),
+         ("Our team reviews every report, the serious ones first. We reply within 24 hours and resolve within 7 days, and intimate or fake images are removed within 2 hours. They're never told who reported them.",
+          "আমাদের টিম প্রতিটা রিপোর্ট দেখে, গুরুতরগুলো আগে। ২৪ ঘণ্টার মধ্যে উত্তর দিই, ৭ দিনের মধ্যে সমাধান করি, আর অন্তরঙ্গ বা ভুয়ো ছবি ২ ঘণ্টার মধ্যে সরাই। কে রিপোর্ট করেছেন, সেটা কখনও জানানো হয় না।")),
+        (("Tips for meeting someone the first time", "প্রথম দেখা করার আগে কয়েকটা কথা"),
+         ("Meet in a busy public place, tell a friend where you're going, and travel on your own. In an emergency call 112, or 181 for the women's helpline.",
+          "লোকজন থাকে এমন পাবলিক জায়গায় দেখা করুন, কোথায় যাচ্ছেন কোনো বন্ধুকে জানান, আর নিজে যাতায়াত করুন। বিপদে ১১২-এ ফোন করুন, মহিলা হেল্পলাইন ১৮১।")),
+    ]),
+    (("Account and app", "অ্যাকাউন্ট আর অ্যাপ"), [
+        (("How do I change my photos, name or bio?", "ছবি, নাম বা পরিচয় কীভাবে বদলাব?"),
+         ("Go to Me, then Edit profile. If your date of birth is wrong, write to us.",
+          "আমি ট্যাবে গিয়ে প্রোফাইল এডিট করুন। জন্মতারিখ ভুল থাকলে আমাদের লিখুন।")),
+        (("Can I take a break?", "কিছুদিনের বিরতি নেওয়া যায়?"),
+         ("Yes. Pause your profile in Account and you stop appearing in picks. Your chats stay.",
+          "হ্যাঁ। অ্যাকাউন্টে প্রোফাইল পজ করলে আপনাকে আর কারও পছন্দে দেখাবে না। চ্যাট থেকে যাবে।")),
+        (("How do I delete my account?", "অ্যাকাউন্ট কীভাবে মুছব?"),
+         ('Go to Me, then Account, then Delete account. It removes your profile, photos and chats. <a href="delete-account.html">More on deleting</a>.',
+          'আমি → অ্যাকাউন্ট → অ্যাকাউন্ট মুছুন। এতে প্রোফাইল, ছবি আর চ্যাট মুছে যায়। <a href="delete-account.html">বিস্তারিত</a>।')),
+        (("I'm not getting notifications", "নোটিফিকেশন আসছে না"),
+         ("On your phone, open Settings, then Apps, then Mon Mela, and turn notifications on. Also check that battery saver isn't stopping the app.",
+          "ফোনের সেটিংস → অ্যাপ → মনমেলা-তে গিয়ে নোটিফিকেশন চালু করুন। ব্যাটারি সেভার অ্যাপ আটকাচ্ছে কি না, সেটাও দেখুন।")),
+        (("The app keeps asking me to update", "অ্যাপ বারবার আপডেট করতে বলছে"),
+         ("Update Mon Mela from the Play Store. If Play shows no update yet, wait a few hours and try again; Google sends updates out gradually.",
+          "Play Store থেকে মনমেলা আপডেট করুন। Play-তে আপডেট না দেখালে কয়েক ঘণ্টা পরে আবার দেখুন, Google ধাপে ধাপে আপডেট পাঠায়।")),
+    ]),
+]
+
+
+def help_page():
+    """help.html: every Help question, grouped, in both languages, with FAQ markup for Google."""
+    def body(lang):
+        i = 0 if lang == "en" else 1
+        out = []
+        for title, items in HELP:
+            qs = "".join(f"<details><summary>{q[i]}</summary><p>{a[i]}</p></details>" for q, a in items)
+            out.append(f'<section class="help-group"><h2>{title[i]}</h2>{qs}</section>')
+        still = ("Still stuck? Write to us at", "এখনও সমস্যা? আমাদের লিখুন")[i]
+        out.append(f'<p class="help-still">{still} <a href="mailto:{EMAIL}">{EMAIL}</a></p>')
+        return "\n".join(out)
+    page("help.html", "Help", "সাহায্য", "Answers to common questions about Mon Mela",
+         "মনমেলা নিয়ে সাধারণ প্রশ্নের উত্তর", body("en"), body("bn"))
+    # FAQ structured data (English), so Google can show answers for searches like "Mon Mela verification".
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q[0],
+         "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a[0])}}
+        for _, items in HELP for q, a in items]}
+    path = ROOT / "help.html"
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "</head>", f'<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>\n</head>', 1),
+        encoding="utf-8")
 
 
 # ---------------------------------------------------------------- home page
@@ -977,7 +1090,7 @@ def sitemap():
     """sitemap.xml: every public page with today's date, so Google finds and re-reads them.
     The URLs match each page's canonical link."""
     today = datetime.date.today().isoformat()
-    paths = ["", "download", "join", "ambassador", "partners", "creators", "host", "privacy.html", "terms.html", "delete-account.html", "child-safety.html"]
+    paths = ["", "download", "join", "ambassador", "partners", "creators", "host", "help.html", "privacy.html", "terms.html", "delete-account.html", "child-safety.html"]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>\n" for p in paths)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1753,6 +1866,7 @@ page("delete-account.html", "Delete your account", "অ্যাকাউন্�
 page("child-safety.html", "Child Safety Standards", "শিশু সুরক্ষা নীতি",
      f"Last updated: {UPDATED_EN}", f"সর্বশেষ আপডেট: {UPDATED_BN}",
      load("child.en.html"), load("child.bn.html"))
+help_page()
 adda()
 join_hub()
 ambassador()

@@ -1621,3 +1621,17 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
   .ask details { width: 100%; max-width: 560px; margin-left: auto; margin-right: auto; }
 }
 .home .ask details p { text-align: left; }   /* answers read left to right even when the questions are centred */
+
+/* ---------- Help page (Dec 2026): topics with open/close questions */
+.help-group { margin: 0 0 34px; }
+.help-group h2 { margin: 0 0 8px; font-size: 22px; color: var(--dusk); }
+.help-group details { border-top: 1px solid var(--line); }
+.help-group details:last-child { border-bottom: 1px solid var(--line); }
+.help-group summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; font-weight: 600; color: var(--dusk); }
+.help-group summary::-webkit-details-marker { display: none; }
+.help-group summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--paper); font-size: 20px; line-height: 1; transition: transform .2s; }
+.help-group details[open] summary::after { transform: rotate(45deg); background: var(--marigold); }
+.help-group details p { margin: 0 0 18px; color: var(--muted); max-width: 40em; }
+.help-group details p a, .help-still a { color: var(--dusk); font-weight: 600; }
+.help-still { margin-top: 10px; padding: 18px 20px; border-radius: 16px; background: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .help-group summary::after { transition: none; } }
