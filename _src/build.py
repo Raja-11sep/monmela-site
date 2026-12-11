@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "3 December 2026"
-UPDATED_BN = "৩ ডিসেম্বর ২০২৬"
+UPDATED_EN = "11 December 2026"
+UPDATED_BN = "১১ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -318,11 +318,36 @@ HELP = [
         (("Can I send photos or voice notes?", "ছবি বা ভয়েস মেসেজ পাঠানো যায়?"),
          ("Not for now. Chats are text only, for everyone's safety.", "আপাতত না। সবার নিরাপত্তার জন্য চ্যাটে শুধু লেখা।")),
         (("What is an Adda Table?", "আড্ডা টেবিল কী?"),
-         ("A small meet-up at a public place. Anyone can host one with a topic, place, time and seats, and the host decides who joins.",
-          "কোনো পাবলিক জায়গায় ছোট একটা আড্ডা। যে কেউ বিষয়, জায়গা, সময় আর আসন ঠিক করে আড্ডা ডাকতে পারেন, কে আসবেন সেটা ঠিক করেন হোস্ট।")),
+         ("A small meet-up of 3 to 10 people at a public place. A photo-verified member hosts it with a topic, place, time and seats, and the host decides who joins.",
+          "কোনো পাবলিক জায়গায় ৩ থেকে ১০ জনের ছোট একটা আড্ডা। ছবি ভেরিফায়েড কেউ বিষয়, জায়গা, সময় আর আসন ঠিক করে আড্ডা ডাকেন, কে আসবেন সেটা ঠিক করেন হোস্ট।")),
         (("I asked to join an adda. What happens next?", "আড্ডায় যোগ দিতে চেয়েছি। এরপর কী?"),
          ("The host sees your request and accepts or declines it. You'll get a notification, and the adda shows in your Adda tab.",
           "হোস্ট আপনার অনুরোধ দেখে রাজি হন বা না করেন। আপনি নোটিফিকেশন পাবেন, আর আড্ডাটা আপনার আড্ডা ট্যাবে দেখাবে।")),
+        (("How do I delete a message or see who saw it?", "মেসেজ কীভাবে মুছব, বা কে দেখেছে কীভাবে জানব?"),
+         ("In an adda chat, press and hold a message. Seen by shows who has read it. Delete removes it for everyone (your own messages within 1 hour; the host can delete any message) or only from your phone. The host can also pin one message for everyone.",
+          "আড্ডার চ্যাটে মেসেজটা চেপে ধরুন। \"কে কে দেখেছে\"-তে দেখবেন কে পড়েছেন। \"মুছে ফেলুন\" দিয়ে সবার জন্য মোছা যায় (নিজের মেসেজ ১ ঘণ্টার মধ্যে, হোস্ট যেকোনো সময়), বা শুধু নিজের ফোন থেকে। হোস্ট একটা মেসেজ সবার জন্য পিনও করতে পারেন।")),
+    ]),
+    (("Games and Top players", "খেলা আর সেরা খেলোয়াড়"), [
+        (("How do I play a game?", "খেলা কীভাবে খেলব?"),
+         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Tic-Tac-Toe and Connect 4. Both of you need to be photo verified.",
+          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। কাটাকুটি আর চার মেলাও খেলা যায়। দুজনেরই ছবি ভেরিফায়েড হতে হবে।")),
+        (("What if my friend doesn't move?", "বন্ধু চাল না দিলে কী হবে?"),
+         ("After a day, the player whose turn it is gets a reminder. If they still don't move for 3 days, they lose and you win. You can also give up any time, and the other player wins.",
+          "এক দিন পরে যাঁর চাল, তিনি রিমাইন্ডার পান। ৩ দিনেও চাল না দিলে তিনি হারেন, আপনি জেতেন। যেকোনো সময় হার মানাও যায়, তখন অন্যজন জেতেন।")),
+        (("What is Top players?", "সেরা খেলোয়াড় কী?"),
+         ("A list of the best players across Bengal, this week and all time. A win is 3 points and a draw 1. You join after 5 games, with your first name and a small photo. It updates every 15 minutes.",
+          "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, এই সপ্তাহের আর সব সময়ের। জিতলে ৩ পয়েন্ট, ড্র হলে ১। ৫টা খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ১৫ মিনিটে আপডেট হয়।")),
+        (("How do I hide myself from Top players?", "সেরা খেলোয়াড় তালিকা থেকে নিজেকে কীভাবে লুকোব?"),
+         ("In the Games tab, turn off Show me on Top players. You're removed at once. Nobody can open your profile or message you from the list.",
+          "খেলা ট্যাবে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করুন। সঙ্গে সঙ্গে সরে যাবেন। তালিকা থেকে কেউ আপনার প্রোফাইল খুলতে বা মেসেজ করতে পারেন না।")),
+    ]),
+    (("Mon Mela Community", "মনমেলা কমিউনিটি"), [
+        (("What is the Mon Mela Community?", "মনমেলা কমিউনিটি কী?"),
+         ("One chat where members talk with our team, plus Ideas, where you suggest features and vote for the ones you want. Find it on the Me tab.",
+          "একটা চ্যাট, যেখানে সদস্যরা আমাদের টিমের সঙ্গে কথা বলেন, আর আইডিয়া, যেখানে নতুন কিছুর প্রস্তাব দেন আর পছন্দেরগুলোয় ভোট দেন। আমি ট্যাবে পাবেন।")),
+        (("Why is the Community only for verified members?", "কমিউনিটি শুধু ভেরিফায়েড সদস্যদের জন্য কেন?"),
+         ("So everyone there is a real person. Names in the Community can't be opened, and nobody can message you privately from it.",
+          "যাতে সেখানে সবাই আসল মানুষ হন। কমিউনিটিতে নাম খোলা যায় না, আর সেখান থেকে কেউ আপনাকে আলাদা মেসেজ করতে পারেন না।")),
     ]),
     (("Safety", "নিরাপত্তা"), [
         (("How do I block or report someone?", "কাউকে ব্লক বা রিপোর্ট কীভাবে করব?"),
@@ -336,6 +361,9 @@ HELP = [
           "লোকজন থাকে এমন পাবলিক জায়গায় দেখা করুন, কোথায় যাচ্ছেন কোনো বন্ধুকে জানান, আর নিজে যাতায়াত করুন। বিপদে ১১২-এ ফোন করুন, মহিলা হেল্পলাইন ১৮১।")),
     ]),
     (("Account and app", "অ্যাকাউন্ট আর অ্যাপ"), [
+        (("Why does Mon Mela need my location?", "মনমেলার লোকেশন কেন লাগে?"),
+         ("To suggest people near you and show roughly how far they are, like \"Under 5 km away\". Only your approximate location is used, rounded to about 2 km, and nobody sees where you are.",
+          "কাছাকাছি মানুষ সাজেস্ট করতে আর তাঁরা মোটামুটি কত দূরে, যেমন \"৫ কিমির মধ্যে\", তা দেখাতে। শুধু আনুমানিক লোকেশন ব্যবহার হয়, প্রায় ২ কিমিতে গোল করে, আর আপনি কোথায় তা কেউ দেখে না।")),
         (("How do I change my photos, name or bio?", "ছবি, নাম বা পরিচয় কীভাবে বদলাব?"),
          ("Go to Me, then Edit profile. If your date of birth is wrong, write to us.",
           "আমি ট্যাবে গিয়ে প্রোফাইল এডিট করুন। জন্মতারিখ ভুল থাকলে আমাদের লিখুন।")),
@@ -865,8 +893,8 @@ def home_gives():
          "New picks every morning, with a match % and why you click.",
          "প্রতিদিন সকালে নতুন মানুষ, সঙ্গে মিলের % আর কেন মিল।"),
         ("table", "haldi", "Join an Adda Table", "আড্ডা টেবিলে যোগ দিন",
-         "Small meetups of 3 to 6 at a cafe, a park or a phuchka stall.",
-         "ক্যাফে, পার্ক বা ফুচকার দোকানে ৩ থেকে ৬ জনের ছোট আড্ডা।"),
+         "Small meetups of 3 to 10 at a cafe, a park or a phuchka stall.",
+         "ক্যাফে, পার্ক বা ফুচকার দোকানে ৩ থেকে ১০ জনের ছোট আড্ডা।"),
         ("stall", "peach", "Host your own adda", "নিজেই আড্ডা বসান",
          "Pick the topic, place and seats, and you choose who joins.",
          "বিষয়, জায়গা আর আসন ঠিক করুন, কে আসবেন তাও আপনি ঠিক করেন।"),
@@ -924,8 +952,8 @@ def home():
          "No. It's for friendship: adda, study partners, travel buddies, people to go pandal hopping with.",
          "না। এটা বন্ধুত্বের জন্য: আড্ডা, পড়াশোনার সঙ্গী, ঘোরার সঙ্গী, পুজোয় ঠাকুর দেখার দল।"),
         ("What are Adda Tables?", "আড্ডা টেবিল কী?",
-         "Small group meetups of 3 to 6 people at a café, phuchka stall, park or College Street. A photo-verified member hosts, you ask for a seat, and the host says yes. The exact spot and the group chat open only for the people at the table, and women can host women-only addas.",
-         "৩ থেকে ৬ জনের ছোট আড্ডা, ক্যাফে, ফুচকার দোকান, পার্ক বা কলেজ স্ট্রিটে। ছবি-যাচাই করা কেউ আয়োজন করেন, আপনি জায়গা চান, আয়োজক রাজি হলে যোগ দিন। ঠিক জায়গা আর গ্রুপ চ্যাট শুধু আড্ডার মানুষদের জন্য, আর মহিলারা শুধু মহিলাদের আড্ডা বসাতে পারেন।"),
+         "Small group meetups of 3 to 10 people at a café, phuchka stall, park or College Street. A photo-verified member hosts, you ask for a seat, and the host says yes. The exact spot and the group chat open only for the people at the table, and women can host women-only addas.",
+         "৩ থেকে ১০ জনের ছোট আড্ডা, ক্যাফে, ফুচকার দোকান, পার্ক বা কলেজ স্ট্রিটে। ছবি-যাচাই করা কেউ আয়োজন করেন, আপনি জায়গা চান, আয়োজক রাজি হলে যোগ দিন। ঠিক জায়গা আর গ্রুপ চ্যাট শুধু আড্ডার মানুষদের জন্য, আর মহিলারা শুধু মহিলাদের আড্ডা বসাতে পারেন।"),
         ("Does it cost anything?", "এর জন্য কি টাকা লাগে?",
          "No. Mon Mela is free, with no ads, and we never sell your data.",
          "না। মনমেলা বিনামূল্যে, কোনো বিজ্ঞাপন নেই, আর আপনার তথ্য কখনও বিক্রি হয় না।"),
@@ -961,8 +989,8 @@ def home():
     <div class="adda-text">
       <h2 id="adda-h">{both("Adda Tables: meet in a small group", "আড্ডা টেবিল: ছোট দলে দেখা")}</h2>
       <p class="adda-lede">{both(
-          "Meet 3 to 6 people at a café, a phuchka stall or a park.",
-          "ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ৬ জনের আড্ডা।")}</p>
+          "Meet 3 to 10 people at a café, a phuchka stall or a park.",
+          "ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ১০ জনের আড্ডা।")}</p>
       <ul class="adda-points">
         <li>{icon("badge")}<p>{both("A photo-verified member hosts every table.", "প্রতিটি আড্ডা বসান ছবি-যাচাই করা একজন সদস্য।")}</p></li>
         <li class="pt-wait">{icon("chat")}<p>{both("Ask for a seat. You join when the host says yes.", "জায়গা চান। আয়োজক রাজি হলে যোগ দিন।")}</p></li>
@@ -1623,9 +1651,9 @@ def partners():
               ("Partner with Mon Mela", "মনমেলার পার্টনার হোন"),
               "Cafes, sports venues, college fests and communities: host small Mon Mela meetups and welcome new groups.",
               ("Host addas with us", "আমাদের সঙ্গে আড্ডা জমান",
-               "Mon Mela brings small, friendly groups of 4 to 6 people together at real places. "
+               "Mon Mela brings small, friendly groups of 3 to 10 people together at real places. "
                "Welcome them in your quiet hours, and we'll help them find you.",
-               "মনমেলা ৪ থেকে ৬ জনের ছোট, বন্ধুত্বপূর্ণ দলকে আসল জায়গায় একসঙ্গে আনে। "
+               "মনমেলা ৩ থেকে ১০ জনের ছোট, বন্ধুত্বপূর্ণ দলকে আসল জায়গায় একসঙ্গে আনে। "
                "আপনার ফাঁকা সময়ে তাঁদের স্বাগত জানান, আর আমরা তাঁদের আপনার কাছে পৌঁছে দেব।",
                interest_btn("btn-primary btn-big"),
                ("No fees and no contracts. It starts with a conversation.",
