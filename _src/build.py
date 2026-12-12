@@ -775,12 +775,11 @@ def home_hero_marigold():
     the app button, three trust ticks, and on the right the app's Picks screen."""
     ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in [
         ("Photo verified", "ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
-        ("Games with friends", "বন্ধুদের সঙ্গে খেলা"), ("বাংলা + English", "বাংলা + English")])
+        ("Games with friends", "বন্ধুদের সঙ্গে খেলা")])
     return f"""<section class="hero-mg">
   <div class="hero-mg-inner">
     <div class="hero-mg-text">
       <h1><span class="mg-word">{both("Bengali", "বাঙালি")}</span><span class="mg-rest">{both("friends, near you.", "বন্ধু, আপনার কাছেই।")}</span></h1>
-      <p class="mg-warm">{both("Your own adda, even in a new city.", "নতুন শহরেও নিজের আড্ডা।")}</p>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="mg-ticks">{ticks}</ul>
     </div>
