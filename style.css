@@ -1635,3 +1635,31 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
 .help-group details p a, .help-still a { color: var(--dusk); font-weight: 600; }
 .help-still { margin-top: 10px; padding: 18px 20px; border-radius: 16px; background: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .help-group summary::after { transition: none; } }
+
+/* ---- Home: games (Dec 2026, build 23). Marigold strip under the hero + dark green band.
+   The strip's marigold background and the teal NEW tag are approved exceptions to the 8 Dec look. */
+.gx-tag{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.02em;padding:5px 9px;border-radius:99px;background:#4FD1C5;color:var(--dusk);vertical-align:3px;margin-left:6px}
+.gx-ic{width:56px;height:56px;border-radius:16px;background:var(--dusk-deep);display:grid;place-items:center;flex:none}.gx-ic svg{width:36px;height:36px}
+.gxa{background:var(--dusk);color:var(--on-dusk);padding:96px var(--gutter);position:relative;overflow:hidden}
+.gxa-in{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.gxa-art{position:relative;height:620px}
+.gxa-art .p1,.gxa-art .p2{position:absolute;padding:9px;border-radius:36px;background:#111;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.gxa-art .p1{width:290px;left:150px;top:10px;transform:rotate(4deg);z-index:2}.gxa-art .p2{width:250px;left:0;top:90px;transform:rotate(-7deg);opacity:.95}
+.gxa-art img{display:block;width:100%;height:auto;border-radius:28px}
+.gxa h2{font:800 clamp(38px,4.6vw,62px)/1.04 var(--display);color:var(--on-dusk);margin:0 0 14px}.gxa h2 em{font-style:normal;color:var(--marigold)}
+.gxa .lede{color:var(--on-dusk-muted);font-size:19px;max-width:520px;margin:0 0 28px}
+.gxa-list{list-style:none;margin:0 0 30px;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.gxa-list li{display:flex;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.gxa-list b{display:block;font:700 21px/1.2 var(--display);color:var(--on-dusk)}.gxa-list small{display:block;color:var(--on-dusk-muted);font-size:15px}
+.gxa-list .k{margin-left:auto;font:600 14px var(--sans);color:var(--marigold);white-space:nowrap}
+.home .gxa h2{color:var(--on-dusk)}.gxa .mg-play{background:var(--marigold);color:var(--dusk)}
+.gxa-note{font-size:15px;color:var(--on-dusk-muted);margin-top:14px}
+@media (max-width:900px){.gxa{padding:64px 20px}.gxa-in{grid-template-columns:1fr}.gxa-art{height:440px;order:2}.gxa-art .p1{width:210px;left:calc(50% - 60px)}.gxa-art .p2{width:180px;left:calc(50% - 190px);top:60px}}
+.gxb-fan{position:relative;width:min(420px,90%);height:600px}
+.gxb-fan .mg-phone{position:absolute;width:280px}.gxb-fan .f1{left:0;top:30px;transform:rotate(-6deg)}.gxb-fan .f2{right:0;top:0;transform:rotate(5deg);z-index:2}
+.gxb-strip{background:var(--marigold);color:var(--dusk);padding:22px var(--gutter)}
+.gxb-strip ul{list-style:none;margin:0;padding:0;display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.gxb-strip li{display:flex;gap:12px;align-items:center;font:600 17px var(--sans)}
+.gxb-strip li b{font:800 19px var(--display)}
+.gxb-strip .gx-ic{width:44px;height:44px;border-radius:12px}.gxb-strip .gx-ic svg{width:28px;height:28px}
+@media (max-width:900px){.gxb-fan{height:430px;margin:0 auto}.gxb-fan .mg-phone{width:200px}.gxb-strip ul{flex-direction:column;gap:14px;align-items:flex-start}}

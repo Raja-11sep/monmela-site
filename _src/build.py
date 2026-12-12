@@ -774,7 +774,8 @@ def home_hero_marigold():
     """The marigold home page hero (Dec 2026), same look as the Play Store screenshots: tagline, big line,
     the app button, three trust ticks, and on the right the app's Picks screen."""
     ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in [
-        ("Photo verified", "ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"), ("বাংলা + English", "বাংলা + English")])
+        ("Photo verified", "ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
+        ("Games with friends", "বন্ধুদের সঙ্গে খেলা"), ("বাংলা + English", "বাংলা + English")])
     return f"""<section class="hero-mg">
   <div class="hero-mg-inner">
     <div class="hero-mg-text">
@@ -783,12 +784,62 @@ def home_hero_marigold():
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="mg-ticks">{ticks}</ul>
     </div>
-    <figure class="hero-mg-art">
-      <div class="mg-phone"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing people for you today, with a match % and shared interests"
-           width="720" height="1520" fetchpriority="high"></div>
-    </figure>
+    <figure class="hero-mg-art"><div class="gxb-fan">
+      <div class="mg-phone f1"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing people for you today, with a match % and shared interests"
+           width="720" height="1520"></div>
+      <div class="mg-phone f2"><img src="{asset("img/app-teer.webp")}" alt="The Teer daily puzzle in the Mon Mela app"
+           width="720" height="1560" fetchpriority="high"></div>
+    </div></figure>
   </div>
 </section>"""
+
+
+# Game icons for the games strip and band (drawn, in the app's colours).
+TEER_IC = '<svg viewBox="0 0 60 60"><g stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" fill="none"><path d="M10 14h26"/><path d="M30 8l6 6-6 6"/><path d="M46 20v26"/><path d="M40 40l6 6 6-6"/></g><g stroke="#F5B023" stroke-width="5" stroke-linecap="round" fill="none"><path d="M36 50H12"/><path d="M18 44l-6 6 6 6"/></g></svg>'
+XO_IC = '<svg viewBox="0 0 60 60"><g stroke="#F5B023" stroke-width="6" stroke-linecap="round"><path d="M8 8l16 16M24 8L8 24M38 38l16 16M54 38L38 54"/></g><circle cx="46" cy="16" r="9" fill="none" stroke="#FFF6E5" stroke-width="6"/><circle cx="16" cy="46" r="9" fill="none" stroke="#FFF6E5" stroke-width="6"/></svg>'
+C4_IC = '<svg viewBox="0 0 60 60"><rect x="2" y="8" width="56" height="48" rx="10" fill="#1A6B60"/>' + ''.join(
+    f'<circle cx="{11+i*13}" cy="{20+j*13}" r="5" fill="{ {"a":"#F5B023","b":"#FFF6E5",".":"#082B28"}[ch] }"/>' for j, row in enumerate(['..ab', '.bab', 'abba']) for i, ch in enumerate(row)) + '</svg>'
+C4_IC = '<svg viewBox="0 0 60 60"><rect x="2" y="8" width="56" height="48" rx="10" fill="#1A6B60"/>' + ''.join(
+    f'<circle cx="{11+i*13}" cy="{20+j*13}" r="5" fill="{ {"a":"#F5B023","b":"#FFF6E5",".":"#082B28"}[ch] }"/>' for j, row in enumerate(['..ab', '.bab', 'abba']) for i, ch in enumerate(row)) + '</svg>'
+
+
+def home_games():
+    """Games, right under the hero (locked 11 Dec, B + A; Teer-only until Ludo ships in build 24):
+    a marigold strip of three games facts, then the dark green band with the locked headline.
+    Games are with friends only; never "play with strangers"."""
+    strip = "".join(f'<li><span class="gx-ic"{style}>{ic}</span><span><b>{both(t_en, t_bn)}</b> {both(d_en, d_bn)}</span></li>'
+                    for ic, style, t_en, t_bn, d_en, d_bn in [
+        (TEER_IC, "", "Teer", "তীর", "a daily puzzle for all of Bengal", "সারা বাংলার রোজের ধাঁধা"),
+        (XO_IC, "", "Games in chat", "চ্যাটে খেলা", "with your friends", "বন্ধুদের সঙ্গে"),
+        ("🏆", ' style="font-size:22px"', "Top players", "সেরা খেলোয়াড়", "across Bengal", "সারা বাংলায়")])
+    games = "".join(
+        f'<li><span class="gx-ic">{ic}</span><div><b>{both(t_en, t_bn)}{tag}</b><small>{both(d_en, d_bn)}</small></div>'
+        f'<span class="k">{both(k_en, k_bn)}</span></li>'
+        for ic, t_en, t_bn, tag, d_en, d_bn, k_en, k_bn in [
+            (TEER_IC, "Teer", "তীর", '<span class="gx-tag">NEW</span>',
+             "One arrow puzzle a day, the same for all of Bengal, plus endless levels",
+             "রোজ একটা তীরের ধাঁধা, সারা বাংলার জন্য এক, আর অগুনতি লেভেল", "Solo · daily", "একা · রোজ"),
+            (XO_IC, "Tic-Tac-Toe", "কাটাকুটি", "", "Quick games inside any chat", "যেকোনো চ্যাটে ঝটপট খেলা",
+             "With a friend", "বন্ধুর সঙ্গে"),
+            (C4_IC, "Connect 4", "চার মেলাও", "", "Four in a row, move whenever you like", "চারটে এক লাইনে, সময়মতো চাল",
+             "With a friend", "বন্ধুর সঙ্গে")])
+    return f"""<div class="gxb-strip"><ul>{strip}</ul></div>
+<section class="gxa" aria-labelledby="gx-h">
+<div class="gxa-in">
+ <figure class="gxa-art">
+  <div class="p2"><img src="{asset("img/app-games.webp")}" alt="" width="720" height="1560" loading="lazy"></div>
+  <div class="p1"><img src="{asset("img/app-teer-solved.webp")}" alt="A solved Teer daily puzzle in the Mon Mela app" width="720" height="1560" loading="lazy"></div>
+ </figure>
+ <div>
+  <h2 id="gx-h">{both("Bored? Play with your<br><em>Mon Mela friends.</em>", "বোর হচ্ছেন? <em>মনমেলার বন্ধুদের</em> সঙ্গে খেলুন।")}</h2>
+  <p class="lede">{both("Challenge a friend in chat, and race all of Bengal in a new puzzle every day.",
+                        "চ্যাটে বন্ধুর সঙ্গে খেলুন, আর রোজ নতুন ধাঁধায় সারা বাংলার সঙ্গে পাল্লা দিন।")}</p>
+  <ul class="gxa-list">{games}</ul>
+  {get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}
+  <p class="gxa-note">{both("🏆 Top players across Bengal, updated every 15 minutes. Games with friends are for photo-verified members.",
+                            "🏆 সারা বাংলার সেরা খেলোয়াড়, প্রতি ১৫ মিনিটে আপডেট। বন্ধুদের সঙ্গে খেলা শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")}</p>
+ </div>
+</div></section>"""
 
 
 def home_video():
@@ -992,6 +1043,7 @@ def home():
 <body class="home{" home-mg" if HERO_STYLE == "marigold" else ""}">
 {header(on_home=True)}
 {home_hero_marigold() if HERO_STYLE == "marigold" else home_hero_light() if HERO_STYLE == "light" else home_hero_poster() if HERO_STYLE == "poster" else home_hero()}
+{home_games() if HERO_STYLE == "marigold" else ""}
 
 <main class="home-main">
   {home_video()}
