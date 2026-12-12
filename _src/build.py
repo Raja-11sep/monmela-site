@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "11 December 2026"
-UPDATED_BN = "১১ ডিসেম্বর ২০২৬"
+UPDATED_EN = "12 December 2026"
+UPDATED_BN = "১২ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -298,11 +298,11 @@ HELP = [
          ("Usually the face wasn't clear, the hand signs didn't match, or your profile photos don't clearly show you. Use clear photos of yourself, find good light, and take the selfie again from the Me tab.",
           "সাধারণত মুখ পরিষ্কার ছিল না, হাতের ভঙ্গি মেলেনি, বা প্রোফাইলের ছবিতে আপনাকে স্পষ্ট দেখা যায় না। নিজের পরিষ্কার ছবি দিন, ভালো আলোয় আমি ট্যাব থেকে আবার সেলফি তুলুন।")),
     ]),
-    (("Picks and waves", "পছন্দ আর হাত নাড়া"), [
-        (("Why don't I see any picks?", "কোনো পছন্দ দেখাচ্ছে না কেন?"),
-         ("Check three things: you're verified, your profile and quiz are complete (at least 7 answers), and your filters aren't too narrow. New picks arrive every morning.",
-          "তিনটে জিনিস দেখুন: আপনি যাচাই হয়েছেন, প্রোফাইল আর কুইজ পুরো (অন্তত ৭টা উত্তর), আর ফিল্টার খুব সরু নয়। রোজ সকালে নতুন পছন্দ আসে।")),
-        (("How many picks do I get?", "কতজন পছন্দ পাব?"),
+    (("People and waves", "মানুষ আর হাত নাড়া"), [
+        (("Why don't I see anyone in People?", "মানুষ ট্যাবে কাউকে দেখাচ্ছে না কেন?"),
+         ("Check three things: you're verified, your profile and quiz are complete (at least 7 answers), and your filters aren't too narrow. New people arrive every morning.",
+          "তিনটে জিনিস দেখুন: আপনি যাচাই হয়েছেন, প্রোফাইল আর কুইজ পুরো (অন্তত ৭টা উত্তর), আর ফিল্টার খুব সরু নয়। রোজ সকালে নতুন মানুষ আসে।")),
+        (("How many people do I see each day?", "রোজ কতজনকে দেখব?"),
          ("15 at a time, and up to 45 a day with Show more.", "একবারে ১৫ জন, আর \"আরও দেখুন\" দিয়ে দিনে ৪৫ জন পর্যন্ত।")),
         (("What does the match % mean?", "মিল % মানে কী?"),
          ("How well your quiz answers fit each other's, both ways. The chips under the photo show what you share.",
@@ -310,6 +310,9 @@ HELP = [
         (("What's the difference between a wave and a friend request?", "হাত নাড়া আর ফ্রেন্ড রিকোয়েস্টের পার্থক্য কী?"),
          ("If you both wave at each other, the chat opens. You can also send a friend request, and the chat opens when they accept.",
           "দুজনেই একে অপরকে হাত নাড়লে চ্যাট খুলে যায়। চাইলে ফ্রেন্ড রিকোয়েস্টও পাঠাতে পারেন, উনি রাজি হলে চ্যাট খোলে।")),
+        (("Where do I see waves and friend requests?", "হাত নাড়া আর ফ্রেন্ড রিকোয়েস্ট কোথায় দেখব?"),
+         ("In the Requests tab, at the right of the bar. A number on it shows how many are waiting for you.",
+          "নিচের বারের ডান দিকে রিকোয়েস্ট ট্যাবে। তার ওপরের সংখ্যা বলে কতগুলো আপনার জন্য অপেক্ষা করছে।")),
     ]),
     (("Chats and addas", "চ্যাট আর আড্ডা"), [
         (("Why can't I message someone?", "কাউকে মেসেজ করতে পারছি না কেন?"),
@@ -326,11 +329,20 @@ HELP = [
         (("How do I delete a message or see who saw it?", "মেসেজ কীভাবে মুছব, বা কে দেখেছে কীভাবে জানব?"),
          ("In an adda chat, press and hold a message. Seen by shows who has read it. Delete removes it for everyone (your own messages within 1 hour; the host can delete any message) or only from your phone. The host can also pin one message for everyone.",
           "আড্ডার চ্যাটে মেসেজটা চেপে ধরুন। \"কে কে দেখেছে\"-তে দেখবেন কে পড়েছেন। \"মুছে ফেলুন\" দিয়ে সবার জন্য মোছা যায় (নিজের মেসেজ ১ ঘণ্টার মধ্যে, হোস্ট যেকোনো সময়), বা শুধু নিজের ফোন থেকে। হোস্ট একটা মেসেজ সবার জন্য পিনও করতে পারেন।")),
+        (("What happens if an adda is cancelled?", "আড্ডা বাতিল হলে কী হয়?"),
+         ("The host picks a reason, like Weather or Not enough people, and can add a few words. Everyone at the table gets a notification with the reason, and the adda shows as cancelled. Our team may also cancel an adda that breaks the rules.",
+          "হোস্ট একটা কারণ বাছেন, যেমন আবহাওয়া বা যথেষ্ট লোক নেই, চাইলে দু-এক কথাও লেখেন। টেবিলের সবাই কারণসহ নোটিফিকেশন পান, আর আড্ডাটা বাতিল হিসেবে দেখায়। নিয়ম ভাঙলে আমাদের টিমও আড্ডা বাতিল করতে পারে।")),
     ]),
     (("Games and Top players", "খেলা আর সেরা খেলোয়াড়"), [
+        (("What is Teer?", "তীর কী?"),
+         ("A puzzle you play on your own, in the Games tab. Tap an arrow and it flies off the board if nothing is in its way; clear the board to win. There's a new daily puzzle for all of Bengal each day, and endless levels.",
+          "খেলা ট্যাবে একা খেলার একটা ধাঁধা। কোনো তীরে ট্যাপ করুন, সামনে কিছু না থাকলে সেটা বোর্ড থেকে উড়ে যাবে; বোর্ড ফাঁকা করলেই জিত। রোজ সারা বাংলার জন্য একটা নতুন ধাঁধা, আর অগুনতি লেভেল।")),
+        (("How does the daily Teer ranking work?", "রোজের তীরের তালিকা কীভাবে চলে?"),
+         ("Your first finish of the day counts. A wrong tap adds 5 seconds and a hint 10. Teer today lists the fastest photo-verified players who are on Top players, with first names only.",
+          "দিনে প্রথমবার শেষ করাটাই ধরা হয়। ভুল ট্যাপে ৫ সেকেন্ড আর হিন্টে ১০ সেকেন্ড যোগ হয়। \"আজকের তীর\" তালিকায় থাকেন সবচেয়ে দ্রুত ছবি ভেরিফায়েড খেলোয়াড়রা, যাঁরা সেরা খেলোয়াড় তালিকায় আছেন, শুধু নামের প্রথম অংশ সহ।")),
         (("How do I play a game?", "খেলা কীভাবে খেলব?"),
-         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Tic-Tac-Toe and Connect 4. Both of you need to be photo verified.",
-          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। কাটাকুটি আর চার মেলাও খেলা যায়। দুজনেরই ছবি ভেরিফায়েড হতে হবে।")),
+         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Tic-Tac-Toe and Connect 4. Both of you need to be photo verified. Teer you can play on your own, verified or not.",
+          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। কাটাকুটি আর চার মেলাও খেলা যায়। দুজনেরই ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
         (("What if my friend doesn't move?", "বন্ধু চাল না দিলে কী হবে?"),
          ("After a day, the player whose turn it is gets a reminder. If they still don't move for 3 days, they lose and you win. You can also give up any time, and the other player wins.",
           "এক দিন পরে যাঁর চাল, তিনি রিমাইন্ডার পান। ৩ দিনেও চাল না দিলে তিনি হারেন, আপনি জেতেন। যেকোনো সময় হার মানাও যায়, তখন অন্যজন জেতেন।")),
@@ -364,12 +376,15 @@ HELP = [
         (("Why does Mon Mela need my location?", "মনমেলার লোকেশন কেন লাগে?"),
          ("To suggest people near you and show roughly how far they are, like \"Under 5 km away\". Only your approximate location is used, rounded to about 2 km, and nobody sees where you are.",
           "কাছাকাছি মানুষ সাজেস্ট করতে আর তাঁরা মোটামুটি কত দূরে, যেমন \"৫ কিমির মধ্যে\", তা দেখাতে। শুধু আনুমানিক লোকেশন ব্যবহার হয়, প্রায় ২ কিমিতে গোল করে, আর আপনি কোথায় তা কেউ দেখে না।")),
+        (("The app says a fake location app is on", "অ্যাপ বলছে নকল লোকেশন অ্যাপ চালু আছে"),
+         ("Mon Mela doesn't work with fake GPS apps, so nobody can pretend to be somewhere else. Turn the app off, and turn off Mock location in your phone's Developer options. Your location can also change only a few times a day.",
+          "নকল GPS অ্যাপ দিয়ে মনমেলা চলে না, যাতে কেউ অন্য জায়গায় আছেন বলে ভান করতে না পারেন। ওই অ্যাপটা বন্ধ করুন, আর ফোনের ডেভেলপার অপশনে Mock location বন্ধ করুন। দিনে কয়েকবারের বেশি লোকেশন বদলানো যায় না।")),
         (("How do I change my photos, name or bio?", "ছবি, নাম বা পরিচয় কীভাবে বদলাব?"),
          ("Go to Me, then Edit profile. If your date of birth is wrong, write to us.",
           "আমি ট্যাবে গিয়ে প্রোফাইল এডিট করুন। জন্মতারিখ ভুল থাকলে আমাদের লিখুন।")),
         (("Can I take a break?", "কিছুদিনের বিরতি নেওয়া যায়?"),
-         ("Yes. Pause your profile in Account and you stop appearing in picks. Your chats stay.",
-          "হ্যাঁ। অ্যাকাউন্টে প্রোফাইল পজ করলে আপনাকে আর কারও পছন্দে দেখাবে না। চ্যাট থেকে যাবে।")),
+         ("Yes. Pause your profile in Account and you stop appearing in People. Your chats stay.",
+          "হ্যাঁ। অ্যাকাউন্টে প্রোফাইল পজ করলে আপনাকে আর কারও মানুষ ট্যাবে দেখাবে না। চ্যাট থেকে যাবে।")),
         (("How do I delete my account?", "অ্যাকাউন্ট কীভাবে মুছব?"),
          ('Go to Me, then Account, then Delete account. It removes your profile, photos and chats. <a href="delete-account.html">More on deleting</a>.',
           'আমি → অ্যাকাউন্ট → অ্যাকাউন্ট মুছুন। এতে প্রোফাইল, ছবি আর চ্যাট মুছে যায়। <a href="delete-account.html">বিস্তারিত</a>।')),
@@ -523,7 +538,7 @@ SCREENS = {
                 "কী খুঁজছেন বেছে নেওয়া: আড্ডা, খাওয়াদাওয়া, বই আর সিনেমা, পুজোর দল"),
     "quiz": ("img/app-quiz.webp", "Friendship quiz question 9 of 12: Your Durga Puja style?",
              "বন্ধুত্বের কুইজ, ১২টার মধ্যে ৯ নম্বর প্রশ্ন: দুর্গাপুজোয় আপনি কেমন?"),
-    "picks": ("img/app-picks.webp", "Today's picks: Riti from Howrah, 86% match, and where your minds meet",
+    "picks": ("img/app-picks.webp", "People for you today: Riti from Howrah, 86% match, and where your minds meet",
               "আজকের মানুষ: হাওড়ার রীতি, ৮৬% মিল, আর কোথায় মনের মিল"),
 }
 
@@ -769,7 +784,7 @@ def home_hero_marigold():
       <ul class="mg-ticks">{ticks}</ul>
     </div>
     <figure class="hero-mg-art">
-      <div class="mg-phone"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing today's picks, with a match % and shared interests"
+      <div class="mg-phone"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing people for you today, with a match % and shared interests"
            width="720" height="1520" fetchpriority="high"></div>
     </figure>
   </div>
@@ -814,7 +829,7 @@ def home_how_steps():
          "Add a photo and verify it with a live selfie.", "ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।",
          "Day 1 · 2 minutes", "প্রথম দিন · ২ মিনিট",
          [("a", "✓", "Verified by our team", "আমাদের টিম যাচাই করেছে")]),
-        ("app-picks", "Get daily picks", "রোজ নতুন মানুষ",
+        ("app-picks", "Meet new people daily", "রোজ নতুন মানুষ",
          "People near you, with what you have in common.", "আপনার কাছের মানুষ, সঙ্গে কোথায় কোথায় মিল।",
          "Every morning", "রোজ সকালে",
          [("a", "🎯", "<b>86%</b> match", "<b>৮৬%</b> মিল")]),
@@ -890,7 +905,7 @@ def home_gives():
     """Five cards right under the hero: what the app gives you, each with a small drawing."""
     cards = [
         ("people", "lilac", "Find your people", "নিজের মানুষ খুঁজুন",
-         "New picks every morning, with a match % and why you click.",
+         "New people every morning, with a match % and why you click.",
          "প্রতিদিন সকালে নতুন মানুষ, সঙ্গে মিলের % আর কেন মিল।"),
         ("table", "haldi", "Join an Adda Table", "আড্ডা টেবিলে যোগ দিন",
          "Small meetups of 3 to 10 at a cafe, a park or a phuchka stall.",
