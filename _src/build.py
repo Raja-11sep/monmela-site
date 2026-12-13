@@ -771,17 +771,18 @@ PLAY_ICON = ('<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><pat
 
 
 def home_hero_marigold():
-    """The marigold home page hero (Dec 2026), same look as the Play Store screenshots: tagline, big line,
-    the app button, three trust ticks, and on the right the app's Picks screen."""
+    """The home page hero (Dec 2026): the headline on three Kolkata-signboard boards (13 Dec), the app button,
+    three trust ticks as small tags, and on the right the People and Teer screens."""
     ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in [
         ("Photo verified", "ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
         ("Games with friends", "বন্ধুদের সঙ্গে খেলা")])
     return f"""<section class="hero-mg">
   <div class="hero-mg-inner">
     <div class="hero-mg-text">
-      <h1><span class="mg-word">{both("Bengali", "বাঙালি")}</span><span class="mg-rest">{both("friends, near you.", "বন্ধু, আপনার কাছেই।")}</span></h1>
+      <h1 class="sign"><span class="bd bd1">{both("Bengali", "বাঙালি")}</span> <span class="bd bd2">{both("friends,", "বন্ধু,")}</span>
+        <span class="bd bd3">{both("near you.", "আপনার কাছেই।")}</span></h1>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
-      <ul class="mg-ticks">{ticks}</ul>
+      <ul class="mg-ticks stamps">{ticks}</ul>
     </div>
     <figure class="hero-mg-art"><div class="gxb-fan">
       <div class="mg-phone f1"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing people for you today, with a match % and shared interests"

@@ -1663,3 +1663,26 @@ html[data-lang="bn"] .mg-rest { line-height: 1.45; }
 .gxb-strip li b{font:800 19px var(--display)}
 .gxb-strip .gx-ic{width:44px;height:44px;border-radius:12px}.gxb-strip .gx-ic svg{width:28px;height:28px}
 @media (max-width:900px){.gxb-fan{height:430px;margin:0 auto}.gxb-fan .mg-phone{width:200px}.gxb-strip ul{flex-direction:column;gap:14px;align-items:flex-start}}
+
+/* ---- Home hero: Kolkata signboard headline (13 Dec 2026). Each line is painted on its own board:
+   marigold, then cream, then an outlined frame; slightly out of line, with a hard printed shadow.
+   Phones and desktop. The ticks become small outlined tags. */
+.hero-mg h1.sign { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin: 0 0 8px;
+  font: 800 clamp(48px, 5.6vw, 84px)/1 var(--display); letter-spacing: -.01em; }
+.sign .bd { display: inline-block; white-space: nowrap; padding: .12em .34em .16em; border-radius: 6px; }
+.sign .bd1 { background: var(--marigold); color: var(--dusk); box-shadow: 8px 8px 0 var(--dusk-deep); transform: rotate(-2deg); }
+.sign .bd2 { background: var(--paper); color: var(--dusk); box-shadow: 8px 8px 0 var(--dusk-deep); margin-left: 1.1em; transform: rotate(1.2deg); }
+.sign .bd3 { color: var(--on-dusk); border: 3px solid var(--marigold); margin-left: .4em; transform: rotate(-1deg); }
+html[data-lang="bn"] .hero-mg h1.sign { font-size: clamp(40px, 4.4vw, 66px); line-height: 1.45; gap: 12px; margin-bottom: 8px; }
+html[data-lang="bn"] .sign .bd { padding: 0 .34em .04em; }
+.hero-mg .mg-ticks.stamps { gap: 10px 12px; }
+.hero-mg .mg-ticks.stamps li { border: 1.5px solid rgba(255, 246, 229, .35); border-radius: 999px; padding: 6px 14px 6px 8px; font-size: 15px; }
+@media (max-width: 900px) {
+  .hero-mg h1.sign { align-items: center; gap: 12px; font-size: min(56px, 13.6vw); margin-top: 6px; }
+  .sign .bd1 { transform: translateX(-6%) rotate(-2deg); box-shadow: 5px 5px 0 var(--dusk-deep); }
+  .sign .bd2 { margin-left: 0; transform: translateX(7%) rotate(1.5deg); box-shadow: 5px 5px 0 var(--dusk-deep); }
+  .sign .bd3 { margin-left: 0; transform: translateX(-2%) rotate(-1deg); border-width: 2.5px; }
+  html[data-lang="bn"] .hero-mg h1.sign { font-size: min(44px, 10.6vw); gap: 10px; }
+  .hero-mg .mg-ticks.stamps { justify-content: center; }
+  .hero-mg .mg-ticks.stamps li { font-size: 14px; padding: 5px 12px 5px 6px; }
+}
