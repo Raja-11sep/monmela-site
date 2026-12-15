@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "12 December 2026"
-UPDATED_BN = "১২ ডিসেম্বর ২০২৬"
+UPDATED_EN = "15 December 2026"
+UPDATED_BN = "১৫ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -287,13 +287,19 @@ HELP = [
     ]),
     (("Photo verification", "ছবি যাচাই"), [
         (("How does verification work?", "যাচাই কীভাবে হয়?"),
-         ("You take a live selfie copying the hand signs shown on screen. Our team checks it against your profile photos, and verified profiles get a ✓.",
-          "স্ক্রিনে দেখানো হাতের ভঙ্গি নকল করে একটা লাইভ সেলফি তুলুন। আমাদের টিম সেটা আপনার প্রোফাইলের ছবির সঙ্গে মিলিয়ে দেখে, যাচাই হলে প্রোফাইলে ✓ বসে।")),
+         ("When you add your profile photo, you also take a live selfie copying the hand sign shown on screen. Our team checks the two together, and verified profiles get a ✓.",
+          "প্রোফাইলের ছবি দেওয়ার সময় স্ক্রিনে দেখানো হাতের ভঙ্গি নকল করে একটা লাইভ সেলফিও তুলবেন। আমাদের টিম দুটো একসঙ্গে মিলিয়ে দেখে, যাচাই হলে প্রোফাইলে ✓ বসে।")),
         (("Why do I need to be verified?", "যাচাই কেন দরকার?"),
          ("So everyone you meet is a real person. You see other members only after you're verified.",
           "যাতে যাঁর সঙ্গেই আলাপ হোক, তিনি আসল মানুষ হন। যাচাই হওয়ার পরেই অন্য সদস্যদের দেখতে পাবেন।")),
         (("How long does it take?", "কত সময় লাগে?"),
          ("Usually a few hours, and at most a day.", "সাধারণত কয়েক ঘণ্টা, বড়জোর এক দিন।")),
+        (("Why does a new photo need a new selfie?", "নতুন ছবির সঙ্গে নতুন সেলফি কেন লাগে?"),
+         ("So the person in every photo is really you. Your current photo and ✓ stay until we check the new one. If the new one isn't approved, your old photo stays and the app tells you why.",
+          "যাতে প্রতিটা ছবির মানুষটা সত্যিই আপনি হন। নতুনটা দেখা না হওয়া পর্যন্ত এখনকার ছবি আর ✓ থাকে। নতুনটা অনুমোদিত না হলে পুরনো ছবিই থাকে, আর অ্যাপ কারণ জানিয়ে দেয়।")),
+        (("What does the app check on my photo?", "অ্যাপ আমার ছবিতে কী দেখে?"),
+         ("Before anything is sent, your phone checks for one clear face that is big enough, facing the camera, and not too dark or blurry (and eyes open on the selfie). This happens on your phone: only the yes or no answers come to us, never any face data.",
+          "কিছু পাঠানোর আগে আপনার ফোন দেখে নেয়: একটাই পরিষ্কার মুখ, যথেষ্ট বড়, ক্যামেরার দিকে তাকানো, খুব অন্ধকার বা ঝাপসা নয় (আর সেলফিতে চোখ খোলা)। এটা আপনার ফোনেই হয়: আমাদের কাছে আসে শুধু হ্যাঁ বা না, মুখের কোনো তথ্য নয়।")),
         (("My selfie was rejected. What now?", "আমার সেলফি বাতিল হয়েছে। এখন কী করব?"),
          ("Usually the face wasn't clear, the hand signs didn't match, or your profile photos don't clearly show you. Use clear photos of yourself, find good light, and take the selfie again from the Me tab.",
           "সাধারণত মুখ পরিষ্কার ছিল না, হাতের ভঙ্গি মেলেনি, বা প্রোফাইলের ছবিতে আপনাকে স্পষ্ট দেখা যায় না। নিজের পরিষ্কার ছবি দিন, ভালো আলোয় আমি ট্যাব থেকে আবার সেলফি তুলুন।")),
@@ -329,6 +335,15 @@ HELP = [
         (("How do I delete a message or see who saw it?", "মেসেজ কীভাবে মুছব, বা কে দেখেছে কীভাবে জানব?"),
          ("In an adda chat, press and hold a message. Seen by shows who has read it. Delete removes it for everyone (your own messages within 1 hour; the host can delete any message) or only from your phone. The host can also pin one message for everyone.",
           "আড্ডার চ্যাটে মেসেজটা চেপে ধরুন। \"কে কে দেখেছে\"-তে দেখবেন কে পড়েছেন। \"মুছে ফেলুন\" দিয়ে সবার জন্য মোছা যায় (নিজের মেসেজ ১ ঘণ্টার মধ্যে, হোস্ট যেকোনো সময়), বা শুধু নিজের ফোন থেকে। হোস্ট একটা মেসেজ সবার জন্য পিনও করতে পারেন।")),
+        (("How do I pin or archive a chat?", "চ্যাট কীভাবে পিন বা আর্কাইভ করব?"),
+         ("In the Chats tab, press and hold a chat. Pin keeps up to 3 chats at the top. Archive moves a chat to Archived at the bottom, and a new message brings it back.",
+          "চ্যাট ট্যাবে চ্যাটটা চেপে ধরুন। পিন করলে ৩টে পর্যন্ত চ্যাট ওপরে থাকে। আর্কাইভ করলে চ্যাট নিচে আর্কাইভে চলে যায়, নতুন মেসেজ এলে আবার ফিরে আসে।")),
+        (("Can I hide when I've read a message?", "মেসেজ পড়েছি কিনা লুকোনো যায়?"),
+         ("Yes. In Me, then Safety, turn off Show when I've read messages. Friends then don't see ✓✓ or your name in Seen by, and you don't see theirs either.",
+          "হ্যাঁ। আমি → নিরাপত্তা-তে \"মেসেজ পড়েছি কিনা দেখাবে\" বন্ধ করুন। তখন বন্ধুরা ✓✓ বা \"কে দেখেছে\"-তে আপনার নাম দেখবেন না, আপনিও ওঁদেরটা দেখবেন না।")),
+        (("How do I tell my family where I'm going?", "কোথায় যাচ্ছি, বাড়ির লোককে কীভাবে জানাব?"),
+         ("On a plan you said yes to, or an adda you're in, tap Share my plan. It shares the place and time with only your friend's first name, through WhatsApp or any app you choose.",
+          "যে প্ল্যানে আপনি রাজি, বা যে আড্ডায় আছেন, সেখানে \"আমার প্ল্যান শেয়ার করুন\"-এ ট্যাপ করুন। জায়গা আর সময় যায়, বন্ধুর শুধু নামের প্রথম অংশ সহ, WhatsApp বা আপনার পছন্দের যেকোনো অ্যাপে।")),
         (("What happens if an adda is cancelled?", "আড্ডা বাতিল হলে কী হয়?"),
          ("The host picks a reason, like Weather or Not enough people, and can add a few words. Everyone at the table gets a notification with the reason, and the adda shows as cancelled. Our team may also cancel an adda that breaks the rules.",
           "হোস্ট একটা কারণ বাছেন, যেমন আবহাওয়া বা যথেষ্ট লোক নেই, চাইলে দু-এক কথাও লেখেন। টেবিলের সবাই কারণসহ নোটিফিকেশন পান, আর আড্ডাটা বাতিল হিসেবে দেখায়। নিয়ম ভাঙলে আমাদের টিমও আড্ডা বাতিল করতে পারে।")),
@@ -338,17 +353,23 @@ HELP = [
          ("A puzzle you play on your own, in the Games tab. Tap an arrow and it flies off the board if nothing is in its way; clear the board to win. There's a new daily puzzle for all of Bengal each day, and endless levels.",
           "খেলা ট্যাবে একা খেলার একটা ধাঁধা। কোনো তীরে ট্যাপ করুন, সামনে কিছু না থাকলে সেটা বোর্ড থেকে উড়ে যাবে; বোর্ড ফাঁকা করলেই জিত। রোজ সারা বাংলার জন্য একটা নতুন ধাঁধা, আর অগুনতি লেভেল।")),
         (("How does the daily Teer ranking work?", "রোজের তীরের তালিকা কীভাবে চলে?"),
-         ("Your first finish of the day counts. A wrong tap adds 5 seconds and a hint 10. Teer today lists the fastest photo-verified players who are on Top players, with first names only.",
-          "দিনে প্রথমবার শেষ করাটাই ধরা হয়। ভুল ট্যাপে ৫ সেকেন্ড আর হিন্টে ১০ সেকেন্ড যোগ হয়। \"আজকের তীর\" তালিকায় থাকেন সবচেয়ে দ্রুত ছবি ভেরিফায়েড খেলোয়াড়রা, যাঁরা সেরা খেলোয়াড় তালিকায় আছেন, শুধু নামের প্রথম অংশ সহ।")),
+         ("Your first finish of the day counts. A wrong tap adds 5 seconds and a hint 10. Teer today, also a tab in Top players, lists the fastest photo-verified players who are on Top players, with first names only.",
+          "দিনে প্রথমবার শেষ করাটাই ধরা হয়। ভুল ট্যাপে ৫ সেকেন্ড আর হিন্টে ১০ সেকেন্ড যোগ হয়। \"আজকের তীর\" (সেরা খেলোয়াড়ের একটা ট্যাবও) তালিকায় থাকেন সবচেয়ে দ্রুত ছবি ভেরিফায়েড খেলোয়াড়রা, যাঁরা সেরা খেলোয়াড় তালিকায় আছেন, শুধু নামের প্রথম অংশ সহ।")),
         (("How do I play a game?", "খেলা কীভাবে খেলব?"),
-         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Tic-Tac-Toe and Connect 4. Both of you need to be photo verified. Teer you can play on your own, verified or not.",
-          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। কাটাকুটি আর চার মেলাও খেলা যায়। দুজনেরই ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
+         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Ludo, Tic-Tac-Toe and Connect 4. In an adda's group chat, tap 🎲 to play Ludo with people at the table. Everyone playing needs to be photo verified. Teer you can play on your own, verified or not.",
+          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। লুডো, কাটাকুটি আর চার মেলাও খেলা যায়। আড্ডার গ্রুপ চ্যাটে 🎲-এ ট্যাপ করে টেবিলের লোকেদের সঙ্গে লুডো খেলুন। যাঁরা খেলবেন সবার ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
+        (("How does Ludo work on Mon Mela?", "মনমেলায় লুডো কীভাবে চলে?"),
+         ("2 to 4 friends play live, about a minute a turn. Mon Mela rolls the dice for everyone, and every 6 rolls you get each number once, so it's less luck and more skill. You start with one token already out. The game starts when everyone joins; after 5 minutes the one who started can begin with whoever joined.",
+          "২ থেকে ৪ জন বন্ধু লাইভ খেলেন, এক চালে প্রায় এক মিনিট। সবার ছক্কা মন মেলা ফেলে, আর প্রতি ৬ বারে প্রত্যেক সংখ্যা একবার করে ওঠে, তাই ভাগ্য কম, বুদ্ধি বেশি। শুরু থেকেই একটা গুটি বাইরে থাকে। সবাই যোগ দিলে খেলা শুরু; ৫ মিনিট পরে যিনি শুরু করেছেন তিনি যাঁরা এসেছেন তাঁদের নিয়েই শুরু করতে পারেন।")),
+        (("What if someone doesn't move in Ludo?", "লুডোয় কেউ চাল না দিলে কী হবে?"),
+         ("When the time runs out, Mon Mela moves for them. After 3 missed turns in a row they're out and finish last. Leaving the game also puts you last.",
+          "সময় পেরোলে মন মেলা ওঁর হয়ে চাল দেয়। পরপর ৩ বার না খেললে উনি বাদ পড়েন আর শেষে থাকেন। খেলা ছেড়ে দিলেও আপনি শেষে থাকবেন।")),
         (("What if my friend doesn't move?", "বন্ধু চাল না দিলে কী হবে?"),
          ("After a day, the player whose turn it is gets a reminder. If they still don't move for 3 days, they lose and you win. You can also give up any time, and the other player wins.",
           "এক দিন পরে যাঁর চাল, তিনি রিমাইন্ডার পান। ৩ দিনেও চাল না দিলে তিনি হারেন, আপনি জেতেন। যেকোনো সময় হার মানাও যায়, তখন অন্যজন জেতেন।")),
         (("What is Top players?", "সেরা খেলোয়াড় কী?"),
-         ("A list of the best players across Bengal, this week and all time. A win is 3 points and a draw 1. You join after 5 games, with your first name and a small photo. It updates every 15 minutes.",
-          "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, এই সপ্তাহের আর সব সময়ের। জিতলে ৩ পয়েন্ট, ড্র হলে ১। ৫টা খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ১৫ মিনিটে আপডেট হয়।")),
+         ("A list of the best players across Bengal, this week and all time. It ranks by how often you win, not how many games you play: a draw counts as half a win, and everyone starts as if they had played 10 games and won 5, so one lucky win can't put you on top. You join after 3 games, with your first name and a small photo. It updates every 15 minutes.",
+          "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, এই সপ্তাহের আর সব সময়ের। কটা খেলা খেলেছেন তা নয়, কত বার জিতেছেন তার হার দেখে র‍্যাঙ্ক হয়: ড্র মানে অর্ধেক জয়, আর সবাই শুরু করেন যেন ১০টা খেলায় ৫টা জিতেছেন, তাই একটা ভাগ্যের জয়ে কেউ শীর্ষে যায় না। ৩টে খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ১৫ মিনিটে আপডেট হয়।")),
         (("How do I hide myself from Top players?", "সেরা খেলোয়াড় তালিকা থেকে নিজেকে কীভাবে লুকোব?"),
          ("In the Games tab, turn off Show me on Top players. You're removed at once. Nobody can open your profile or message you from the list.",
           "খেলা ট্যাবে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করুন। সঙ্গে সঙ্গে সরে যাবেন। তালিকা থেকে কেউ আপনার প্রোফাইল খুলতে বা মেসেজ করতে পারেন না।")),
@@ -380,8 +401,8 @@ HELP = [
          ("Mon Mela doesn't work with fake GPS apps, so nobody can pretend to be somewhere else. Turn the app off, and turn off Mock location in your phone's Developer options. Your location can also change only a few times a day.",
           "নকল GPS অ্যাপ দিয়ে মনমেলা চলে না, যাতে কেউ অন্য জায়গায় আছেন বলে ভান করতে না পারেন। ওই অ্যাপটা বন্ধ করুন, আর ফোনের ডেভেলপার অপশনে Mock location বন্ধ করুন। দিনে কয়েকবারের বেশি লোকেশন বদলানো যায় না।")),
         (("How do I change my photos, name or bio?", "ছবি, নাম বা পরিচয় কীভাবে বদলাব?"),
-         ("Go to Me, then Edit profile. If your date of birth is wrong, write to us.",
-          "আমি ট্যাবে গিয়ে প্রোফাইল এডিট করুন। জন্মতারিখ ভুল থাকলে আমাদের লিখুন।")),
+         ("Go to Me, then Edit profile. A new photo comes with a quick selfie. If your date of birth is wrong, write to us.",
+          "আমি ট্যাবে গিয়ে প্রোফাইল এডিট করুন। নতুন ছবির সঙ্গে একটা সেলফি লাগে। জন্মতারিখ ভুল থাকলে আমাদের লিখুন।")),
         (("Can I take a break?", "কিছুদিনের বিরতি নেওয়া যায়?"),
          ("Yes. Pause your profile in Account and you stop appearing in People. Your chats stay.",
           "হ্যাঁ। অ্যাকাউন্টে প্রোফাইল পজ করলে আপনাকে আর কারও মানুষ ট্যাবে দেখাবে না। চ্যাট থেকে যাবে।")),
@@ -772,7 +793,7 @@ PLAY_ICON = ('<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><pat
 
 def home_hero_marigold():
     """The home page hero (Dec 2026): the headline on three Kolkata-signboard boards (13 Dec), the app button,
-    three trust ticks as small tags, and on the right the People and Teer screens."""
+    three trust ticks as small tags, and on the right the People and Ludo screens (Ludo since build 24)."""
     ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in [
         ("Photo verified", "ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
         ("Games with friends", "বন্ধুদের সঙ্গে খেলা")])
@@ -787,7 +808,7 @@ def home_hero_marigold():
     <figure class="hero-mg-art"><div class="gxb-fan">
       <div class="mg-phone f1"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing people for you today, with a match % and shared interests"
            width="720" height="1520"></div>
-      <div class="mg-phone f2"><img src="{asset("img/app-teer.webp")}" alt="The Teer daily puzzle in the Mon Mela app"
+      <div class="mg-phone f2"><img src="{asset("img/app-ludo.webp")}" alt="A live Ludo game with four friends in the Mon Mela app"
            width="720" height="1560" fetchpriority="high"></div>
     </div></figure>
   </div>
@@ -803,20 +824,30 @@ C4_IC = '<svg viewBox="0 0 60 60"><rect x="2" y="8" width="56" height="48" rx="1
     f'<circle cx="{11+i*13}" cy="{20+j*13}" r="5" fill="{ {"a":"#F5B023","b":"#FFF6E5",".":"#082B28"}[ch] }"/>' for j, row in enumerate(['..ab', '.bab', 'abba']) for i, ch in enumerate(row)) + '</svg>'
 
 
+LUDO_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="28" height="28" rx="8" fill="#F5B023"/>'
+           '<rect x="30" y="2" width="28" height="28" rx="8" fill="#2BB3A3"/><rect x="2" y="30" width="28" height="28" rx="8" fill="#6FA8FF"/>'
+           '<rect x="30" y="30" width="28" height="28" rx="8" fill="#FF7A66"/><rect x="16" y="16" width="28" height="28" rx="7" fill="#FFF6E5"/>'
+           '<g fill="#1C2626"><circle cx="23" cy="23" r="3"/><circle cx="37" cy="23" r="3"/><circle cx="30" cy="30" r="3"/>'
+           '<circle cx="23" cy="37" r="3"/><circle cx="37" cy="37" r="3"/></g></svg>')
+
+
 def home_games():
-    """Games, right under the hero (locked 11 Dec, B + A; Teer-only until Ludo ships in build 24):
+    """Games, right under the hero (locked 11 Dec, B + A; Ludo added with build 24, 15 Dec):
     a marigold strip of three games facts, then the dark green band with the locked headline.
     Games are with friends only; never "play with strangers"."""
     strip = "".join(f'<li><span class="gx-ic"{style}>{ic}</span><span><b>{both(t_en, t_bn)}</b> {both(d_en, d_bn)}</span></li>'
                     for ic, style, t_en, t_bn, d_en, d_bn in [
+        (LUDO_IC, "", "Ludo", "লুডো", "with 2 to 4 friends, live", "২ থেকে ৪ জন বন্ধুর সঙ্গে, লাইভ"),
         (TEER_IC, "", "Teer", "তীর", "a daily puzzle for all of Bengal", "সারা বাংলার রোজের ধাঁধা"),
-        (XO_IC, "", "Games in chat", "চ্যাটে খেলা", "with your friends", "বন্ধুদের সঙ্গে"),
         ("🏆", ' style="font-size:22px"', "Top players", "সেরা খেলোয়াড়", "across Bengal", "সারা বাংলায়")])
     games = "".join(
         f'<li><span class="gx-ic">{ic}</span><div><b>{both(t_en, t_bn)}{tag}</b><small>{both(d_en, d_bn)}</small></div>'
         f'<span class="k">{both(k_en, k_bn)}</span></li>'
         for ic, t_en, t_bn, tag, d_en, d_bn, k_en, k_bn in [
-            (TEER_IC, "Teer", "তীর", '<span class="gx-tag">NEW</span>',
+            (LUDO_IC, "Ludo", "লুডো", '<span class="gx-tag">NEW</span>',
+             "Live with your adda or a friend, with fair dice and one minute a turn",
+             "আড্ডা বা বন্ধুর সঙ্গে লাইভ, সবার জন্য সমান ছক্কা, এক চালে এক মিনিট", "With friends", "বন্ধুদের সঙ্গে"),
+            (TEER_IC, "Teer", "তীর", "",
              "One arrow puzzle a day, the same for all of Bengal, plus endless levels",
              "রোজ একটা তীরের ধাঁধা, সারা বাংলার জন্য এক, আর অগুনতি লেভেল", "Solo · daily", "একা · রোজ"),
             (XO_IC, "Tic-Tac-Toe", "কাটাকুটি", "", "Quick games inside any chat", "যেকোনো চ্যাটে ঝটপট খেলা",
@@ -832,12 +863,12 @@ def home_games():
  </figure>
  <div>
   <h2 id="gx-h">{both("Bored? Play with your<br><em>Mon Mela friends.</em>", "বোর হচ্ছেন? <em>মনমেলার বন্ধুদের</em> সঙ্গে খেলুন।")}</h2>
-  <p class="lede">{both("Challenge a friend in chat, and race all of Bengal in a new puzzle every day.",
-                        "চ্যাটে বন্ধুর সঙ্গে খেলুন, আর রোজ নতুন ধাঁধায় সারা বাংলার সঙ্গে পাল্লা দিন।")}</p>
+  <p class="lede">{both("Play Ludo with your adda, challenge a friend in chat, and race all of Bengal in a new puzzle every day.",
+                        "আড্ডার সঙ্গে লুডো খেলুন, চ্যাটে বন্ধুকে চ্যালেঞ্জ করুন, আর রোজ নতুন ধাঁধায় সারা বাংলার সঙ্গে পাল্লা দিন।")}</p>
   <ul class="gxa-list">{games}</ul>
   {get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}
-  <p class="gxa-note">{both("🏆 Top players across Bengal, updated every 15 minutes. Games with friends are for photo-verified members.",
-                            "🏆 সারা বাংলার সেরা খেলোয়াড়, প্রতি ১৫ মিনিটে আপডেট। বন্ধুদের সঙ্গে খেলা শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")}</p>
+  <p class="gxa-note">{both("🏆 Top players across Bengal, ranked by how often you win and updated every 15 minutes. Games with friends are for photo-verified members.",
+                            "🏆 সারা বাংলার সেরা খেলোয়াড়, জয়ের হার দেখে, প্রতি ১৫ মিনিটে আপডেট। বন্ধুদের সঙ্গে খেলা শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")}</p>
  </div>
 </div></section>"""
 
