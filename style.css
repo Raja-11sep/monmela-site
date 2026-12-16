@@ -81,7 +81,8 @@
   --on-dusk-muted: #B9D6CF;
   --page: 1160px;
   --gutter: max(20px, calc((100% - var(--page)) / 2));
-  --display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+  --display: "Tiro Bangla", "Hind Siliguri", Georgia, serif;   /* one heading font everywhere (16 Dec 2026) */
+  --brand: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;   /* the Mon Mela wordmark only */
   --sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -103,7 +104,8 @@ html[data-lang="en"] [lang="bn"].l, html[data-lang="bn"] [lang="en"].l { display
 
 /* Headings: Anek Bangla. Latin is tightened a little; Bengali keeps normal spacing so the
    headline bar (matra) stays joined, and gets more line height for vowel signs above and below. */
-h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+html { font-synthesis-weight: none; }   /* Tiro has one weight: never fake a bold */
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
 h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 h3 { text-wrap: balance; }
 
@@ -159,7 +161,7 @@ h3 { text-wrap: balance; }
 }
 .brand {
   display: flex; align-items: center; gap: 10px; flex: none;
-  color: var(--on-dusk); text-decoration: none; font: 700 21px/1 var(--display); letter-spacing: -.01em;
+  color: var(--on-dusk); text-decoration: none; font: 700 21px/1 var(--brand); letter-spacing: -.01em;
 }
 .brand [lang="bn"] { letter-spacing: 0; }
 .brand:hover { color: var(--on-dusk); }
@@ -226,7 +228,7 @@ h3 { text-wrap: balance; }
 }
 .foot-wm { display: inline-flex; align-items: center; gap: 14px; color: var(--dusk); text-decoration: none; }
 .foot-wm svg { width: 56px; height: 56px; flex: none; filter: drop-shadow(0 6px 14px rgba(11, 59, 55, .25)); }
-.foot-wm span { font: 800 clamp(40px, 4vw, 54px)/1 var(--display); letter-spacing: -.02em; }
+.foot-wm span { font: 800 clamp(40px, 4vw, 54px)/1 var(--brand); letter-spacing: -.02em; }
 .foot-brand { grid-area: brand; }
 .foot-cols { grid-area: links; display: block; }
 .site-foot .foot-cols ul { display: flex; flex-wrap: nowrap; gap: 0; }
@@ -1728,10 +1730,10 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
 .hx-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px;
   background: rgba(245, 176, 35, .18); font-size: 21px; }
 .hx-mt { display: flex; flex-direction: column; gap: 1px; }
-.hx-mt b { font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--on-dusk); }
+.hx-mt b { font-family: "Hind Siliguri", system-ui, sans-serif; font-size: 15.5px; font-weight: 600; color: var(--on-dusk); }
 .hx-mt small { font-size: 13px; color: rgba(255, 246, 229, .68); }
-.hx-moment.m1 { top: 12%; left: -6%; }
-.hx-moment.m2 { top: 44%; right: -8%; }
+.hx-moment.m1 { top: 30%; left: -10%; }
+.hx-moment.m2 { top: 56%; right: -12%; }
 .hx-moment.m3 { bottom: 5%; left: -12%; }
 @media (prefers-reduced-motion: no-preference) {
   .hx-moment { animation: hx-pop .55s cubic-bezier(.2, .9, .3, 1.2) both; }
@@ -1756,7 +1758,7 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
   .hx-moment { max-width: min(300px, 82vw); padding: 9px 12px 9px 9px; gap: 9px; border-radius: 15px; }
   .hx-ic { width: 32px; height: 32px; font-size: 17px; border-radius: 10px; }
   .hx-mt b { font-size: 14px; } .hx-mt small { font-size: 11.5px; }
-  .hx-moment.m1 { top: 9%; left: 0; }
-  .hx-moment.m2 { top: 42%; right: 0; }
-  .hx-moment.m3 { bottom: 8%; left: 2%; }
+  .hx-moment.m1 { top: 30%; left: 0; }
+  .hx-moment.m2 { top: 56%; right: 0; }
+  .hx-moment.m3 { bottom: 4%; left: 2%; }
 }

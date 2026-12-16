@@ -831,8 +831,8 @@ def home_hero_marigold():
         f'<span class="hx-mt"><b>{both(t_en, t_bn)}</b><small>{both(s_en, s_bn)}</small></span></div>'
         for i, (ic, t_en, t_bn, s_en, s_bn) in enumerate([
             ("👋", "Riti waved at you", "রীতি আপনাকে হাত নেড়েছেন", "You both love Feluda and phuchka", "দুজনেরই প্রিয় ফেলুদা আর ফুচকা"),
-            ("🏹", "#8 in Bengal today", "আজ বাংলায় #৮", "Teer daily puzzle, 1:24", "তীর, আজকের ধাঁধা, ১:২৪"),
             ("☕", "Adda at College Street", "কলেজ স্ট্রিটে আড্ডা", "Saturday 5 pm, 2 seats left", "শনিবার বিকেল ৫টা, ২টি সিট বাকি"),
+            ("🎲", "Ludo with Ayan and Moumita", "অয়ন আর মৌমিতার সঙ্গে লুডো", "Your turn", "আপনার চাল"),
         ], 1))
     return f"""<section class="hero-mg hx">
   {festoon_svg()}
@@ -845,7 +845,7 @@ def home_hero_marigold():
       <ul class="hx-ticks">{ticks}</ul>
     </div>
     <figure class="hx-art">
-      <div class="hx-phone"><img src="{asset("img/app-ludo.webp")}" alt="A live Ludo game with four friends in the Mon Mela app"
+      <div class="hx-phone"><img src="{asset("img/app-picks.webp")}" alt="People for you in the Mon Mela app: Riti from Howrah, 86% match"
            width="720" height="1560" fetchpriority="high"></div>
       {moments}
     </figure>
@@ -904,7 +904,6 @@ def home_games():
   <p class="lede">{both("Play Ludo with your adda, challenge a friend in chat, and race all of Bengal in a new puzzle every day.",
                         "আড্ডার সঙ্গে লুডো খেলুন, চ্যাটে বন্ধুকে চ্যালেঞ্জ করুন, আর রোজ নতুন ধাঁধায় সারা বাংলার সঙ্গে পাল্লা দিন।")}</p>
   <ul class="gxa-list">{games}</ul>
-  {get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}
   <p class="gxa-note">{both("🏆 Top players across Bengal, ranked by how often you win and updated every 15 minutes. Games with friends are for photo-verified members.",
                             "🏆 সারা বাংলার সেরা খেলোয়াড়, জয়ের হার দেখে, প্রতি ১৫ মিনিটে আপডেট। বন্ধুদের সঙ্গে খেলা শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")}</p>
  </div>
@@ -919,7 +918,6 @@ def home_video():
       <h2 id="hv-h">{both("Mon Mela in 25 seconds", "২৫ সেকেন্ডে মনমেলা")}</h2>
       <p>{both("Raj is new in the city. Watch how he finds friends who love what he loves, and his first adda.",
                "রাজ শহরে নতুন। দেখুন কীভাবে সে খুঁজে পেল মনের মতো বন্ধু, আর প্রথম আড্ডা।")}</p>
-      {get_app_button("btn btn-primary btn-big hv-dl").replace('">', '">' + PLAY_ICON, 1)}
     </div>
     <div class="hv-player">
       <video id="hv-video" playsinline preload="none" width="720" height="1280"
