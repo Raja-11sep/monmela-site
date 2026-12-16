@@ -1711,8 +1711,8 @@ html[data-lang="bn"] .sign .bd { padding: 0 .34em .04em; }
 html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80px); line-height: 1.2; letter-spacing: 0; }
 .hx-lede { margin: 22px 0 0; max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: rgba(255, 246, 229, .78); }
 .hx .mg-actions { margin-top: 30px; }
-.hx-ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none;
-  font-size: 15px; font-weight: 600; color: rgba(255, 246, 229, .86); }
+.hx-ticks { display: flex; flex-wrap: nowrap; justify-content: center; gap: 22px; max-width: 470px; margin: 18px 0 0; padding: 0;
+  list-style: none; font-size: 15px; font-weight: 600; white-space: nowrap; color: rgba(255, 246, 229, .86); }
 .hx-ticks li { display: flex; align-items: center; gap: 8px; }
 .hx-ticks li::before { content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%;
   background: var(--marigold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230B3B37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
@@ -1747,7 +1747,10 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
   .hx-lede { margin-top: 16px; font-size: 17px; }
   .hx .mg-actions { margin-top: 24px; }
   .hx .mg-play { max-width: none; }
-  .hx-ticks { flex-direction: column; gap: 8px; margin-top: 18px; }
+  .hx-ticks { max-width: none; gap: 14px; margin-top: 16px; font-size: clamp(11.5px, 3.6vw, 14.5px); }
+  .hx-ticks li { gap: 6px; }
+  html[data-lang="bn"] .hx-ticks { gap: 12px; font-size: clamp(11px, 3.4vw, 14.5px); }
+  .hx-ticks li::before { width: 16px; height: 16px; background-size: 11px; }
   .hx-art { min-height: 0; margin-top: 28px; padding-bottom: 0; }
   .hx-phone { width: min(250px, 64vw); }
   .hx-moment { max-width: min(300px, 82vw); padding: 9px 12px 9px 9px; gap: 9px; border-radius: 15px; }
