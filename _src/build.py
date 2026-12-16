@@ -839,8 +839,7 @@ def home_hero_marigold():
   <div class="hx-inner">
     <div class="hx-text">
       <h1 class="hx-title">{both("Real friends,<br>near you.", "মনের বন্ধু,<br>আপনার কাছেই।")}</h1>
-      <p class="hx-lede">{both("Meet people near you who love what you love. Play Ludo with friends, solve the daily Teer puzzle, chat, and meet up at small addas.",
-                                "কাছাকাছি এমন মানুষদের খুঁজে নিন, যাঁরা আপনার মতোই ভালোবাসেন। বন্ধুদের সঙ্গে লুডো খেলুন, রোজ তীরের ধাঁধা মেলান, চ্যাট করুন, ছোট আড্ডায় দেখা করুন।")}</p>
+      <p class="hx-lede">{both("Play, chat and meet up with people near you.", "কাছের মানুষদের সঙ্গে খেলুন, চ্যাট করুন, দেখা করুন।")}</p>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="hx-ticks">{ticks}</ul>
     </div>
