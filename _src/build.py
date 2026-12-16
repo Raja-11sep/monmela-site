@@ -815,13 +815,12 @@ def home_hero_marigold():
     what the app does, the Play button, three trust ticks; on the right the Ludo screen with three small
     app moments floating round it (a wave, a Teer rank, an adda seat). No faces."""
     ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in [
-        ("Every member photo-verified", "প্রত্যেক সদস্যের ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
-        ("Not a dating app", "ডেটিং অ্যাপ নয়")])
+        ("Every member photo-verified", "প্রত্যেক সদস্যের ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই")])
     moments = "".join(
         f'<div class="hx-moment m{i}"><span class="hx-ic" aria-hidden="true">{ic}</span>'
         f'<span class="hx-mt"><b>{both(t_en, t_bn)}</b><small>{both(s_en, s_bn)}</small></span></div>'
         for i, (ic, t_en, t_bn, s_en, s_bn) in enumerate([
-            ("👋", "Ayan waved at you", "অয়ন আপনাকে হাত নেড়েছেন", "You both love Feluda and phuchka", "দুজনেরই প্রিয় ফেলুদা আর ফুচকা"),
+            ("👋", "Riti waved at you", "রীতি আপনাকে হাত নেড়েছেন", "You both love Feluda and phuchka", "দুজনেরই প্রিয় ফেলুদা আর ফুচকা"),
             ("🏹", "#8 in Bengal today", "আজ বাংলায় #৮", "Teer daily puzzle, 1:24", "তীর, আজকের ধাঁধা, ১:২৪"),
             ("☕", "Adda at College Street", "কলেজ স্ট্রিটে আড্ডা", "Saturday 5 pm, 2 seats left", "শনিবার বিকেল ৫টা, ২টি সিট বাকি"),
         ], 1))
