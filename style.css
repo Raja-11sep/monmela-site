@@ -1810,3 +1810,53 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
   .hw-shot { grid-column: 2; width: min(220px, 70%); margin-top: 18px; border-width: 6px; border-radius: 30px 30px 0 0; }
   .hw-more { text-align: left; margin-top: 28px; padding-left: 70px; }
 }
+
+/* ---------------------------------------------------------------- From hello to adda (17 Dec 2026)
+   The home page as one story: a marigold strip with the four steps, then four chapters in order. */
+.js-strip { background: var(--marigold); padding: 18px var(--gutter, 20px); }
+.js-strip ol { display: flex; justify-content: center; gap: 0; margin: 0 auto; padding: 0; max-width: 980px; list-style: none; counter-reset: js; }
+.js-strip li { position: relative; flex: 1; display: flex; justify-content: center; }
+.js-strip li + li::before { content: ""; position: absolute; top: 50%; left: -14%; width: 28%; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--dusk) 0 6px, transparent 6px 12px); opacity: .45; }
+.js-strip a { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 999px;
+  color: var(--dusk); text-decoration: none; font: 600 17px/1.2 var(--sans); white-space: nowrap; }
+.js-strip a:hover { background: rgba(11, 59, 55, .1); }
+.js-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--dusk); font-size: 20px; }
+
+.st { padding: clamp(64px, 8vw, 112px) 0; background: var(--paper); scroll-margin-top: 70px; }
+.st h2 { margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.1; color: var(--dusk); text-align: center; }
+.st-list { margin: clamp(44px, 6vw, 80px) 0 0; padding: 0; list-style: none; display: grid; gap: clamp(56px, 7vw, 96px); }
+.st-ch { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; scroll-margin-top: 90px; }
+.st-ch:nth-child(even) .st-text { order: 2; }
+.st-text { max-width: 440px; justify-self: end; }
+.st-ch:nth-child(even) .st-text { justify-self: start; }
+.st-text h3 { margin: 18px 0 10px; font: 400 clamp(30px, 3vw, 42px)/1.15 var(--display); color: var(--dusk); }
+.st-text p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+.st-text .hw-fact { margin-top: 16px; }
+.st-games { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.st-game { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px;
+  background: rgba(15, 118, 110, .09); color: var(--dusk); font-size: 15px; font-weight: 600; }
+.st-game .gx-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--dusk); }
+.st-game .gx-ic svg { width: 20px; height: 20px; }
+.st-note { margin-top: 12px !important; font-size: 15px !important; }
+.st-shot { position: relative; justify-self: start; width: min(290px, 100%); aspect-ratio: 720 / 1180; overflow: hidden;
+  border: 8px solid #0A1F1D; border-bottom: 0; border-radius: 40px 40px 0 0; background: var(--dusk);
+  box-shadow: 0 34px 60px -34px rgba(11, 59, 55, .6); }
+.st-ch:nth-child(even) .st-shot { justify-self: end; }
+.st-shot img { display: block; width: 100%; height: auto; }
+.st-shot::after { content: ""; position: absolute; inset: auto 0 0 0; height: 16%; background: linear-gradient(transparent, var(--paper)); }
+
+@media (max-width: 760px) {
+  .js-strip { padding: 14px 10px; }
+  .js-strip li + li::before { display: none; }
+  .js-strip a { flex-direction: column; gap: 6px; padding: 4px 2px; font-size: 13px; white-space: normal; text-align: center; }
+  .js-ic { width: 38px; height: 38px; font-size: 19px; }
+  .st h2, .st .hw-lede { text-align: left; margin-left: 0; }
+  .st-list { gap: 56px; }
+  .st-ch { grid-template-columns: 1fr; gap: 22px; }
+  .st-ch:nth-child(even) .st-text { order: 0; }
+  .st-text, .st-ch:nth-child(even) .st-text { max-width: none; justify-self: stretch; }
+  .st-text h3 { margin-top: 14px; font-size: 30px; }
+  .st-text p { font-size: 16.5px; }
+  .st-shot, .st-ch:nth-child(even) .st-shot { justify-self: center; width: min(260px, 74%); border-width: 7px; border-radius: 34px 34px 0 0; }
+}

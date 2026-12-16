@@ -936,6 +936,63 @@ def home_video():
   </section>"""
 
 
+def home_journey_strip():
+    """The marigold strip under the hero (17 Dec 2026): the whole idea in four words, in order.
+    Each word jumps to its chapter in the story below."""
+    items = "".join(
+        f'<li><a href="#step-{n}"><span class="js-ic" aria-hidden="true">{ic}</span>{both(en, bn)}</a></li>'
+        for n, (ic, en, bn) in enumerate([("📍", "Meet", "আলাপ"), ("👋", "Wave", "হাত নাড়া"),
+                                           ("🎲", "Play &amp; chat", "খেলা আর চ্যাট"), ("☕", "Adda", "আড্ডা")], 1))
+    return f'<nav class="js-strip" aria-label="{"From hello to adda"}"><ol>{items}</ol></nav>'
+
+
+def home_story():
+    """From hello to adda (17 Dec 2026): the home page tells one story, in order.
+    Meet people near you, wave and become friends, play and chat, then meet at an adda in a public
+    place. Each chapter: number, title, two short lines, one fact, and the real app screen."""
+    games = "".join(f'<span class="st-game"><span class="gx-ic" aria-hidden="true">{ic}</span>{both(en, bn)}</span>'
+                    for ic, en, bn in [(LUDO_IC, "Ludo", "লুডো"), (XO_IC, "Tic-Tac-Toe", "কাটাকুটি"),
+                                       (C4_IC, "Connect 4", "চার মেলাও")])
+    chapters = [
+        ("app-picks", "Meet people near you", "কাছের মানুষদের সঙ্গে আলাপ",
+         "Every morning, a few new people near you, picked by what you both love. Everyone here is photo-verified.",
+         "রোজ সকালে কাছের কয়েকজন নতুন মানুষ, দুজনের পছন্দ মিলিয়ে। এখানে সবার ছবি যাচাই করা।",
+         ("New every morning", "রোজ সকালে নতুন"), ""),
+        ("app-chats", "Wave and become friends", "হাত নাড়ুন, বন্ধু হোন",
+         "Wave at someone you like. When they wave back, you are friends and your chat opens.",
+         "যাঁকে ভালো লাগে, তাঁকে হাত নাড়ুন। উনিও হাত নাড়লে আপনারা বন্ধু, চ্যাট খুলে যায়।",
+         ("Chat opens only when both say yes", "দুজনেই রাজি হলে তবেই চ্যাট"), ""),
+        ("app-ludo", "Play and chat together", "একসঙ্গে খেলুন, চ্যাট করুন",
+         "Start a game right from your chat. Every game and every message brings you closer.",
+         "চ্যাট থেকেই খেলা শুরু করুন। প্রতিটা খেলা, প্রতিটা কথায় বন্ধুত্ব আরও গাঢ় হয়।",
+         None, f'<div class="st-games">{games}</div><p class="st-note">{both("Plus Teer, one arrow puzzle a day for all of Bengal.", "আর তীর, সারা বাংলার জন্য রোজ একটা ধাঁধা।")}</p>'),
+        ("app-addas", "Meet at an adda", "আড্ডায় দেখা হোক",
+         "When you are ready, start an adda or join one: 3 to 10 friends at a café, a phuchka stall or a park.",
+         "তৈরি হলে আড্ডা বসান বা যোগ দিন: ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ১০ জন বন্ধু।",
+         ("Always in a public place", "সবসময় খোলা, সবার জায়গায়"), ""),
+    ]
+    rows = []
+    for n, (img, t_en, t_bn, d_en, d_bn, fact, extra) in enumerate(chapters, 1):
+        num = "০১২৩৪"[n]
+        fact_html = f'<span class="hw-fact">{both(*fact)}</span>' if fact else ""
+        rows.append(f"""<li class="st-ch" id="step-{n}">
+        <div class="st-text">
+          <span class="hw-n" aria-hidden="true"><span class="l" lang="en">{n}</span><span class="l" lang="bn">{num}</span></span>
+          <h3>{both(t_en, t_bn)}</h3>
+          <p>{both(d_en, d_bn)}</p>
+          {fact_html}{extra}
+        </div>
+        <div class="st-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="{shot_height(f"img/{img}.webp")}" loading="lazy"></div>
+      </li>""")
+    return f"""<section class="st" id="how" aria-labelledby="how-h">
+    <div class="hw-in">
+      <h2 id="how-h">{both("From hello to adda", "হ্যালো থেকে আড্ডা")}</h2>
+      <p class="hw-lede">{both("How a wave on Mon Mela becomes a real friendship.", "মনমেলায় একটা হাত নাড়া থেকে কীভাবে সত্যিকারের বন্ধুত্ব হয়।")}</p>
+      <ol class="st-list">{"".join(rows)}</ol>
+    </div>
+  </section>"""
+
+
 def home_how_steps():
     """How Mon Mela works (redesign 17 Dec 2026): three numbered steps joined by a line, each with
     a short title, one plain sentence, one fact, and the top of the real app screen, upright.
@@ -1118,12 +1175,12 @@ def home():
 <body class="home{" home-mg" if HERO_STYLE == "marigold" else ""}">
 {header(on_home=True)}
 {home_hero_marigold() if HERO_STYLE == "marigold" else home_hero_light() if HERO_STYLE == "light" else home_hero_poster() if HERO_STYLE == "poster" else home_hero()}
-{home_games() if HERO_STYLE == "marigold" else ""}
+{home_journey_strip()}
 
 <main class="home-main">
-  {home_video()}
+  {home_story()}
 
-  {home_how_steps() if HERO_STYLE == "marigold" else home_how() if HERO_STYLE == "light" else home_gives()}
+  {home_video()}
 
 
 
