@@ -800,7 +800,7 @@ def home_hero_marigold():
     return f"""<section class="hero-mg">
   <div class="hero-mg-inner">
     <div class="hero-mg-text">
-      <h1 class="sign"><span class="bd bd1">{both("Bengali", "বাঙালি")}</span> <span class="bd bd2">{both("friends,", "বন্ধু,")}</span>
+      <h1 class="sign"><span class="bd bd1">{both("Real", "সত্যিকারের")}</span> <span class="bd bd2">{both("friends,", "বন্ধু,")}</span>
         <span class="bd bd3">{both("near you.", "আপনার কাছেই।")}</span></h1>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="mg-ticks stamps">{ticks}</ul>
