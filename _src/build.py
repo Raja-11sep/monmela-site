@@ -564,13 +564,23 @@ SCREENS = {
 }
 
 
+def shot_height(src):
+    """Height of an app screenshot at width 720 (renders are 720x1560, older ones 720x1520)."""
+    try:
+        from PIL import Image
+        w, h = Image.open(ROOT / src).size
+        return round(h * 720 / w)
+    except Exception:
+        return 1520
+
+
 def phone(key, cls="", lazy=True, alt=True):
     """A phone frame around one app screen. alt=False for decorative copies."""
     src, alt_en, _ = SCREENS[key]
     loading = ' loading="lazy"' if lazy else ""
     alt_text = alt_en if alt else ""
     return (f'<div class="phone {cls}"><div class="screen">'
-            f'<img src="{asset(src)}" alt="{alt_text}" width="720" height="1520"{loading}></div></div>')  # ?v= → new screenshot shows at once
+            f'<img src="{asset(src)}" alt="{alt_text}" width="720" height="{shot_height(src)}"{loading}></div></div>')  # ?v= → new screenshot shows at once
 
 
 def adda_card(cls, title_en, title_bn, when_en, when_bn, taken, seats, tag=None, full=True):
@@ -952,7 +962,7 @@ def home_how_steps():
     for n, (img, t_en, t_bn, d_en, d_bn, w_en, w_bn, chips) in enumerate(steps, 1):
         cards.append(f"""<li class="jr-c{n}"><span class="jr-n" aria-hidden="true">{n}</span>
         <div class="jr-text"><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></div>
-        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="1520" loading="lazy"></div></li>""")
+        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="{shot_height(f"img/{img}.webp")}" loading="lazy"></div></li>""")
     return f"""<section class="how-jr" id="how" aria-labelledby="how-h">
     <h2 id="how-h">{both("Your first adda, in three steps", "প্রথম আড্ডা, তিন ধাপে")}</h2>
     <ol class="jr">{"".join(cards)}</ol>
@@ -1137,7 +1147,7 @@ def home():
       </div>
       <ul>{safety_html}</ul>
     </div>
-    <div class="safety-shot" aria-hidden="true"><img src="{asset("img/app-safety.webp")}" alt="" width="720" height="1520" loading="lazy"></div>
+    <div class="safety-shot" aria-hidden="true"><img src="{asset("img/app-safety.webp")}" alt="" width="720" height="{shot_height("img/app-safety.webp")}" loading="lazy"></div>
   </section>
 
   <section class="faq ask" aria-labelledby="qa">
