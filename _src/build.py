@@ -157,7 +157,7 @@ def header(on_home=False):
     prefix = "" if on_home else "./"
     links = '<nav class="top-nav" aria-label="Sections">' + "".join(
         f'<a href="{prefix}#{anchor}"{' class="wide-only"' if anchor == "qa" else ""}>{both(en, bn)}</a>'
-        for anchor, en, bn in [("how", "How it works", "কীভাবে"), ("adda-h", "Adda Tables", "আড্ডা টেবিল"),
+        for anchor, en, bn in [("how", "How it works", "কীভাবে"),
                                ("safe", "Safety", "নিরাপত্তা"), ("qa", "Questions", "প্রশ্ন")]) + \
         f'<a href="join.html">{both("Join us", "যুক্ত হোন")}</a></nav>'
     cta = get_app_button("btn btn-primary btn-small top-cta", short=True)
@@ -938,34 +938,42 @@ def home_video():
 
 
 def home_how_steps():
-    """How it works as three matching cards. Each card: the step, a big faded number, and the real
-    app screen rising from the bottom (cut by the card)."""
-    # (image, title en/bn, line en/bn, when en/bn, chips [(class, icon, en, bn)])
+    """How Mon Mela works (redesign 17 Dec 2026): three numbered steps joined by a line, each with
+    a short title, one plain sentence, one fact, and the top of the real app screen, upright.
+    Phone: one row per step (words left, screen right). Desktop: three columns."""
+    # (image, title en/bn, line en/bn, fact en/bn)
     steps = [
         ("app-verify", "Make your profile", "প্রোফাইল বানান",
-         "Add a photo and verify it with a live selfie.", "ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।",
-         "Day 1 · 2 minutes", "প্রথম দিন · ২ মিনিট",
-         [("a", "✓", "Verified by our team", "আমাদের টিম যাচাই করেছে")]),
-        ("app-picks", "Meet people, then chat", "মানুষ খুঁজুন, তারপর চ্যাট",
-         "New people near you every morning. The chat opens only when both say yes.",
-         "রোজ সকালে কাছের নতুন মানুষ। দুজনেই রাজি হলে তবেই চ্যাট খোলে।",
-         "Every morning", "রোজ সকালে",
-         [("a", "🎯", "<b>86%</b> match", "<b>৮৬%</b> মিল")]),
-        ("app-addas", "Join an Adda Table", "আড্ডা টেবিলে বসুন",
-         "Meet 3 to 10 people at a café, a phuchka stall or a park. A photo-verified member hosts every table, and you join when the host says yes.",
-         "ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ১০ জনের আড্ডা। প্রতিটি আড্ডা বসান ছবি-যাচাই করা একজন সদস্য, আয়োজক রাজি হলে আপনি যোগ দিন।",
-         "This weekend", "এই সপ্তাহান্তে",
-         [("a", "☕", "Seat confirmed", "জায়গা পাকা")]),
+         "Add a photo and take a quick selfie. Our team checks it's really you.",
+         "ছবি দিন, একটা ঝটপট সেলফি তুলুন। আমাদের টিম দেখে নেয় এটা সত্যিই আপনি।",
+         "Takes 2 minutes", "২ মিনিট লাগে"),
+        ("app-picks", "Meet people near you", "কাছের মানুষদের সঙ্গে আলাপ",
+         "New people every morning, picked by what you both love. Wave, and the chat opens when both say yes.",
+         "রোজ সকালে নতুন মানুষ, দুজনের পছন্দ মিলিয়ে। হাত নাড়ুন, দুজনেই রাজি হলে চ্যাট খোলে।",
+         "New every morning", "রোজ সকালে নতুন"),
+        ("app-addas", "Join an adda", "আড্ডায় যোগ দিন",
+         "Meet 3 to 10 people at a café, a phuchka stall or a park. Every table has a verified host.",
+         "ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ১০ জনের আড্ডা। প্রতিটি টেবিলে যাচাই করা একজন আয়োজক।",
+         "Free to join", "যোগ দেওয়া বিনামূল্যে"),
     ]
-    cards = []
-    for n, (img, t_en, t_bn, d_en, d_bn, w_en, w_bn, chips) in enumerate(steps, 1):
-        cards.append(f"""<li class="jr-c{n}"><span class="jr-n" aria-hidden="true">{n}</span>
-        <div class="jr-text"><h3{' id="adda-h"' if n == 3 else ''}>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></div>
-        <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="{shot_height(f"img/{img}.webp")}" loading="lazy"></div></li>""")
-    return f"""<section class="how-jr" id="how" aria-labelledby="how-h">
-    <h2 id="how-h">{both("Your first adda, in three steps", "প্রথম আড্ডা, তিন ধাপে")}</h2>
-    <ol class="jr">{"".join(cards)}</ol>
-    <p class="jr-end"><a href="adda.html">{both("How Adda Tables work", "আড্ডা টেবিল কীভাবে চলে")}</a></p>
+    items = []
+    for n, (img, t_en, t_bn, d_en, d_bn, f_en, f_bn) in enumerate(steps, 1):
+        num = "০১২৩"[n]
+        items.append(f"""<li class="hw-step">
+        <span class="hw-n" aria-hidden="true"><span class="l" lang="en">{n}</span><span class="l" lang="bn">{num}</span></span>
+        <div class="hw-text">
+          <h3>{both(t_en, t_bn)}</h3>
+          <p>{both(d_en, d_bn)}</p>
+          <span class="hw-fact">{both(f_en, f_bn)}</span>
+        </div>
+        <div class="hw-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="{shot_height(f"img/{img}.webp")}" loading="lazy"></div>
+      </li>""")
+    return f"""<section class="hw" id="how" aria-labelledby="how-h">
+    <div class="hw-in">
+      <h2 id="how-h">{both("How Mon Mela works", "মনমেলা কীভাবে চলে")}</h2>
+      <p class="hw-lede">{both("From sign-up to your first adda, in three steps.", "সাইন আপ থেকে প্রথম আড্ডা, তিন ধাপে।")}</p>
+      <ol class="hw-steps">{"".join(items)}</ol>
+    </div>
   </section>"""
 
 
