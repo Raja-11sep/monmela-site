@@ -1686,3 +1686,62 @@ html[data-lang="bn"] .sign .bd { padding: 0 .34em .04em; }
   .hero-mg .mg-ticks.stamps { justify-content: center; }
   .hero-mg .mg-ticks.stamps li { font-size: 14px; padding: 5px 12px 5px 6px; }
 }
+
+/* ---------------------------------------------------------------- home hero, redesign (16 Dec 2026)
+   Mela lights on top, a plain two-line headline, the Ludo screen with three app moments round it. */
+.home .hero-mg.hx { position: relative; overflow: hidden; padding: 0 0 clamp(40px, 6vw, 80px);
+  background: radial-gradient(60% 55% at 78% 48%, rgba(245, 176, 35, .16), transparent 70%), var(--dusk); }
+.hx-lights { display: block; width: 100%; height: 64px; margin-bottom: clamp(4px, 1.5vw, 16px); }
+.hx-inner { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px);
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.hx-title { margin: 0; font-family: var(--display); font-weight: 800; color: var(--on-dusk);
+  font-size: clamp(44px, 5.4vw, 74px); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+html[data-lang="bn"] .hx-title { font-size: clamp(40px, 5vw, 68px); line-height: 1.22; letter-spacing: 0; }
+.hx-lede { margin: 22px 0 0; max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: rgba(255, 246, 229, .78); }
+.hx .mg-actions { margin-top: 30px; }
+.hx-ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none;
+  font-size: 15px; font-weight: 600; color: rgba(255, 246, 229, .86); }
+.hx-ticks li { display: flex; align-items: center; gap: 8px; }
+.hx-ticks li::before { content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%;
+  background: var(--marigold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230B3B37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+
+.hx-art { position: relative; margin: 0; display: grid; place-items: center; min-height: 560px; }
+.hx-phone { width: 290px; padding: 9px; border-radius: 40px; background: #0A1F1D;
+  box-shadow: 0 0 0 1.5px rgba(255, 246, 229, .12), 0 40px 80px -20px rgba(0, 0, 0, .55); }
+.hx-phone img { display: block; width: 100%; height: auto; border-radius: 32px; }
+.hx-moment { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px;
+  width: max-content; max-width: 340px; border-radius: 18px; background: rgba(18, 63, 59, .94);
+  border: 1px solid rgba(255, 246, 229, .14); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hx-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px;
+  background: rgba(245, 176, 35, .18); font-size: 21px; }
+.hx-mt { display: flex; flex-direction: column; gap: 1px; }
+.hx-mt b { font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--on-dusk); }
+.hx-mt small { font-size: 13px; color: rgba(255, 246, 229, .68); }
+.hx-moment.m1 { top: 12%; left: -6%; }
+.hx-moment.m2 { top: 44%; right: -8%; }
+.hx-moment.m3 { bottom: 5%; left: -12%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hx-moment { animation: hx-pop .55s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .hx-moment.m1 { animation-delay: .35s; } .hx-moment.m2 { animation-delay: .75s; } .hx-moment.m3 { animation-delay: 1.15s; }
+  @keyframes hx-pop { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+}
+
+@media (max-width: 860px) {
+  .hx-lights { height: 52px; }
+  .hx-inner { grid-template-columns: 1fr; gap: 8px; }
+  .hx-title { font-size: min(42px, 10.6vw); }
+  html[data-lang="bn"] .hx-title { font-size: min(46px, 11.4vw); }
+  .hx-lede { margin-top: 16px; font-size: 17px; }
+  .hx .mg-actions { margin-top: 24px; }
+  .hx .mg-play { max-width: none; }
+  .hx-ticks { flex-direction: column; gap: 8px; margin-top: 18px; }
+  .hx-art { min-height: 0; margin-top: 28px; padding-bottom: 0; }
+  .hx-phone { width: min(250px, 64vw); }
+  .hx-moment { max-width: min(300px, 82vw); padding: 9px 12px 9px 9px; gap: 9px; border-radius: 15px; }
+  .hx-ic { width: 32px; height: 32px; font-size: 17px; border-radius: 10px; }
+  .hx-mt b { font-size: 14px; } .hx-mt small { font-size: 11.5px; }
+  .hx-moment.m1 { top: 9%; left: 0; }
+  .hx-moment.m2 { top: 42%; right: 0; }
+  .hx-moment.m3 { bottom: 8%; left: 2%; }
+}

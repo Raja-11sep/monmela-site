@@ -791,26 +791,55 @@ PLAY_ICON = ('<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><pat
              '<path d="M18.5 10.7l2.5 1.3-2.5 1.3-3.3-1.3z" fill="#FBBC04"/></svg>')
 
 
+def festoon_svg():
+    """A string of mela lights across the top of the hero: a wire with two dips and glowing bulbs.
+    Drawn 1400 wide; CSS shows the middle slice on phones."""
+    import math
+    colours = ["#F5B023", "#FFF6E5", "#7FD8CC", "#FF8E78"]
+    wire = "M0 8 Q350 78 700 14 Q1050 78 1400 8"
+    bulbs = []
+    for i in range(1, 36):
+        t = i / 36
+        x = 1400 * t
+        local = (t * 2) % 1            # position inside its dip, 0..1
+        y = 11 + 4 * 32 * local * (1 - local) - 2  # parabola that follows the wire
+        c = colours[i % 4]
+        bulbs.append(f'<circle cx="{x:.0f}" cy="{y+9:.0f}" r="10" fill="{c}" opacity=".18"/>'
+                     f'<circle cx="{x:.0f}" cy="{y+9:.0f}" r="4.5" fill="{c}"/>')
+    return (f'<svg class="hx-lights" viewBox="0 0 1400 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'
+            f'<path d="{wire}" fill="none" stroke="rgba(255,246,229,.28)" stroke-width="1.5"/>{"".join(bulbs)}</svg>')
+
+
 def home_hero_marigold():
-    """The home page hero (Dec 2026): the headline on three Kolkata-signboard boards (13 Dec), the app button,
-    three trust ticks as small tags, and on the right the People and Ludo screens (Ludo since build 24)."""
+    """The home page hero (redesign 16 Dec 2026): mela lights on top, a plain two-line headline, one line on
+    what the app does, the Play button, three trust ticks; on the right the Ludo screen with three small
+    app moments floating round it (a wave, a Teer rank, an adda seat). No faces."""
     ticks = "".join(f"<li>{both(en, bn)}</li>" for en, bn in [
-        ("Photo verified", "ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
-        ("Games with friends", "বন্ধুদের সঙ্গে খেলা")])
-    return f"""<section class="hero-mg">
-  <div class="hero-mg-inner">
-    <div class="hero-mg-text">
-      <h1 class="sign"><span class="bd bd1">{both("Real", "সত্যিকারের")}</span> <span class="bd bd2">{both("friends,", "বন্ধু,")}</span>
-        <span class="bd bd3">{both("near you.", "আপনার কাছেই।")}</span></h1>
+        ("Every member photo-verified", "প্রত্যেক সদস্যের ছবি যাচাই করা"), ("Free, no ads", "বিনামূল্যে, বিজ্ঞাপন নেই"),
+        ("Not a dating app", "ডেটিং অ্যাপ নয়")])
+    moments = "".join(
+        f'<div class="hx-moment m{i}"><span class="hx-ic" aria-hidden="true">{ic}</span>'
+        f'<span class="hx-mt"><b>{both(t_en, t_bn)}</b><small>{both(s_en, s_bn)}</small></span></div>'
+        for i, (ic, t_en, t_bn, s_en, s_bn) in enumerate([
+            ("👋", "Ayan waved at you", "অয়ন আপনাকে হাত নেড়েছেন", "You both love Feluda and phuchka", "দুজনেরই প্রিয় ফেলুদা আর ফুচকা"),
+            ("🏹", "#8 in Bengal today", "আজ বাংলায় #৮", "Teer daily puzzle, 1:24", "তীর, আজকের ধাঁধা, ১:২৪"),
+            ("☕", "Adda at College Street", "কলেজ স্ট্রিটে আড্ডা", "Saturday 5 pm, 2 seats left", "শনিবার বিকেল ৫টা, ২টি সিট বাকি"),
+        ], 1))
+    return f"""<section class="hero-mg hx">
+  {festoon_svg()}
+  <div class="hx-inner">
+    <div class="hx-text">
+      <h1 class="hx-title">{both("Real friends,<br>near you.", "মনের বন্ধু,<br>আপনার কাছেই।")}</h1>
+      <p class="hx-lede">{both("Meet people near you who love what you love. Play Ludo with friends, solve the daily Teer puzzle, chat, and meet up at small addas.",
+                                "কাছাকাছি এমন মানুষদের খুঁজে নিন, যাঁরা আপনার মতোই ভালোবাসেন। বন্ধুদের সঙ্গে লুডো খেলুন, রোজ তীরের ধাঁধা মেলান, চ্যাট করুন, ছোট আড্ডায় দেখা করুন।")}</p>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
-      <ul class="mg-ticks stamps">{ticks}</ul>
+      <ul class="hx-ticks">{ticks}</ul>
     </div>
-    <figure class="hero-mg-art"><div class="gxb-fan">
-      <div class="mg-phone f1"><img src="{asset("img/app-picks.webp")}" alt="The Mon Mela app showing people for you today, with a match % and shared interests"
-           width="720" height="1520"></div>
-      <div class="mg-phone f2"><img src="{asset("img/app-ludo.webp")}" alt="A live Ludo game with four friends in the Mon Mela app"
+    <figure class="hx-art">
+      <div class="hx-phone"><img src="{asset("img/app-ludo.webp")}" alt="A live Ludo game with four friends in the Mon Mela app"
            width="720" height="1560" fetchpriority="high"></div>
-    </div></figure>
+      {moments}
+    </figure>
   </div>
 </section>"""
 
