@@ -847,7 +847,6 @@ def home_hero_marigold():
     <figure class="hx-art">
       <div class="hx-phone"><img src="{asset("img/app-picks.webp")}" alt="People for you in the Mon Mela app: Riti from Howrah, 86% match"
            width="720" height="1560" fetchpriority="high"></div>
-      {moments}
     </figure>
   </div>
 </section>"""
@@ -947,24 +946,26 @@ def home_how_steps():
          "Add a photo and verify it with a live selfie.", "ছবি দিন, আর লাইভ সেলফি দিয়ে যাচাই করুন।",
          "Day 1 · 2 minutes", "প্রথম দিন · ২ মিনিট",
          [("a", "✓", "Verified by our team", "আমাদের টিম যাচাই করেছে")]),
-        ("app-picks", "Meet new people daily", "রোজ নতুন মানুষ",
-         "People near you, with what you have in common.", "আপনার কাছের মানুষ, সঙ্গে কোথায় কোথায় মিল।",
+        ("app-picks", "Meet people, then chat", "মানুষ খুঁজুন, তারপর চ্যাট",
+         "New people near you every morning. The chat opens only when both say yes.",
+         "রোজ সকালে কাছের নতুন মানুষ। দুজনেই রাজি হলে তবেই চ্যাট খোলে।",
          "Every morning", "রোজ সকালে",
          [("a", "🎯", "<b>86%</b> match", "<b>৮৬%</b> মিল")]),
-        ("app-chats", "Wave and chat", "হাত নাড়ুন, চ্যাট করুন",
-         "The chat opens only when both say yes.", "দুজনেই রাজি হলে তবেই চ্যাট খোলে।",
-         "When you're both ready", "যখন দুজনেই তৈরি",
-         [("a", "👋", "Wave back!", "পাল্টা হাত নাড়ুন!"), ("b", "💬", "Chat opened", "চ্যাট খুলে গেছে")]),
+        ("app-addas", "Join an Adda Table", "আড্ডা টেবিলে বসুন",
+         "Meet 3 to 10 people at a café, a phuchka stall or a park. A photo-verified member hosts every table, and you join when the host says yes.",
+         "ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ১০ জনের আড্ডা। প্রতিটি আড্ডা বসান ছবি-যাচাই করা একজন সদস্য, আয়োজক রাজি হলে আপনি যোগ দিন।",
+         "This weekend", "এই সপ্তাহান্তে",
+         [("a", "☕", "Seat confirmed", "জায়গা পাকা")]),
     ]
     cards = []
     for n, (img, t_en, t_bn, d_en, d_bn, w_en, w_bn, chips) in enumerate(steps, 1):
         cards.append(f"""<li class="jr-c{n}"><span class="jr-n" aria-hidden="true">{n}</span>
-        <div class="jr-text"><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></div>
+        <div class="jr-text"><h3{' id="adda-h"' if n == 3 else ''}>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></div>
         <div class="jr-shot"><img src="{asset(f"img/{img}.webp")}" alt="" width="720" height="{shot_height(f"img/{img}.webp")}" loading="lazy"></div></li>""")
     return f"""<section class="how-jr" id="how" aria-labelledby="how-h">
     <h2 id="how-h">{both("Your first adda, in three steps", "প্রথম আড্ডা, তিন ধাপে")}</h2>
     <ol class="jr">{"".join(cards)}</ol>
-    <p class="jr-end"><i class="jr-cup" aria-hidden="true">☕</i>{both("Then, adda.", "তারপর, আড্ডা।")}</p>
+    <p class="jr-end"><a href="adda.html">{both("How Adda Tables work", "আড্ডা টেবিল কীভাবে চলে")}</a></p>
   </section>"""
 
 
@@ -1118,25 +1119,6 @@ def home():
   {home_how_steps() if HERO_STYLE == "marigold" else home_how() if HERO_STYLE == "light" else home_gives()}
 
 
-
-  <section class="adda" aria-labelledby="adda-h">
-    <div class="adda-text">
-      <h2 id="adda-h">{both("Adda Tables: meet in a small group", "আড্ডা টেবিল: ছোট দলে দেখা")}</h2>
-      <p class="adda-lede">{both(
-          "Meet 3 to 10 people at a café, a phuchka stall or a park.",
-          "ক্যাফে, ফুচকার দোকান বা পার্কে ৩ থেকে ১০ জনের আড্ডা।")}</p>
-      <ul class="adda-points">
-        <li>{icon("badge")}<p>{both("A photo-verified member hosts every table.", "প্রতিটি আড্ডা বসান ছবি-যাচাই করা একজন সদস্য।")}</p></li>
-        <li class="pt-wait">{icon("chat")}<p>{both("Ask for a seat. You join when the host says yes.", "জায়গা চান। আয়োজক রাজি হলে যোগ দিন।")}</p></li>
-        <li class="pt-in">{icon("pin")}<p>{both("The exact spot and the group chat open only for the people at the table.", "ঠিক জায়গা আর গ্রুপ চ্যাট খোলে শুধু আড্ডার মানুষদের জন্য।")}</p></li>
-      </ul>
-    </div>
-    <div class="adda-art" aria-hidden="true">
-      {adda_card("back", "Book adda, College Street", "বইয়ের আড্ডা, কলেজ স্ট্রিট", "Sunday, 11 am", "রবিবার, সকাল ১১টা", 2, 4,
-                 ("Women only", "শুধু মহিলা"), full=False)}
-      {adda_card("front", "Phuchka and adda, Gariahat", "ফুচকা আর আড্ডা, গড়িয়াহাট", "Saturday, 5:30 pm", "শনিবার, বিকেল ৫:৩০", 4, 6)}
-    </div>
-  </section>
 
   <section class="safety" aria-labelledby="safe">
     <div class="safety-main">
