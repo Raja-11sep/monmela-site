@@ -941,20 +941,20 @@ def home_journey_strip():
     Each word jumps to its chapter in the story below."""
     items = "".join(
         f'<li><a href="#step-{n}"><span class="js-ic" aria-hidden="true">{ic}</span>{both(en, bn)}</a></li>'
-        for n, (ic, en, bn) in enumerate([("📍", "Meet", "আলাপ"), ("👋", "Wave", "হাত নাড়া"),
-                                           ("🎲", "Play &amp; chat", "খেলা আর চ্যাট"), ("☕", "Adda", "আড্ডা")], 1))
+        for n, (ic, en, bn) in enumerate([("🔍", "Find people", "মানুষ খুঁজুন"), ("👋", "Wave", "হাত নাড়ুন"),
+                                           ("🎲", "Play &amp; chat", "খেলুন, চ্যাট করুন"), ("☕", "Meet at an adda", "আড্ডায় দেখা")], 1))
     return f'<nav class="js-strip" aria-label="{"From hello to adda"}"><ol>{items}</ol></nav>'
 
 
 def home_story():
     """From hello to adda (17 Dec 2026): the home page tells one story, in order.
-    Meet people near you, wave and become friends, play and chat, then meet at an adda in a public
+    Find people near you, wave and become friends, play and chat, then meet at an adda in a public
     place. Each chapter: number, title, two short lines, one fact, and the real app screen."""
     games = "".join(f'<span class="st-game"><span class="gx-ic" aria-hidden="true">{ic}</span>{both(en, bn)}</span>'
                     for ic, en, bn in [(LUDO_IC, "Ludo", "লুডো"), (XO_IC, "Tic-Tac-Toe", "কাটাকুটি"),
                                        (C4_IC, "Connect 4", "চার মেলাও")])
     chapters = [
-        ("app-picks", "Meet people near you", "কাছের মানুষদের সঙ্গে আলাপ",
+        ("app-picks", "Find people near you", "কাছের মানুষ খুঁজুন",
          "Every morning, a few new people near you, picked by what you both love. Everyone here is photo-verified.",
          "রোজ সকালে কাছের কয়েকজন নতুন মানুষ, দুজনের পছন্দ মিলিয়ে। এখানে সবার ছবি যাচাই করা।",
          ("New every morning", "রোজ সকালে নতুন"), ""),
@@ -1003,7 +1003,7 @@ def home_how_steps():
          "Add a photo and take a quick selfie. Our team checks it's really you.",
          "ছবি দিন, একটা ঝটপট সেলফি তুলুন। আমাদের টিম দেখে নেয় এটা সত্যিই আপনি।",
          "Takes 2 minutes", "২ মিনিট লাগে"),
-        ("app-picks", "Meet people near you", "কাছের মানুষদের সঙ্গে আলাপ",
+        ("app-picks", "Find people near you", "কাছের মানুষ খুঁজুন",
          "New people every morning, picked by what you both love. Wave, and the chat opens when both say yes.",
          "রোজ সকালে নতুন মানুষ, দুজনের পছন্দ মিলিয়ে। হাত নাড়ুন, দুজনেই রাজি হলে চ্যাট খোলে।",
          "New every morning", "রোজ সকালে নতুন"),
