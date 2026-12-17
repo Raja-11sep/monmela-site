@@ -1945,3 +1945,12 @@ html[data-lang="bn"] .hx--b h1.hx-title { font-size: clamp(42px, 4.6vw, 68px) !i
   .hx--b .hx-art { height: auto; }
   .hx--b .hx-phone { width: min(250px, 66vw); }
 }
+
+/* 17 Dec 2026: story phones show the whole screen (no crop, no fade), like the phone at the top */
+.st-shot { aspect-ratio: auto; border: 8px solid #0A1F1D; border-radius: 40px; width: min(270px, 100%); }
+.st-shot img { border-radius: 32px; }
+.st-shot::after { display: none; }
+@media (max-width: 760px) {
+  .st-shot, .st-ch:nth-child(even) .st-shot { width: min(250px, 66vw); border-width: 7px; border-radius: 36px; }
+  .st-shot img { border-radius: 29px; }
+}
