@@ -113,29 +113,6 @@
     </div>
   </section>
 
-  <section class="hv" aria-labelledby="hv-h">
-    <div class="hv-text">
-      <h2 id="hv-h"><span class="l" lang="en">Mon Mela in 25 seconds</span><span class="l" lang="bn">২৫ সেকেন্ডে মনমেলা</span></h2>
-      <p><span class="l" lang="en">Raj is new in the city. Watch how he finds friends who love what he loves, and his first adda.</span><span class="l" lang="bn">রাজ শহরে নতুন। দেখুন কীভাবে সে খুঁজে পেল মনের মতো বন্ধু, আর প্রথম আড্ডা।</span></p>
-    </div>
-    <div class="hv-player">
-      <video id="hv-video" playsinline preload="none" width="720" height="1280"
-             poster="video/mon-mela-story-poster.webp?v=ef9a0855">
-        <source src="video/mon-mela-story.mp4?v=ad949f3c" type="video/mp4">
-      </video>
-      <button class="hv-play" type="button" aria-label="Play the video">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-    </div>
-    <script>
-      (() => {
-        // Tap the big button: play with sound and show the normal controls.
-        const v = document.getElementById("hv-video"), b = v.nextElementSibling;
-        b.addEventListener("click", () => { v.controls = true; v.play(); b.hidden = true; });
-      })();
-    </script>
-  </section>
-
 
 
   <section class="safety" aria-labelledby="safe">

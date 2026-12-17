@@ -1184,8 +1184,6 @@ def home():
 <main class="home-main">
   {home_story()}
 
-  {home_video()}
-
 
 
   <section class="safety" aria-labelledby="safe">
