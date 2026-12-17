@@ -941,8 +941,8 @@ def home_journey_strip():
     Each word jumps to its chapter in the story below."""
     items = "".join(
         f'<li><a href="#step-{n}"><span class="js-ic" aria-hidden="true">{ic}</span>{both(en, bn)}</a></li>'
-        for n, (ic, en, bn) in enumerate([("🔍", "Find people", "মানুষ খুঁজুন"), ("👋", "Wave", "হাত নাড়ুন"),
-                                           ("🎲", "Play &amp; chat", "খেলুন, চ্যাট করুন"), ("☕", "Meet at an adda", "আড্ডায় দেখা")], 1))
+        for n, (ic, en, bn) in enumerate([("✅", "Get verified", "ছবি যাচাই"), ("🔍", "Find people", "মানুষ খুঁজুন"), ("👋", "Wave", "হাত নাড়ুন"),
+                                           ("🎲", "Play &amp; chat", "খেলা আর চ্যাট"), ("☕", "Meet at an adda", "আড্ডায় দেখা")], 1))
     return f'<nav class="js-strip" aria-label="{"From hello to adda"}"><ol>{items}</ol></nav>'
 
 
@@ -954,9 +954,13 @@ def home_story():
                     for ic, en, bn in [(LUDO_IC, "Ludo", "লুডো"), (XO_IC, "Tic-Tac-Toe", "কাটাকুটি"),
                                        (C4_IC, "Connect 4", "চার মেলাও")])
     chapters = [
+        ("app-verify", "Get photo-verified", "ছবি যাচাই করান",
+         "Add your photos and take a quick selfie. Our team checks it is really you, so everyone you meet here is real.",
+         "ছবি দিন, একটা ঝটপট সেলফি তুলুন। আমাদের টিম দেখে নেয় এটা সত্যিই আপনি, তাই এখানে সবাই আসল মানুষ।",
+         ("Takes 2 minutes", "২ মিনিট লাগে"), ""),
         ("app-picks", "Find people near you", "কাছের মানুষ খুঁজুন",
-         "Every morning, a few new people near you, picked by what you both love. Everyone here is photo-verified.",
-         "রোজ সকালে কাছের কয়েকজন নতুন মানুষ, দুজনের পছন্দ মিলিয়ে। এখানে সবার ছবি যাচাই করা।",
+         "Every morning, a few new people near you, picked by what you both love.",
+         "রোজ সকালে কাছের কয়েকজন নতুন মানুষ, দুজনের পছন্দ মিলিয়ে।",
          ("New every morning", "রোজ সকালে নতুন"), ""),
         ("app-chats", "Wave and become friends", "হাত নাড়ুন, বন্ধু হোন",
          "Wave at someone you like. When they wave back, you are friends and your chat opens.",
@@ -973,7 +977,7 @@ def home_story():
     ]
     rows = []
     for n, (img, t_en, t_bn, d_en, d_bn, fact, extra) in enumerate(chapters, 1):
-        num = "০১২৩৪"[n]
+        num = "০১২৩৪৫"[n]
         fact_html = f'<span class="hw-fact">{both(*fact)}</span>' if fact else ""
         rows.append(f"""<li class="st-ch" id="step-{n}">
         <div class="st-text">

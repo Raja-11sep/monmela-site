@@ -1874,3 +1874,10 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
 @media (max-width: 760px) {
   .js-strip li + li::before { display: block; top: 20px; right: calc(100% - 4px); width: 7px; height: 7px; border-width: 2px; }
 }
+
+/* 17 Dec 2026: five steps in the strip; on phones the labels get a little smaller */
+@media (max-width: 760px) {
+  .js-strip { padding: 14px 4px; }
+  .js-strip a { font-size: 12px; padding: 4px 0; }
+  .js-ic { width: 36px; height: 36px; font-size: 18px; }
+}
