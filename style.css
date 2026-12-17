@@ -1903,3 +1903,30 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
   .sh-row > .l[lang="en"] { right: calc(100% + .3em); }
   .sh-row > .l[lang="bn"] { left: calc(100% + .3em); }
 }
+
+/* ---------------------------------------------------------------- hero layout B, centred stack (17 Dec 2026)
+   Spacing scale 8 / 16 / 24 / 32 / 48. Headline lines are spans, not <br>. */
+.hx-title .hx-l1, .hx-title .hx-l2 { display: block; line-height: inherit; }
+.hx .hx-lede { margin-top: 24px; }
+.hx .mg-actions { margin-top: 32px; }
+.hx .hx-ticks { margin-top: 16px; }
+
+/* B: centred stack. Everything on the middle axis; the phone sits below, half shown, like a reveal. */
+.hx--b .hx-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 48px; }
+.hx--b .hx-text { display: flex; flex-direction: column; align-items: center; }
+.hx--b h1.hx-title { text-align: center !important; font-size: clamp(54px, 7vw, 104px) !important; }
+.hx--b .mg-actions { display: flex; justify-content: center; }
+.hx--b .mg-play { width: auto; max-width: none; padding-inline: 40px; }
+.hx--b .hx-ticks { justify-content: center; max-width: none; }
+.hx--b .hx-art { min-height: 0; height: 430px; overflow: hidden; align-items: start; place-items: start center;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.hx--b .hx-phone { width: 300px; }
+.hx--b { padding-bottom: 0 !important; }
+
+@media (max-width: 860px) {
+  .hx--b h1.hx-title { font-size: min(46px, 11.6vw) !important; }
+  .hx--b .hx-art { height: 360px; margin-top: 0; }
+  .hx--b .hx-phone { width: min(260px, 70vw); }
+  .hx--b .mg-play { width: 100%; }
+}
+html[data-lang="bn"] .hero-mg.hx h1.hx-title { line-height: 1.12; }

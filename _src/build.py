@@ -820,6 +820,9 @@ def festoon_svg():
             f'<path d="{wire}" fill="none" stroke="rgba(255,246,229,.28)" stroke-width="1.5"/>{"".join(bulbs)}</svg>')
 
 
+HERO_LAYOUT = "b"   # hero layout: centred stack (picked 17 Dec 2026)
+
+
 def home_hero_marigold():
     """The home page hero (redesign 16 Dec 2026): mela lights on top, a plain two-line headline, one line on
     what the app does, the Play button, three trust ticks; on the right the Ludo screen with three small
@@ -834,11 +837,11 @@ def home_hero_marigold():
             ("☕", "Adda at College Street", "কলেজ স্ট্রিটে আড্ডা", "Saturday 5 pm, 2 seats left", "শনিবার বিকেল ৫টা, ২টি সিট বাকি"),
             ("🎲", "Ludo with Ayan and Moumita", "অয়ন আর মৌমিতার সঙ্গে লুডো", "Your turn", "আপনার চাল"),
         ], 1))
-    return f"""<section class="hero-mg hx">
+    return f"""<section class="hero-mg hx hx--{HERO_LAYOUT}">
   {festoon_svg()}
   <div class="hx-inner">
     <div class="hx-text">
-      <h1 class="hx-title">{both("Real friends,<br>near you.", "মনের বন্ধু,<br>আপনার কাছেই।")}</h1>
+      <h1 class="hx-title">{both('<span class="hx-l1">Make the city</span> <span class="hx-l2">feel smaller.</span>', '<span class="hx-l1">শহরটা হোক</span> <span class="hx-l2">আরও কাছের।</span>')}</h1>
       <p class="hx-lede">{both("Play, chat and meet up with people near you.", "কাছের মানুষদের সঙ্গে খেলুন, চ্যাট করুন, দেখা করুন।")}</p>
       <div class="mg-actions">{get_app_button("btn btn-dark btn-big mg-play").replace('">', '">' + PLAY_ICON, 1)}</div>
       <ul class="hx-ticks">{ticks}</ul>
