@@ -1930,3 +1930,18 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
   .hx--b .mg-play { width: 100%; }
 }
 html[data-lang="bn"] .hero-mg.hx h1.hx-title { line-height: 1.12; }
+
+/* 17 Dec 2026: smaller headline, and the whole phone shown (no crop, no fade) */
+.hx--b h1.hx-title { font-size: clamp(46px, 5vw, 74px) !important; }
+html[data-lang="bn"] .hx--b h1.hx-title { font-size: clamp(42px, 4.6vw, 68px) !important; }
+.hx--b .hx-inner { gap: 40px; }
+.hx--b .hx-art { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.hx--b .hx-phone { width: 270px; }
+.hero-mg.hx.hx--b { padding-bottom: clamp(48px, 6vw, 80px) !important; }
+@media (max-width: 860px) {
+  .hx--b h1.hx-title { font-size: min(40px, 10.2vw) !important; }
+  html[data-lang="bn"] .hx--b h1.hx-title { font-size: min(38px, 9.6vw) !important; }
+  .hx--b .hx-inner { gap: 32px; }
+  .hx--b .hx-art { height: auto; }
+  .hx--b .hx-phone { width: min(250px, 66vw); }
+}
