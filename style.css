@@ -1860,3 +1860,10 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
   .st-text p { font-size: 16.5px; }
   .st-shot, .st-ch:nth-child(even) .st-shot { justify-self: center; width: min(260px, 74%); border-width: 7px; border-radius: 34px 34px 0 0; }
 }
+
+/* 17 Dec 2026: one-line ledes, and every light section on the home page in the same cream as Questions */
+.hx-lede { max-width: none; white-space: nowrap; }
+.hw-lede { max-width: none; }
+.home .safety { background: var(--paper); }
+@media (max-width: 860px) { .hx-lede { font-size: min(17px, 4.15vw); } }
+@media (max-width: 760px) { .st .hw-lede { text-wrap: balance; } }
