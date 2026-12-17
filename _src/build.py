@@ -950,7 +950,7 @@ def story_head():
     """The head of From hello to adda (17 Dec 2026): the two ends of the journey as app chips,
     hello in marigold and adda in dusk, joined by a dotted line."""
     return f"""<div class="sh sh-chips">
-        <h2 id="how-h"><span class="sh-l">{both("From", "")}</span> <span class="sh-chip sh-hello"><i aria-hidden="true">👋</i>{both("hello", "হ্যালো")}</span><span class="sh-path" aria-hidden="true"></span><span class="sh-l">{both("to", "থেকে")}</span> <span class="sh-chip sh-adda"><i aria-hidden="true">☕</i>{both("adda", "আড্ডা")}</span></h2>
+        <h2 id="how-h"><span class="sh-row"><span class="l" lang="en">From </span><span class="sh-chip sh-hello"><i aria-hidden="true">👋</i>{both("hello", "হ্যালো")}</span><span class="l" lang="bn"> থেকে</span></span><span class="sh-path" aria-hidden="true"></span><span class="sh-row"><span class="l" lang="en">to </span><span class="sh-chip sh-adda"><i aria-hidden="true">☕</i>{both("adda", "আড্ডা")}</span></span></h2>
         <p class="hw-lede">{both("How a wave on Mon Mela becomes a real friendship, in five steps.", "মনমেলায় একটা হাত নাড়া থেকে সত্যিকারের বন্ধুত্ব, পাঁচ ধাপে।")}</p>
       </div>"""
 

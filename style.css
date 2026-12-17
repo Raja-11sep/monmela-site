@@ -1884,8 +1884,8 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
 
 /* ---------------------------------------------------------------- story head (17 Dec 2026): hello and adda as chips */
 .sh { text-align: center; }
-/* A: chips */
-.sh-chips h2 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 18px; }
+.sh-chips h2 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; }
+.sh-row { display: inline-flex; align-items: center; gap: .32em; white-space: nowrap; }
 .sh-chip { display: inline-flex; align-items: center; gap: 12px; padding: .12em .5em .16em .28em; border-radius: 999px; line-height: 1.1; }
 .sh-chip i { display: grid; place-items: center; width: 1.15em; height: 1.15em; border-radius: 50%; font-style: normal; font-size: .62em; }
 .sh-hello { background: var(--marigold); color: var(--dusk); transform: rotate(-3deg); }
@@ -1893,11 +1893,13 @@ html[data-lang="bn"] .hero-mg.hx h1.hx-title { font-size: clamp(50px, 5.6vw, 80p
 .sh-adda { background: var(--dusk); color: var(--paper); transform: rotate(2deg); }
 .sh-adda i { background: rgba(255, 246, 229, .14); }
 .sh-path { width: 70px; height: 2px; background: repeating-linear-gradient(90deg, var(--dusk) 0 7px, transparent 7px 14px); opacity: .5; }
-html[data-lang="bn"] .sh-chips .sh-l:first-child { display: none; }
-html[data-lang="bn"] .sh-chips h2 .sh-l { order: 3; }
-html[data-lang="bn"] .sh-chips h2 .sh-adda { order: 4; }
 @media (max-width: 760px) {
-  .st .sh, .st .sh .hw-lede { text-align: left; }
-  .sh-chips h2 { justify-content: flex-start; gap: 10px 12px; font-size: 40px; }
-  .sh-path { width: 34px; }
+  .st .sh, .st .sh .hw-lede { text-align: center; margin-left: auto; margin-right: auto; }
+  .sh-chips h2 { flex-direction: column; gap: 10px; font-size: min(40px, 10.4vw); }
+  .sh-path { width: 2px; height: 22px; background: repeating-linear-gradient(180deg, var(--dusk) 0 5px, transparent 5px 10px); }
+  /* both chips on the centre line under each other; "From"/"to" (or থেকে) hang outside them */
+  .sh-row { position: relative; }
+  .sh-row > .l { position: absolute; top: 50%; transform: translateY(-50%); }
+  .sh-row > .l[lang="en"] { right: calc(100% + .3em); }
+  .sh-row > .l[lang="bn"] { left: calc(100% + .3em); }
 }
