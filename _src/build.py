@@ -946,6 +946,15 @@ def home_journey_strip():
     return f'<nav class="js-strip" aria-label="{"From hello to adda"}"><ol>{items}</ol></nav>'
 
 
+def story_head():
+    """The head of From hello to adda (17 Dec 2026): the two ends of the journey as app chips,
+    hello in marigold and adda in dusk, joined by a dotted line."""
+    return f"""<div class="sh sh-chips">
+        <h2 id="how-h"><span class="sh-l">{both("From", "")}</span> <span class="sh-chip sh-hello"><i aria-hidden="true">👋</i>{both("hello", "হ্যালো")}</span><span class="sh-path" aria-hidden="true"></span><span class="sh-l">{both("to", "থেকে")}</span> <span class="sh-chip sh-adda"><i aria-hidden="true">☕</i>{both("adda", "আড্ডা")}</span></h2>
+        <p class="hw-lede">{both("How a wave on Mon Mela becomes a real friendship, in five steps.", "মনমেলায় একটা হাত নাড়া থেকে সত্যিকারের বন্ধুত্ব, পাঁচ ধাপে।")}</p>
+      </div>"""
+
+
 def home_story():
     """From hello to adda (17 Dec 2026): the home page tells one story, in order.
     Find people near you, wave and become friends, play and chat, then meet at an adda in a public
@@ -990,8 +999,7 @@ def home_story():
       </li>""")
     return f"""<section class="st" id="how" aria-labelledby="how-h">
     <div class="hw-in">
-      <h2 id="how-h">{both("From hello to adda", "হ্যালো থেকে আড্ডা")}</h2>
-      <p class="hw-lede">{both("How a wave on Mon Mela becomes a real friendship.", "মনমেলায় একটা হাত নাড়া থেকে কীভাবে সত্যিকারের বন্ধুত্ব হয়।")}</p>
+      {story_head()}
       <ol class="st-list">{"".join(rows)}</ol>
     </div>
   </section>"""
@@ -1145,6 +1153,10 @@ def home():
     safety = [
         ("badge", "Every member is checked with a live selfie.", "প্রত্যেক সদস্য লাইভ সেলফিতে যাচাই করা।"),
         ("chat", "Chat opens only when both of you say yes.", "দুজনেই রাজি হলে তবেই চ্যাট।"),
+        ("lock", "Screenshots are blocked in the app, so your photos and chats stay private.",
+         "অ্যাপে স্ক্রিনশট নেওয়া যায় না, তাই আপনার ছবি আর চ্যাট থাকে নিরাপদে।"),
+        ("pin", "Only your district and area are shown, never your exact location.",
+         "শুধু আপনার জেলা আর এলাকা দেখা যায়, ঠিক কোথায় আছেন তা কখনও নয়।"),
         ("flag", "Block or report in two taps. Call 112 or 181 from any chat.", "দু-ট্যাপে ব্লক বা রিপোর্ট। যেকোনো চ্যাট থেকে ১১২ বা ১৮১-এ ফোন।"),
     ]
     safety_html = "".join(f'<li>{icon(i)}<p>{both(en, bn)}</p></li>' for i, en, bn in safety)
