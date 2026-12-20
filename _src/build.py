@@ -356,8 +356,8 @@ HELP = [
          ("Your first finish of the day counts. A wrong tap adds 5 seconds and a hint 10. Teer today, also a tab in Top players, lists the fastest photo-verified players who are on Top players, with first names only.",
           "দিনে প্রথমবার শেষ করাটাই ধরা হয়। ভুল ট্যাপে ৫ সেকেন্ড আর হিন্টে ১০ সেকেন্ড যোগ হয়। \"আজকের তীর\" (সেরা খেলোয়াড়ের একটা ট্যাবও) তালিকায় থাকেন সবচেয়ে দ্রুত ছবি ভেরিফায়েড খেলোয়াড়রা, যাঁরা সেরা খেলোয়াড় তালিকায় আছেন, শুধু নামের প্রথম অংশ সহ।")),
         (("How do I play a game?", "খেলা কীভাবে খেলব?"),
-         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Ludo, Tic-Tac-Toe and Connect 4. In an adda's group chat, tap 🎲 to play Ludo with people at the table. Everyone playing needs to be photo verified. Teer you can play on your own, verified or not.",
-          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। লুডো, কাটাকুটি আর চার মেলাও খেলা যায়। আড্ডার গ্রুপ চ্যাটে 🎲-এ ট্যাপ করে টেবিলের লোকেদের সঙ্গে লুডো খেলুন। যাঁরা খেলবেন সবার ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
+         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Ludo, Tic-Tac-Toe, Connect 4, Dots & Boxes and Gomoku. Your friend accepts the invite, then you go first. In an adda's group chat, tap 🎲 to play Ludo with people at the table. Everyone playing needs to be photo verified. Teer you can play on your own, verified or not.",
+          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। লুডো, কাটাকুটি, চার মেলাও, বিন্দু-ঘর আর পাঁচ মেলাও খেলা যায়। বন্ধু আমন্ত্রণে রাজি হলে প্রথম চাল আপনার। আড্ডার গ্রুপ চ্যাটে 🎲-এ ট্যাপ করে টেবিলের লোকেদের সঙ্গে লুডো খেলুন। যাঁরা খেলবেন সবার ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
         (("How does Ludo work on Mon Mela?", "মনমেলায় লুডো কীভাবে চলে?"),
          ("2 to 4 friends play live, about a minute a turn. Mon Mela rolls the dice for everyone, and every 6 rolls you get each number once, so it's less luck and more skill. You start with one token already out. The game starts when everyone joins; after 5 minutes the one who started can begin with whoever joined.",
           "২ থেকে ৪ জন বন্ধু লাইভ খেলেন, এক চালে প্রায় এক মিনিট। সবার ছক্কা মন মেলা ফেলে, আর প্রতি ৬ বারে প্রত্যেক সংখ্যা একবার করে ওঠে, তাই ভাগ্য কম, বুদ্ধি বেশি। শুরু থেকেই একটা গুটি বাইরে থাকে। সবাই যোগ দিলে খেলা শুরু; ৫ মিনিট পরে যিনি শুরু করেছেন তিনি যাঁরা এসেছেন তাঁদের নিয়েই শুরু করতে পারেন।")),
@@ -365,14 +365,14 @@ HELP = [
          ("When the time runs out, Mon Mela moves for them. After 3 missed turns in a row they're out and finish last. Leaving the game also puts you last.",
           "সময় পেরোলে মন মেলা ওঁর হয়ে চাল দেয়। পরপর ৩ বার না খেললে উনি বাদ পড়েন আর শেষে থাকেন। খেলা ছেড়ে দিলেও আপনি শেষে থাকবেন।")),
         (("What if my friend doesn't move?", "বন্ধু চাল না দিলে কী হবে?"),
-         ("After a day, the player whose turn it is gets a reminder. If they still don't move for 3 days, they lose and you win. You can also give up any time, and the other player wins.",
-          "এক দিন পরে যাঁর চাল, তিনি রিমাইন্ডার পান। ৩ দিনেও চাল না দিলে তিনি হারেন, আপনি জেতেন। যেকোনো সময় হার মানাও যায়, তখন অন্যজন জেতেন।")),
+         ("Each move has 30 seconds, and the clock runs only while you both have the game open. If time runs out on your move, you lose. If your friend closes the game, they get a reminder after a day, and after 3 days without a move they lose. You can also give up any time, and the other player wins.",
+          "এক চালে ৩০ সেকেন্ড, আর ঘড়ি চলে শুধু যখন দুজনেই খেলাটা খুলে রেখেছেন। নিজের চালে সময় ফুরোলে আপনি হারবেন। বন্ধু খেলা বন্ধ করে দিলে এক দিন পরে রিমাইন্ডার পান, আর ৩ দিনেও চাল না দিলে তিনি হারেন। যেকোনো সময় হার মানাও যায়, তখন অন্যজন জেতেন।")),
         (("What is Top players?", "সেরা খেলোয়াড় কী?"),
          ("A list of the best players across Bengal, this week and all time. It ranks by how often you win, not how many games you play: a draw counts as half a win, and everyone starts as if they had played 10 games and won 5, so one lucky win can't put you on top. You join after 3 games, with your first name and a small photo. It updates every 15 minutes.",
           "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, এই সপ্তাহের আর সব সময়ের। কটা খেলা খেলেছেন তা নয়, কত বার জিতেছেন তার হার দেখে র‍্যাঙ্ক হয়: ড্র মানে অর্ধেক জয়, আর সবাই শুরু করেন যেন ১০টা খেলায় ৫টা জিতেছেন, তাই একটা ভাগ্যের জয়ে কেউ শীর্ষে যায় না। ৩টে খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ১৫ মিনিটে আপডেট হয়।")),
         (("How do I hide myself from Top players?", "সেরা খেলোয়াড় তালিকা থেকে নিজেকে কীভাবে লুকোব?"),
-         ("In the Games tab, turn off Show me on Top players. You're removed at once. Nobody can open your profile or message you from the list.",
-          "খেলা ট্যাবে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করুন। সঙ্গে সঙ্গে সরে যাবেন। তালিকা থেকে কেউ আপনার প্রোফাইল খুলতে বা মেসেজ করতে পারেন না।")),
+         ("Open Top players from the Games tab and turn off Show me on Top players, at the bottom of the list. You're removed at once. Nobody can open your profile or message you from the list.",
+          "খেলা ট্যাব থেকে সেরা খেলোয়াড় খুলুন, তালিকার একদম নিচে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করুন। সঙ্গে সঙ্গে সরে যাবেন। তালিকা থেকে কেউ আপনার প্রোফাইল খুলতে বা মেসেজ করতে পারেন না।")),
     ]),
     (("Mon Mela Community", "মনমেলা কমিউনিটি"), [
         (("What is the Mon Mela Community?", "মনমেলা কমিউনিটি কী?"),
@@ -869,6 +869,19 @@ LUDO_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="28" height="28" rx
            '<g fill="#1C2626"><circle cx="23" cy="23" r="3"/><circle cx="37" cy="23" r="3"/><circle cx="30" cy="30" r="3"/>'
            '<circle cx="23" cy="37" r="3"/><circle cx="37" cy="37" r="3"/></g></svg>')
 
+# Build 29 (20 Dec 2026): the two new games.
+DOTS_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#082B28"/>'
+           '<rect x="12" y="12" width="18" height="18" rx="3" fill="#F5B023" fill-opacity=".35"/>'
+           '<g stroke-width="4" stroke-linecap="round"><path d="M12 12h18v18H12z" stroke="#F5B023" fill="none"/>'
+           '<path d="M30 30h18v18" stroke="#2BB3A3" fill="none"/></g>'
+           '<g fill="#FFF6E5">' + ''.join(f'<circle cx="{x}" cy="{y}" r="3.2"/>' for y in (12, 30, 48) for x in (12, 30, 48)) +
+           '</g></svg>')
+GOMOKU_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#2B4A3A"/>'
+             '<g stroke="#5E8270" stroke-width="1.5">' + ''.join(f'<path d="M{v} 8v44M8 {v}h44"/>' for v in (8, 19, 30, 41, 52)) +
+             '</g>' + ''.join(f'<circle cx="{8 + 11 * i}" cy="{8 + 11 * i}" r="5" fill="#F5B023"/>' for i in range(5)) +
+             ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="#FFF6E5"/>' for x, y in ((19, 8), (41, 30), (8, 41), (30, 52))) +
+             '</svg>')
+
 
 def home_games():
     """Games, right under the hero (locked 11 Dec, B + A; Ludo added with build 24, 15 Dec):
@@ -891,7 +904,7 @@ def home_games():
              "রোজ একটা তীরের ধাঁধা, সারা বাংলার জন্য এক, আর অগুনতি লেভেল", "Solo · daily", "একা · রোজ"),
             (XO_IC, "Tic-Tac-Toe", "কাটাকুটি", "", "Quick games inside any chat", "যেকোনো চ্যাটে ঝটপট খেলা",
              "With a friend", "বন্ধুর সঙ্গে"),
-            (C4_IC, "Connect 4", "চার মেলাও", "", "Four in a row, move whenever you like", "চারটে এক লাইনে, সময়মতো চাল",
+            (C4_IC, "Connect 4", "চার মেলাও", "", "Four in a row, 30 seconds a move", "চারটে এক লাইনে, এক চালে ৩০ সেকেন্ড",
              "With a friend", "বন্ধুর সঙ্গে")])
     return f"""<div class="gxb-strip"><ul>{strip}</ul></div>
 <section class="gxa" aria-labelledby="gx-h">
@@ -964,7 +977,8 @@ def home_story():
     place. Each chapter: number, title, two short lines, one fact, and the real app screen."""
     games = "".join(f'<span class="st-game"><span class="gx-ic" aria-hidden="true">{ic}</span>{both(en, bn)}</span>'
                     for ic, en, bn in [(LUDO_IC, "Ludo", "লুডো"), (XO_IC, "Tic-Tac-Toe", "কাটাকুটি"),
-                                       (C4_IC, "Connect 4", "চার মেলাও")])
+                                       (C4_IC, "Connect 4", "চার মেলাও"), (DOTS_IC, "Dots & Boxes", "বিন্দু-ঘর"),
+                                       (GOMOKU_IC, "Gomoku", "পাঁচ মেলাও")])
     chapters = [
         ("app-verify", "Get photo-verified", "ছবি যাচাই করান",
          "Add your photos and take a quick selfie. Our team checks it is really you, so everyone you meet here is real.",
