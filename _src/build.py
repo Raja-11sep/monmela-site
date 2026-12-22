@@ -367,9 +367,12 @@ HELP = [
         (("What if my friend doesn't move?", "বন্ধু চাল না দিলে কী হবে?"),
          ("Each move has 30 seconds, and the clock runs only while you both have the game open. If time runs out on your move, you lose. If your friend closes the game, they get a reminder after a day, and after 3 days without a move they lose. You can also give up any time, and the other player wins.",
           "এক চালে ৩০ সেকেন্ড, আর ঘড়ি চলে শুধু যখন দুজনেই খেলাটা খুলে রেখেছেন। নিজের চালে সময় ফুরোলে আপনি হারবেন। বন্ধু খেলা বন্ধ করে দিলে এক দিন পরে রিমাইন্ডার পান, আর ৩ দিনেও চাল না দিলে তিনি হারেন। যেকোনো সময় হার মানাও যায়, তখন অন্যজন জেতেন।")),
+        (("Can I practise on my own?", "একা অনুশীলন করা যায়?"),
+         ("Yes. Open any game from the Games tab and tap Play the computer. Pick Easy or Hard. There's no clock, and these games never count for Top players.",
+          "হ্যাঁ। খেলা ট্যাব থেকে যেকোনো খেলা খুলে কম্পিউটারের সঙ্গে খেলুন-এ ট্যাপ করুন। সহজ বা কঠিন বেছে নিন। কোনো ঘড়ি নেই, আর এই খেলাগুলো সেরা খেলোয়াড় তালিকায় গোনা হয় না।")),
         (("What is Top players?", "সেরা খেলোয়াড় কী?"),
-         ("A list of the best players across Bengal, this week and all time. It ranks by how often you win, not how many games you play: a draw counts as half a win, and everyone starts as if they had played 10 games and won 5, so one lucky win can't put you on top. You join after 3 games, with your first name and a small photo. It updates every 15 minutes.",
-          "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, এই সপ্তাহের আর সব সময়ের। কটা খেলা খেলেছেন তা নয়, কত বার জিতেছেন তার হার দেখে র‍্যাঙ্ক হয়: ড্র মানে অর্ধেক জয়, আর সবাই শুরু করেন যেন ১০টা খেলায় ৫টা জিতেছেন, তাই একটা ভাগ্যের জয়ে কেউ শীর্ষে যায় না। ৩টে খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ১৫ মিনিটে আপডেট হয়।")),
+         ("A list of the best players across Bengal, all time and this week. It ranks by how often you win, not how many games you play: a draw counts as half a win, and everyone starts as if they had played 10 games and won 5, so one lucky win can't put you on top. Only your first 10 games a day with the same friend count. You join after 2 games, with your first name and a small photo. It updates every 5 minutes.",
+          "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, সব সময়ের আর এই সপ্তাহের। কটা খেলা খেলেছেন তা নয়, কত বার জিতেছেন তার হার দেখে র‍্যাঙ্ক হয়: ড্র মানে অর্ধেক জয়, আর সবাই শুরু করেন যেন ১০টা খেলায় ৫টা জিতেছেন, তাই একটা ভাগ্যের জয়ে কেউ শীর্ষে যায় না। একই বন্ধুর সঙ্গে দিনে প্রথম ১০টা খেলাই গোনা হয়। ২টো খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ৫ মিনিটে আপডেট হয়।")),
         (("How do I hide myself from Top players?", "সেরা খেলোয়াড় তালিকা থেকে নিজেকে কীভাবে লুকোব?"),
          ("Open Top players from the Games tab and turn off Show me on Top players, at the bottom of the list. You're removed at once. Nobody can open your profile or message you from the list.",
           "খেলা ট্যাব থেকে সেরা খেলোয়াড় খুলুন, তালিকার একদম নিচে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করুন। সঙ্গে সঙ্গে সরে যাবেন। তালিকা থেকে কেউ আপনার প্রোফাইল খুলতে বা মেসেজ করতে পারেন না।")),
@@ -918,8 +921,8 @@ def home_games():
   <p class="lede">{both("Play Ludo with your adda, challenge a friend in chat, and race all of Bengal in a new puzzle every day.",
                         "আড্ডার সঙ্গে লুডো খেলুন, চ্যাটে বন্ধুকে চ্যালেঞ্জ করুন, আর রোজ নতুন ধাঁধায় সারা বাংলার সঙ্গে পাল্লা দিন।")}</p>
   <ul class="gxa-list">{games}</ul>
-  <p class="gxa-note">{both("🏆 Top players across Bengal, ranked by how often you win and updated every 15 minutes. Games with friends are for photo-verified members.",
-                            "🏆 সারা বাংলার সেরা খেলোয়াড়, জয়ের হার দেখে, প্রতি ১৫ মিনিটে আপডেট। বন্ধুদের সঙ্গে খেলা শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")}</p>
+  <p class="gxa-note">{both("🏆 Top players across Bengal, ranked by how often you win and updated every 5 minutes. Games with friends are for photo-verified members.",
+                            "🏆 সারা বাংলার সেরা খেলোয়াড়, জয়ের হার দেখে, প্রতি ৫ মিনিটে আপডেট। বন্ধুদের সঙ্গে খেলা শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")}</p>
  </div>
 </div></section>"""
 
