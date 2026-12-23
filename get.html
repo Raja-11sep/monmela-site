@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Mon Mela on Google Play</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://monmela.in/download">
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) { location.replace('download'); return; }
+  var s = (new URLSearchParams(location.search).get('s') || 'instagram').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || 'instagram';
+  var ref = encodeURIComponent('utm_source=' + s + '&utm_medium=social&utm_campaign=get_link');
+  location.replace('https://play.google.com/store/apps/details?id=com.monmela.app&referrer=' + ref);
+})();
+</script>
+<meta http-equiv="refresh" content="1; url=https://play.google.com/store/apps/details?id=com.monmela.app">
+<style>body{font-family:sans-serif;background:#0B3B37;color:#FFF6E5;display:flex;min-height:100vh;
+align-items:center;justify-content:center;margin:0;text-align:center}a{color:#F5B023;font-size:20px}</style>
+</head>
+<body>
+<p>Opening Google Play…<br><br><a href="https://play.google.com/store/apps/details?id=com.monmela.app">Get Mon Mela on Google Play</a></p>
+</body>
+</html>

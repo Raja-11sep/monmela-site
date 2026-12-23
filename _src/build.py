@@ -1693,6 +1693,42 @@ def ludo():
     (ROOT / "ludo.html").write_text(html, encoding="utf-8")
 
 
+def get_link():
+    """monmela.in/get: the short download link for Instagram and posts (23 Dec 2026). Sends phones
+    straight to the Play listing (Android opens the Play Store app); iPhones go to the download page,
+    which explains the app is Android-only for now. ?s=whatsapp (or any word) changes the source
+    Play Console shows under acquisition; without it the source is instagram."""
+    play = PLAY_URL
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Mon Mela on Google Play</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://monmela.in/download">
+<script>
+(function () {{
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) {{ location.replace('download'); return; }}
+  var s = (new URLSearchParams(location.search).get('s') || 'instagram').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || 'instagram';
+  var ref = encodeURIComponent('utm_source=' + s + '&utm_medium=social&utm_campaign=get_link');
+  location.replace('{play}&referrer=' + ref);
+}})();
+</script>
+<meta http-equiv="refresh" content="1; url={play}">
+<style>body{{font-family:sans-serif;background:#0B3B37;color:#FFF6E5;display:flex;min-height:100vh;
+align-items:center;justify-content:center;margin:0;text-align:center}}a{{color:#F5B023;font-size:20px}}</style>
+</head>
+<body>
+<p>Opening Google Play…<br><br><a href="{play}">Get Mon Mela on Google Play</a></p>
+</body>
+</html>
+"""
+    (ROOT / "get.html").write_text(html, encoding="utf-8")
+
+
 def assetlinks():
     """.well-known/assetlinks.json: proves to Android that this site belongs to the app, so
     /adda links open the app without asking. Needs the app's SHA-256 signing fingerprints
@@ -2176,6 +2212,7 @@ page("child-safety.html", "Child Safety Standards", "শিশু সুরক�
 help_page()
 adda()
 ludo()
+get_link()
 join_hub()
 ambassador()
 partners()
