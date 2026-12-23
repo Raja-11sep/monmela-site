@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "15 December 2026"
-UPDATED_BN = "১৫ ডিসেম্বর ২০২৬"
+UPDATED_EN = "23 December 2026"
+UPDATED_BN = "২৩ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -293,7 +293,8 @@ HELP = [
          ("So everyone you meet is a real person. You see other members only after you're verified.",
           "যাতে যাঁর সঙ্গেই আলাপ হোক, তিনি আসল মানুষ হন। যাচাই হওয়ার পরেই অন্য সদস্যদের দেখতে পাবেন।")),
         (("How long does it take?", "কত সময় লাগে?"),
-         ("Usually a few hours, and at most a day.", "সাধারণত কয়েক ঘণ্টা, বড়জোর এক দিন।")),
+         ("We check every selfie within 1 hour, from 9 am to 11 pm. Selfies sent at night are checked the next morning, and you get a notification when it's done.",
+          "প্রতিটি সেলফি ১ ঘণ্টার মধ্যে দেখে নিই, সকাল ৯টা থেকে রাত ১১টা। রাতে পাঠালে পরদিন সকালে দেখা হয়, আর হয়ে গেলেই নোটিফিকেশন পাবেন।")),
         (("Why does a new photo need a new selfie?", "নতুন ছবির সঙ্গে নতুন সেলফি কেন লাগে?"),
          ("So the person in every photo is really you. Your current photo and ✓ stay until we check the new one. If the new one isn't approved, your old photo stays and the app tells you why.",
           "যাতে প্রতিটা ছবির মানুষটা সত্যিই আপনি হন। নতুনটা দেখা না হওয়া পর্যন্ত এখনকার ছবি আর ✓ থাকে। নতুনটা অনুমোদিত না হলে পুরনো ছবিই থাকে, আর অ্যাপ কারণ জানিয়ে দেয়।")),
@@ -305,7 +306,7 @@ HELP = [
           "সাধারণত মুখ পরিষ্কার ছিল না, হাতের ভঙ্গি মেলেনি, বা প্রোফাইলের ছবিতে আপনাকে স্পষ্ট দেখা যায় না। নিজের পরিষ্কার ছবি দিন, ভালো আলোয় আমি ট্যাব থেকে আবার সেলফি তুলুন।")),
     ]),
     (("People and waves", "মানুষ আর হাত নাড়া"), [
-        (("Why don't I see anyone in People?", "মানুষ ট্যাবে কাউকে দেখাচ্ছে না কেন?"),
+        (("Why don't I see anyone in People?", "বন্ধু ট্যাবে কাউকে দেখাচ্ছে না কেন?"),
          ("Check three things: you're verified, your profile and quiz are complete (at least 7 answers), and your filters aren't too narrow. New people arrive every morning.",
           "তিনটে জিনিস দেখুন: আপনি যাচাই হয়েছেন, প্রোফাইল আর কুইজ পুরো (অন্তত ৭টা উত্তর), আর ফিল্টার খুব সরু নয়। রোজ সকালে নতুন মানুষ আসে।")),
         (("How many people do I see each day?", "রোজ কতজনকে দেখব?"),
@@ -317,8 +318,8 @@ HELP = [
          ("If you both wave at each other, the chat opens. You can also send a friend request, and the chat opens when they accept.",
           "দুজনেই একে অপরকে হাত নাড়লে চ্যাট খুলে যায়। চাইলে ফ্রেন্ড রিকোয়েস্টও পাঠাতে পারেন, উনি রাজি হলে চ্যাট খোলে।")),
         (("Where do I see waves and friend requests?", "হাত নাড়া আর ফ্রেন্ড রিকোয়েস্ট কোথায় দেখব?"),
-         ("In the Requests tab, at the right of the bar. A number on it shows how many are waiting for you.",
-          "নিচের বারের ডান দিকে রিকোয়েস্ট ট্যাবে। তার ওপরের সংখ্যা বলে কতগুলো আপনার জন্য অপেক্ষা করছে।")),
+         ("At the top of the People tab, under Waiting for you. The number on the People tab shows how many are waiting, and See all opens them.",
+          "বন্ধু ট্যাবের একদম ওপরে, \"আপনার অপেক্ষায়\"-তে। বন্ধু ট্যাবের ওপরের সংখ্যা বলে কতগুলো অপেক্ষা করছে, আর \"সব দেখুন\"-এ সবগুলো খোলে।")),
     ]),
     (("Chats and addas", "চ্যাট আর আড্ডা"), [
         (("Why can't I message someone?", "কাউকে মেসেজ করতে পারছি না কেন?"),
@@ -364,6 +365,9 @@ HELP = [
         (("What if someone doesn't move in Ludo?", "লুডোয় কেউ চাল না দিলে কী হবে?"),
          ("When the time runs out, Mon Mela moves for them. After 3 missed turns in a row they're out and finish last. Leaving the game also puts you last.",
           "সময় পেরোলে মন মেলা ওঁর হয়ে চাল দেয়। পরপর ৩ বার না খেললে উনি বাদ পড়েন আর শেষে থাকেন। খেলা ছেড়ে দিলেও আপনি শেষে থাকবেন।")),
+        (("How do Ludo rooms work?", "লুডো রুম কীভাবে চলে?"),
+         ("In the Games tab, tap Create room on Ludo and share the link or the 6-letter code. Up to 4 photo-verified players join with Join with code. The host starts once 2 or more are in (with 4 it starts by itself), and the room closes if the game hasn't started in 30 minutes. If you aren't friends, you see only first names and photos, and there's no chat. After the game you can add each other as friends.",
+          "খেলা ট্যাবে লুডোতে \"রুম বানান\"-এ ট্যাপ করে লিংক বা ৬ অক্ষরের কোড পাঠান। ছবি ভেরিফায়েড ৪ জন পর্যন্ত \"কোড দিয়ে যোগ দিন\"-এ এসে যোগ দেন। ২ জন বা বেশি এলে হোস্ট খেলা শুরু করেন (৪ জন হলে নিজেই শুরু হয়), আর ৩০ মিনিটে খেলা শুরু না হলে রুম বন্ধ হয়ে যায়। বন্ধু না হলে শুধু নামের প্রথম অংশ আর ছবি দেখা যায়, কোনো চ্যাট নেই। খেলার পরে একে অপরকে বন্ধু হিসেবে যোগ করতে পারেন।")),
         (("What if my friend doesn't move?", "বন্ধু চাল না দিলে কী হবে?"),
          ("Each move has 30 seconds, and the clock runs only while you both have the game open. If time runs out on your move, you lose. If your friend closes the game, they get a reminder after a day, and after 3 days without a move they lose. You can also give up any time, and the other player wins.",
           "এক চালে ৩০ সেকেন্ড, আর ঘড়ি চলে শুধু যখন দুজনেই খেলাটা খুলে রেখেছেন। নিজের চালে সময় ফুরোলে আপনি হারবেন। বন্ধু খেলা বন্ধ করে দিলে এক দিন পরে রিমাইন্ডার পান, আর ৩ দিনেও চাল না দিলে তিনি হারেন। যেকোনো সময় হার মানাও যায়, তখন অন্যজন জেতেন।")),
@@ -379,8 +383,8 @@ HELP = [
     ]),
     (("Mon Mela Community", "মনমেলা কমিউনিটি"), [
         (("What is the Mon Mela Community?", "মনমেলা কমিউনিটি কী?"),
-         ("One chat where members talk with our team, plus Ideas, where you suggest features and vote for the ones you want. Find it on the Me tab.",
-          "একটা চ্যাট, যেখানে সদস্যরা আমাদের টিমের সঙ্গে কথা বলেন, আর আইডিয়া, যেখানে নতুন কিছুর প্রস্তাব দেন আর পছন্দেরগুলোয় ভোট দেন। আমি ট্যাবে পাবেন।")),
+         ("One chat where members talk with our team, plus Ideas, where you suggest features and vote for the ones you want. It's pinned at the top of the Chats tab; press and hold it to mute it there.",
+          "একটা চ্যাট, যেখানে সদস্যরা আমাদের টিমের সঙ্গে কথা বলেন, আর আইডিয়া, যেখানে নতুন কিছুর প্রস্তাব দেন আর পছন্দেরগুলোয় ভোট দেন। চ্যাট ট্যাবের একদম ওপরে পিন করা থাকে; চেপে ধরে সেখানে মিউট করা যায়।")),
         (("Why is the Community only for verified members?", "কমিউনিটি শুধু ভেরিফায়েড সদস্যদের জন্য কেন?"),
          ("So everyone there is a real person. Names in the Community can't be opened, and nobody can message you privately from it.",
           "যাতে সেখানে সবাই আসল মানুষ হন। কমিউনিটিতে নাম খোলা যায় না, আর সেখান থেকে কেউ আপনাকে আলাদা মেসেজ করতে পারেন না।")),
@@ -395,11 +399,14 @@ HELP = [
         (("Tips for meeting someone the first time", "প্রথম দেখা করার আগে কয়েকটা কথা"),
          ("Meet in a busy public place, tell a friend where you're going, and travel on your own. In an emergency call 112, or 181 for the women's helpline.",
           "লোকজন থাকে এমন পাবলিক জায়গায় দেখা করুন, কোথায় যাচ্ছেন কোনো বন্ধুকে জানান, আর নিজে যাতায়াত করুন। বিপদে ১১২-এ ফোন করুন, মহিলা হেল্পলাইন ১৮১।")),
+        (("What is \"Reached home safely?\"", "\"নিরাপদে বাড়ি পৌঁছেছেন?\" কী?"),
+         ("From 2 hours after an adda starts, the host and everyone at the table see this card on the adda, for a day. I'm home safe shares a quick message with family or friends. I need help calls 112 (women also see 181), and guests can report the adda from there.",
+          "আড্ডা শুরুর ২ ঘণ্টা পর থেকে এক দিন, হোস্ট আর টেবিলের সবাই আড্ডার পাতায় এই কার্ডটা দেখেন। \"আমি নিরাপদে বাড়ি পৌঁছেছি\" দিয়ে বাড়ির লোক বা বন্ধুকে ছোট একটা মেসেজ পাঠানো যায়। \"আমার সাহায্য দরকার\" থেকে ১১২-এ ফোন করা যায় (মহিলারা ১৮১-ও দেখেন), আর অতিথিরা সেখান থেকে আড্ডাটা রিপোর্টও করতে পারেন।")),
     ]),
     (("Account and app", "অ্যাকাউন্ট আর অ্যাপ"), [
         (("Why does Mon Mela need my location?", "মনমেলার লোকেশন কেন লাগে?"),
-         ("To suggest people near you and show roughly how far they are, like \"Under 5 km away\". Only your approximate location is used, rounded to about 2 km, and nobody sees where you are.",
-          "কাছাকাছি মানুষ সাজেস্ট করতে আর তাঁরা মোটামুটি কত দূরে, যেমন \"৫ কিমির মধ্যে\", তা দেখাতে। শুধু আনুমানিক লোকেশন ব্যবহার হয়, প্রায় ২ কিমিতে গোল করে, আর আপনি কোথায় তা কেউ দেখে না।")),
+         ("To suggest people near you and show roughly how far they are, like \"4–5 km away\". Only your approximate location is used, rounded to about 2 km, and nobody sees where you are.",
+          "কাছাকাছি মানুষ সাজেস্ট করতে আর তাঁরা মোটামুটি কত দূরে, যেমন \"৪–৫ কিমি দূরে\", তা দেখাতে। শুধু আনুমানিক লোকেশন ব্যবহার হয়, প্রায় ২ কিমিতে গোল করে, আর আপনি কোথায় তা কেউ দেখে না।")),
         (("The app says a fake location app is on", "অ্যাপ বলছে নকল লোকেশন অ্যাপ চালু আছে"),
          ("Mon Mela doesn't work with fake GPS apps, so nobody can pretend to be somewhere else. Turn the app off, and turn off Mock location in your phone's Developer options. Your location can also change only a few times a day.",
           "নকল GPS অ্যাপ দিয়ে মনমেলা চলে না, যাতে কেউ অন্য জায়গায় আছেন বলে ভান করতে না পারেন। ওই অ্যাপটা বন্ধ করুন, আর ফোনের ডেভেলপার অপশনে Mock location বন্ধ করুন। দিনে কয়েকবারের বেশি লোকেশন বদলানো যায় না।")),
@@ -899,9 +906,9 @@ def home_games():
         f'<li><span class="gx-ic">{ic}</span><div><b>{both(t_en, t_bn)}{tag}</b><small>{both(d_en, d_bn)}</small></div>'
         f'<span class="k">{both(k_en, k_bn)}</span></li>'
         for ic, t_en, t_bn, tag, d_en, d_bn, k_en, k_bn in [
-            (LUDO_IC, "Ludo", "লুডো", '<span class="gx-tag">NEW</span>',
-             "Live with your adda or a friend, with fair dice and one minute a turn",
-             "আড্ডা বা বন্ধুর সঙ্গে লাইভ, সবার জন্য সমান ছক্কা, এক চালে এক মিনিট", "With friends", "বন্ধুদের সঙ্গে"),
+            (LUDO_IC, "Ludo", "লুডো", "",
+             "Live with your adda, a friend or a room code, with fair dice and one minute a turn",
+             "আড্ডা, বন্ধু বা রুম কোডে লাইভ, সবার জন্য সমান ছক্কা, এক চালে এক মিনিট", "With friends", "বন্ধুদের সঙ্গে"),
             (TEER_IC, "Teer", "তীর", "",
              "One arrow puzzle a day, the same for all of Bengal, plus endless levels",
              "রোজ একটা তীরের ধাঁধা, সারা বাংলার জন্য এক, আর অগুনতি লেভেল", "Solo · daily", "একা · রোজ"),
@@ -1192,8 +1199,8 @@ def home():
          "No. Mon Mela is free, with no ads, and we never sell your data.",
          "না। মনমেলা বিনামূল্যে, কোনো বিজ্ঞাপন নেই, আর আপনার তথ্য কখনও বিক্রি হয় না।"),
         ("Who can see my photos?", "আমার ছবি কারা দেখতে পান?",
-         "Only members who get you as a suggestion, and people you have a connection request with. Never anyone you block, and never the open internet.",
-         "শুধু সেই সদস্যরা যাঁদের তালিকায় আপনি আছেন, আর যাঁদের সঙ্গে কানেকশন রিকোয়েস্ট আছে। যাঁদের ব্লক করেছেন তাঁরা নন, আর ইন্টারনেটে খোলা কখনও নয়।"),
+         "Members who get you as a suggestion, your friends, people you have a request with, and people who joined from your invite link. On Top players, in Game Zone or in a Ludo room, others see only your first name and main photo (plus your age and area in Game Zone). Never anyone you block, and never the open internet.",
+         "যাঁদের তালিকায় আপনি সাজেস্ট হন, আপনার বন্ধুরা, যাঁদের সঙ্গে রিকোয়েস্ট আছে, আর যাঁরা আপনার ইনভাইট লিংক থেকে যোগ দিয়েছেন। সেরা খেলোয়াড় তালিকায়, গেম জোনে বা লুডো রুমে অন্যরা শুধু আপনার নামের প্রথম অংশ আর মূল ছবি দেখেন (গেম জোনে বয়স আর এলাকাও)। যাঁদের ব্লক করেছেন তাঁরা কখনও নন, আর ইন্টারনেটে খোলা কখনও নয়।"),
         ("Who runs Mon Mela?", "মনমেলা কে চালান?",
          f'Mon Mela is run by Dhritisha Palmal in West Bengal, who is also our Grievance Officer. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
          f'মনমেলা পরিচালনা করেন পশ্চিমবঙ্গের Dhritisha Palmal, যিনি আমাদের অভিযোগ আধিকারিকও। লিখুন <a href="mailto:{EMAIL}">{EMAIL}</a>-এ।'),
@@ -1626,6 +1633,64 @@ def adda():
 </html>
 """
     (ROOT / "adda.html").write_text(html, encoding="utf-8")
+
+
+def ludo():
+    """monmela.in/ludo?code=K7Q2XD (build 32 Ludo rooms): where a shared room link lands when the
+    app can't open it (no app yet, iPhone, computer). With the app on Android the link opens the
+    room in the app (App Links) and this page never shows. ludo.js puts the code on the page,
+    points "Open in Mon Mela" at the room, and adds the sharer's invite code (&ref=…) to the
+    Google Play link so the install counts for them. noindex, not in the sitemap."""
+    get_url = PLAY_URL or TEST_PLAY_URL or f"{SITE}/download"
+    html = f"""{head("You're invited to play Ludo", "আপনাকে লুডো খেলতে ডাকা হয়েছে",
+                    "A friend made a Ludo room on Mon Mela. Join with the code in the app.",
+                    "ludo", '<meta name="robots" content="noindex">' + chr(10) + script("ludo.js") + chr(10) +
+                    '<style>.room-code{margin:20px 0 4px;font:800 44px/1.1 var(--display,inherit);letter-spacing:.18em;'
+                    'color:#F5B023;}</style>')}
+<body class="home dl">
+{header()}
+<section class="intro">
+  {festoon()}
+  <div class="intro-inner">
+    <div>
+      <h1>{both("You're invited to play Ludo", "আপনাকে লুডো খেলতে ডাকা হয়েছে")}</h1>
+      <p class="lede">{both(
+          "A friend made a Ludo room on Mon Mela, the friendship app for Bengal. Open it in the app "
+          "to join. Everyone playing is photo-verified.",
+          "মনমেলায়, বাংলার বন্ধুত্বের অ্যাপে, এক বন্ধু লুডো রুম বানিয়েছেন। যোগ দিতে অ্যাপে খুলুন। "
+          "যাঁরা খেলেন, সবার ছবি যাচাই করা।")}</p>
+
+      <!-- ludo.js fills the code in (only a valid 6-letter code from the link). -->
+      <div class="room-code" id="code" hidden aria-label="Room code"></div>
+
+      <div class="actions" id="open" hidden>
+        <a class="btn btn-primary btn-big" id="open-btn" href="{get_url}"
+           data-host="monmela.in" data-fallback="{get_url}">{both("Open in Mon Mela", "মনমেলায় খুলুন")}</a>
+      </div>
+      <div class="actions" id="get">
+        <a class="btn btn-ghost" id="get-btn" href="{get_url}">{both("Get it free on Google Play", "Google Play থেকে ফ্রি নিন")}</a>
+      </div>
+      <p class="dl-meta">{both(
+          "New here? After a quick selfie check, open Games, then Ludo, then Join with code.",
+          "নতুন? ছোট্ট সেলফি যাচাইয়ের পর গেমস → লুডো → কোড দিয়ে যোগ দিন খুলুন।")}</p>
+
+      <div class="dl-note" id="ios" hidden>
+        <p>{both("Mon Mela is on Android for now. The iPhone version comes later.",
+                 "মনমেলা এখন শুধু অ্যান্ড্রয়েডে। iPhone ভার্সন পরে আসবে।")}</p>
+      </div>
+      <p class="not-dating">{both("For friendship, not dating. Adults 18+ only.", "বন্ধুত্বের জন্য, ডেটিংয়ের জন্য নয়। শুধু ১৮+।")}</p>
+    </div>
+
+    <div class="dl-visual">
+      {phone("welcome", lazy=False)}
+    </div>
+  </div>
+</section>
+{footer()}
+</body>
+</html>
+"""
+    (ROOT / "ludo.html").write_text(html, encoding="utf-8")
 
 
 def assetlinks():
@@ -2110,6 +2175,7 @@ page("child-safety.html", "Child Safety Standards", "শিশু সুরক�
      load("child.en.html"), load("child.bn.html"))
 help_page()
 adda()
+ludo()
 join_hub()
 ambassador()
 partners()
