@@ -1330,6 +1330,8 @@ STAT_RATING = "4.8"       # the average shown on the Play listing
 # ("Google Play user"), never a made-up name.
 # (name or None, letter, circle colour class, date en, date bn, text)
 PLAY_REVIEWS = [
+    ("Krishna S.", "K", "rv-c5", "24 Dec 2026", "২৪ ডিসেম্বর ২০২৬", "best app to make real friends ❤️"),
+    ("Suraj K.", "S", "rv-c3", "24 Dec 2026", "২৪ ডিসেম্বর ২০২৬", "very good application love it"),
     ("Lavkesh M.", "L", "rv-c1", "21 Dec 2026", "২১ ডিসেম্বর ২০২৬", "Great app with smooth experience."),
     ("Sarmistha D.", "S", "rv-c2", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬", "must try ! unique idea."),
     ("Ayan P.", "A", "rv-c7", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬",
