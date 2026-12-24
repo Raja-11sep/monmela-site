@@ -1280,13 +1280,15 @@ STAT_RATING = "4.8"       # the average shown on the Play listing
 # Real Google Play reviews, word for word (Raja's screenshots, 24 Dec 2026). First name + initial only,
 # a letter circle instead of their photo. Add new ones the same way; never edit what people wrote.
 # A review longer than one line is cut with "…" on the page (Raja 24 Dec). No name yet → None
-# ("Google Play user"), never a made-up name. The 20 Dec 5:50 pm one is only as far as Play Console showed it.
+# ("Google Play user"), never a made-up name.
 # (name or None, letter, circle colour class, date en, date bn, text)
 PLAY_REVIEWS = [
     ("Lavkesh M.", "L", "rv-c1", "21 Dec 2026", "২১ ডিসেম্বর ২০২৬", "Great app with smooth experience."),
     ("Sarmistha D.", "S", "rv-c2", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬", "must try ! unique idea."),
-    (None, "", "rv-c4", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬",
-     "⭐⭐⭐⭐⭐ Amazing App! ❤️ Really impressed with this app! The interface is smooth,"),
+    ("Ayan P.", "A", "rv-c7", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬",
+     "⭐⭐⭐⭐⭐ Amazing App! ❤️ Really impressed with this app! The interface is smooth, user-friendly, and beautifully "
+     "designed. It offers a great experience for people looking to connect, meet new people.The app has a lot of potential, "
+     "and you can clearly see the effort and creativity behind it. Highly recommended to everyone👏❤️"),   # Raja 24 Dec: not family
     ("Suman M.", "S", "rv-c3", "19 Dec 2026", "১৯ ডিসেম্বর ২০২৬", "it's a Fantastic experience 💘"),
     ("Sameer R.", "S", "rv-c5", "18 Dec 2026", "১৮ ডিসেম্বর ২০২৬", "Awesome app!!"),
     # Play shows this one "Translated from Swedish"; if the original differs, use the original.
