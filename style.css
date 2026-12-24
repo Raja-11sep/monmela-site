@@ -1970,6 +1970,7 @@ html[data-lang="bn"] .hx--b h1.hx-title { font-size: clamp(42px, 4.6vw, 68px) !i
   --coral: #FF6B57; --coral-soft: #FFE6E1;
   --pink: #FF7EB6; --pink-soft: #FFE5F1;
   --mint-2: #22B98F; --mint-soft: #DDF6EE;
+  --lav: #DDD5FF; --lav-soft: #EEEAFF;
   --sky: #5B7CFF; --sky-soft: #E6ECFF;
   /* the old names, re-pointed so every older page follows. --dusk stays dark (it is also the
      heading/link colour on light parts); the big dark sections are turned light below. */
@@ -2045,10 +2046,13 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-dl { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; }
 
 /* hero */
-.nh-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; padding-top: 56px; padding-bottom: 40px; align-items: center; }
+.nh-hero { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: "text art" "stats art"; column-gap: 40px; padding-top: 56px; padding-bottom: 40px; }
+.nh-hero-text { grid-area: text; align-self: end; }
+.nh-art { grid-area: art; }
+.nh-hero .nh-stats { grid-area: stats; align-self: start; }
 .nh-hero h1 { font-size: clamp(46px, 7vw, 94px); line-height: .95; margin: 0; max-width: 11ch; color: var(--ink); }
 .nh-hero h1 [lang="bn"] { line-height: 1.12; }
-.nh-sub { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 34ch; margin: 24px 0 32px; }
+.nh-sub { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 38ch; margin: 22px 0 30px; text-wrap: pretty; }
 .nh-cta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .nh-cta > span, .nh-closing > div > span { color: var(--muted); font-size: 15px; }
 .nh-stats { display: flex; margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 620px; }
@@ -2066,7 +2070,7 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-art .nh-phone { position: absolute; z-index: 1; right: 40px; top: 20px; transform: rotate(4deg); }
 .nh-bubble { position: absolute; z-index: 2; max-width: 250px; padding: 14px 20px; border-radius: 24px; font: 600 17px/1.3 var(--sans); color: var(--ink); box-shadow: 0 12px 28px -8px rgba(29, 42, 36, .25); }
 .nh-bubble small { display: block; font-weight: 400; font-size: 13px; opacity: .78; }
-.nh-b1 { background: var(--pink); left: 0; top: 70px; border-bottom-left-radius: 6px; transform: rotate(-4deg); }
+.nh-b1 { background: var(--lav); left: 0; top: 70px; border-bottom-left-radius: 6px; transform: rotate(-4deg); }
 .nh-b2 { background: var(--sun); left: 30px; top: 330px; border-bottom-left-radius: 6px; transform: rotate(3deg); }
 .nh-b3 { background: var(--mint-2); color: #fff; right: 0; bottom: 60px; border-bottom-right-radius: 6px; transform: rotate(-3deg); }
 .nh-chip { position: absolute; z-index: 2; right: 250px; top: 540px; display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 999px; background: var(--card); box-shadow: 0 10px 24px -8px rgba(29, 42, 36, .25); font: 600 15px/1 var(--sans); }
@@ -2103,15 +2107,26 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-steps h3 { font-size: 24px; margin-bottom: 8px; }
 .nh-steps p { margin: 0; color: var(--muted); }
 
-/* safety */
-.nh-safe { display: grid; grid-template-columns: 1fr 320px; gap: 60px; align-items: center; background: var(--mint-soft); }
-.nh-safe h2 { margin-bottom: 36px; }
-.nh-safe ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; }
-.nh-safe li { display: flex; gap: 16px; align-items: flex-start; }
-.nh-safe li i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--card); }
-.nh-safe li svg { width: 22px; height: 22px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.nh-safe li p { margin: 0; padding-top: 9px; color: var(--ink); }
-.nh-safe .nh-phone { width: 100%; transform: rotate(-3deg); }
+/* safety: a bento of cards. One dark card carries the selfie screen; four small ones, each its own tint */
+.nh-safe { background: var(--mint-soft); }
+.nh-safe-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; }
+.nh-sc { display: flex; flex-direction: column; gap: 6px; padding: 26px; border-radius: 26px; background: var(--card); }
+.nh-sc i { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 16px; }
+.nh-sc svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nh main .nh-sc h3 { font-size: 22px; }
+.nh-sc p { margin: 0; color: var(--muted); }
+.nh-sc-sky i { background: var(--sky-soft); }
+.nh-sc-lav i { background: var(--lav-soft); }
+.nh-sc-sun i { background: var(--sun-soft); }
+.nh-sc-coral i { background: var(--coral-soft); }
+.nh-sc-main { grid-row: span 2; padding-bottom: 0; overflow: hidden; background: var(--ink); color: #fff; }
+.nh-sc-main i { background: rgba(255, 255, 255, .1); }
+.nh-sc-main svg { stroke: var(--mint-2); }
+.nh main .nh-sc-main h3 { font-size: clamp(26px, 2.4vw, 32px); color: #fff; }
+.nh-sc-main p { color: rgba(255, 255, 255, .72); max-width: 32ch; }
+.nh-sc-main p { margin-bottom: 26px; }
+.nh-sc-main .nh-crop { width: 82%; margin-top: auto; border-color: #3A4B43; }
+.nh-sc-main .nh-crop img { height: 250px; }
 
 /* rating */
 .nh-rating { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center; }
@@ -2143,8 +2158,9 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 
 @media (max-width: 900px) {
   .nh-sec, .nh-closing { padding-block: 72px; }
-  .nh-hero { grid-template-columns: 1fr; padding-top: 32px; }
-  .nh-stats { margin-top: 40px; }
+  .nh-hero { grid-template-columns: 1fr; grid-template-areas: "text" "art" "stats"; padding-top: 32px; }
+  .nh-sub { margin: 16px 0 24px; }
+  .nh-hero .nh-stats { margin-top: 8px; }
   .nh-stats > div { font-size: 13px; padding-right: 10px; }
   .nh-stats > div + div { padding-left: 12px; }
   .nh-stats b { font-size: 30px; }
@@ -2158,9 +2174,14 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
   .nh-adda { grid-row: auto; } .nh-adda .nh-crop img { height: 280px; }
   .nh-travel { grid-column: auto; flex-direction: column; align-items: flex-start; }
   .nh-tags { margin-left: 0; justify-content: flex-start; }
-  .nh-steps, .nh-safe ul { grid-template-columns: 1fr; }
-  .nh-safe { grid-template-columns: 1fr; }
-  .nh-safe .nh-phone { max-width: 260px; margin: 0 auto; }
+  .nh-steps { grid-template-columns: 1fr; }
+  .nh-safe-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nh-sc { padding: 20px; border-radius: 22px; }
+  .nh-sc i { width: 42px; height: 42px; margin-bottom: 10px; border-radius: 14px; }
+  .nh main .nh-sc h3 { font-size: 18px; }
+  .nh-sc p { font-size: 15px; }
+  .nh-sc-main { grid-column: 1 / -1; grid-row: auto; }
+  .nh-sc-main .nh-crop img { height: 210px; }
   .nh-rating { grid-template-columns: 1fr; gap: 20px; }
   .nh-faq { grid-template-columns: 1fr; gap: 26px; }
   .nh-closing { flex-direction: column; align-items: flex-start; }

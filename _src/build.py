@@ -1342,9 +1342,23 @@ def home_sage():
     ]
     steps_html = "".join(f"<li><h3>{both(a, b)}</h3><p>{both(c, d)}</p></li>" for a, b, c, d in steps)
 
-    safety_html = "".join(
-        f'<li><i><svg viewBox="0 0 24 24" aria-hidden="true">{SAFETY_ICONS[ic]}</svg></i><p>{both(en, bn)}</p></li>'
-        for ic, en, bn in HOME_SAFETY)
+    def safe_card(ic, cls, t_en, t_bn, d_en, d_bn, extra=""):
+        return (f'<article class="nh-sc {cls}"><i><svg viewBox="0 0 24 24" aria-hidden="true">{SAFETY_ICONS[ic]}</svg></i>'
+                f'<h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p>{extra}</article>')
+    selfie = f'<div class="nh-crop"><img src="{asset("img/app-verify.webp")}" alt="" loading="lazy" width="720" height="1560"></div>'
+    safety_html = "".join([
+        safe_card("badge", "nh-sc-main", "Live selfie check", "লাইভ সেলফিতে যাচাই",
+                  "Every member takes a live selfie, and our team checks it. So everyone here is real.",
+                  "প্রত্যেক সদস্য লাইভ সেলফি দেন, আমাদের টিম নিজে দেখে নেয়। তাই এখানে সবাই আসল।", selfie),
+        safe_card("chat", "nh-sc-sky", "Chat needs two yeses", "দুজনে রাজি হলে চ্যাট",
+                  "No one can message you out of the blue.", "কেউ হঠাৎ মেসেজ করতে পারেন না।"),
+        safe_card("lock", "nh-sc-lav", "Screenshots blocked", "স্ক্রিনশট বন্ধ",
+                  "Your photos and chats stay private.", "আপনার ছবি আর চ্যাট থাকে নিরাপদে।"),
+        safe_card("pin", "nh-sc-sun", "Only your area shows", "শুধু এলাকা দেখা যায়",
+                  "Never your exact location.", "ঠিক কোথায় আছেন, কখনও নয়।"),
+        safe_card("flag", "nh-sc-coral", "Block or report in two taps", "দু-ট্যাপে ব্লক বা রিপোর্ট",
+                  "Call 112 or 181 from any chat.", "যেকোনো চ্যাট থেকে ১১২ বা ১৮১-এ ফোন।"),
+    ])
     faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary>{both(q_en, q_bn)}</summary><p>{both(a_en, a_bn)}</p></details>"
                        for i, (q_en, q_bn, a_en, a_bn) in enumerate(HOME_FAQ))
 
@@ -1355,14 +1369,9 @@ def home_sage():
   <section class="nh-hero">
     <div class="nh-hero-text">
       <h1>{both("Make real friends in Bengal.", "বাংলায় নতুন বন্ধু, সত্যিকারের।")}</h1>
-      <p class="nh-sub">{both("Adda, study partners, travel buddies and Ludo, with people near you. Every member is checked with a live selfie.",
-                              "আড্ডা, পড়ার সঙ্গী, ঘোরার সঙ্গী আর লুডো, কাছের মানুষদের সঙ্গে। প্রত্যেক সদস্য লাইভ সেলফিতে যাচাই করা।")}</p>
-      <div class="nh-cta">{dl}<span>{both("Free. No ads. We never sell your data.", "বিনামূল্যে। বিজ্ঞাপন নেই। তথ্য বিক্রি হয় না।")}</span></div>
-      <div class="nh-stats">
-        <div><b>{count(STAT_DOWNLOADS)}<i>+</i></b>{both("downloads", "ডাউনলোড")}</div>
-        <div><b>{count(STAT_VERIFIED)}<i>+</i></b>{both("verified members", "যাচাই করা সদস্য")}</div>
-        <div><b>{count(STAT_RATING, 1)}<em>★</em></b>{both("rating on Google Play", "Google Play-তে রেটিং")}</div>
-      </div>
+      <p class="nh-sub">{both("Adda, study partners, travel buddies and Ludo with verified people near you.",
+                              "আড্ডা, পড়ার সঙ্গী, ঘোরার সঙ্গী আর লুডো, কাছের যাচাই করা মানুষদের সঙ্গে।")}</p>
+      <div class="nh-cta">{dl}</div>
     </div>
     <div class="nh-art" aria-hidden="true">
       {nh_bubble("nh-b1", "Adda this evening?", "আজ সন্ধ্যায় আড্ডা হবে?", "Riti · Howrah", "রিতি · হাওড়া")}
@@ -1370,6 +1379,11 @@ def home_sage():
       <div class="nh-phone"><img src="{asset("img/app-picks.webp")}" alt="" width="720" height="1560"></div>
       <div class="nh-chip"><i>✓</i>{both("Photo-verified", "ছবি যাচাই করা")}</div>
       {nh_bubble("nh-b3", "Ludo after work?", "অফিসের পর এক দান লুডো?", "Ayan opened a room", "আয়ান ঘর খুলেছেন")}
+    </div>
+    <div class="nh-stats">
+      <div><b>{count(STAT_DOWNLOADS)}<i>+</i></b>{both("downloads", "ডাউনলোড")}</div>
+      <div><b>{count(STAT_VERIFIED)}<i>+</i></b>{both("verified members", "যাচাই করা সদস্য")}</div>
+      <div><b>{both(STAT_RATING, bn_num(STAT_RATING))}<em>★</em></b>{both("on Google Play", "Google Play-তে")}</div>
     </div>
   </section>
 
@@ -1387,16 +1401,16 @@ def home_sage():
   </section>
 
   <section class="nh-sec nh-safe" id="safe">
-    <div>
+    <div class="nh-head">
       <h2>{both("Safe by design", "শুরু থেকেই নিরাপদ")}</h2>
-      <ul>{safety_html}</ul>
+      <p>{both("Made so everyone, especially women, feels at ease.", "সবাই, বিশেষ করে মহিলারা, যাতে নিশ্চিন্তে থাকতে পারেন।")}</p>
     </div>
-    <div class="nh-phone"><img src="{asset("img/app-verify.webp")}" alt="" loading="lazy" width="720" height="1560"></div>
+    <div class="nh-safe-grid">{safety_html}</div>
   </section>
 
   <section class="nh-sec nh-rating">
     <div>
-      <div class="nh-score">{count(STAT_RATING, 1)}</div>
+      <div class="nh-score">{both(STAT_RATING, bn_num(STAT_RATING))}</div>
       <div class="nh-stars" role="img" aria-label="{STAT_RATING} out of 5">{STAR * 5}</div>
       <div class="nh-of">{both("on Google Play", "Google Play-তে")}</div>
     </div>

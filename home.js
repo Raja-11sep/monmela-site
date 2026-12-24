@@ -1,5 +1,5 @@
-// Home page (Sage, Dec 2026): the real numbers count up from 0 once, when they first scroll into
-// view; Bengali digits when the page is in Bengali. The phone Download bar shows once the top
+// Home page (Sage, Dec 2026): downloads and verified members count up from 0 once (2.5 s), when they
+// first scroll into view (the 4.8 rating stays still); Bengali digits when the page is in Bengali. The phone Download bar shows once the top
 // section has scrolled away and hides at the footer.
 (function () {
   var BN = '০১২৩৪৫৬৭৮৯';
@@ -28,7 +28,7 @@
           var el = e.target, to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0, t0 = performance.now();
           delete el.dataset.done;
           (function step(now) {
-            var k = Math.min(1, (now - t0) / 1400), eased = 1 - Math.pow(1 - k, 3);
+            var k = Math.min(1, (now - t0) / 2500), eased = 1 - Math.pow(1 - k, 2);   // 2.5 s, gentle slow-down
             el.textContent = digits((to * eased).toFixed(dec));
             if (k < 1) requestAnimationFrame(step); else el.dataset.done = '1';
           })(t0);
