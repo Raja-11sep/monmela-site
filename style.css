@@ -2234,3 +2234,7 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .ios-ok { color: var(--teal-deep) !important; }
 .ios-bad, .ios-fail { color: #B4321F !important; }
 @media (max-width: 480px) { .ios-row { flex-direction: column; } .ios-row .btn { width: 100%; } }
+
+/* Hero heading on two lines (24 Dec): "Make real friends / in Bengal." */
+.nh-hero h1 { font-size: clamp(38px, 5.3vw, 70px); line-height: 1; max-width: none; }
+@media (max-width: 900px) { .nh-hero h1 { font-size: clamp(32px, 9.3vw, 60px); } }
