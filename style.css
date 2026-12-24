@@ -2247,6 +2247,14 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 /* Hero heading on two lines (24 Dec): "Make real friends / in Bengal." */
 .nh-hero h1 { font-size: clamp(38px, 5.3vw, 70px); line-height: 1; max-width: none; }
 @media (max-width: 900px) { .nh-hero h1 { font-size: clamp(32px, 9.3vw, 60px); } }
+/* phones: the heading on ONE line, just as big as fits (Raja 24 Dec). The line break goes; the
+   size is the text width (≈13.1 × font for English, ≈14 × for Bengali) over the page width,
+   with a 1.5% margin. */
+@media (max-width: 900px) {
+  .nh-hero h1 .nh-br { display: none; }
+  .nh-hero h1 { white-space: nowrap; font-size: min(60px, calc((100vw - 40px) / 13.3)); }
+  .nh-hero h1 [lang="bn"] { font-size: min(60px, calc((100vw - 40px) / 14.25)); }
+}
 
 /* Phones stand out (24 Dec): deeper colour behind them, stronger shadow. */
 .nh-art::before { background: var(--sun); }
