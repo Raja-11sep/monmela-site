@@ -2201,7 +2201,12 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
   .nh-shot { flex: 0 0 78%; padding: 24px 20px; scroll-snap-align: center; }
   .nh-trip { flex-direction: column; align-items: flex-start; }
   .nh-tags { margin-left: 0; justify-content: flex-start; }
-  .nh-steps { grid-template-columns: 1fr; }
+  .nh-steps { grid-template-columns: 1fr; gap: 12px; }
+  /* phones: number beside the text, so each card is about half as tall (Raja 24 Dec) */
+  .nh-steps li { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; align-items: start; padding: 20px 22px; border-radius: 22px; }
+  .nh-steps li::before { grid-row: 1 / span 2; margin: 0; font-size: 44px; }
+  .nh main .nh-steps h3 { font-size: 20px; margin-bottom: 4px; }
+  .nh-steps p { font-size: 16px; line-height: 1.45; }
   .nh-safe-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .nh-sc { padding: 20px; border-radius: 22px; }
   .nh-sc > i { width: 42px; height: 42px; margin-bottom: 10px; border-radius: 14px; }
