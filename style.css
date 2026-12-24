@@ -2089,8 +2089,8 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-trip { display: flex; align-items: center; gap: 30px; margin-top: 18px; padding: 30px; border-radius: 30px; background: var(--sky-soft); }
 .nh main .nh-trip h3 { font-size: 26px; }
 .nh-trip p { margin: 8px 0 0; }
-.nh-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 420px; margin-left: auto; }
-.nh-tags > span { padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1.5px solid #C9D3FF; font-weight: 600; font-size: 15px; }
+.nh-tags { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 10px; margin-left: auto; }   /* one line (Raja 24 Dec) */
+.nh-tags > span { white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1.5px solid #C9D3FF; font-weight: 600; font-size: 15px; }
 
 /* steps: a real sequence, so numbered */
 .nh-band { background: var(--bg-2); }
@@ -2199,8 +2199,12 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
               margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .nh-shots::-webkit-scrollbar { display: none; }
   .nh-shot { flex: 0 0 78%; padding: 24px 20px; scroll-snap-align: center; }
-  .nh-trip { flex-direction: column; align-items: flex-start; }
-  .nh-tags { margin-left: 0; justify-content: flex-start; }
+  .nh-trip { flex-direction: column; align-items: stretch; gap: 16px; padding: 22px 18px; border-radius: 24px; }
+  /* phones: the four places on one line; text scales with the screen width. On very narrow
+     phones the row scrolls sideways rather than spill out of the card. */
+  .nh-tags { margin-left: 0; justify-content: flex-start; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+  .nh-tags::-webkit-scrollbar { display: none; }
+  .nh-tags > span { flex: none; padding: 5px 9px; font-size: clamp(10.5px, 2.85vw, 14px); border-width: 1px; }
   .nh-steps { grid-template-columns: 1fr; gap: 12px; }
   /* phones: number beside the text, so each card is about half as tall (Raja 24 Dec) */
   .nh-steps li { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; align-items: start; padding: 20px 22px; border-radius: 22px; }

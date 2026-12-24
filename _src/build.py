@@ -1359,7 +1359,7 @@ def home_sage():
                "একই পরীক্ষা, একই বিষয়: একসঙ্গে পড়ুন।", "img/app-looking-for.webp"),
     ])
     tags = [("Darjeeling", "দার্জিলিং"), ("Digha", "দিঘা"), ("Pandal hopping", "পুজোয় ঠাকুর দেখা"),
-            ("Santiniketan", "শান্তিনিকেতন"), ("Trekking", "ট্রেকিং")]
+            ("Santiniketan", "শান্তিনিকেতন")]
     travel = f"""<article class="nh-trip">
         <div><h3>{both("Travel buddies", "ঘোরার সঙ্গী")}</h3>
         <p>{both("Hills, sea or pandal hopping: find someone to go with.", "পাহাড়, সমুদ্র বা পুজোয় ঠাকুর দেখা: সঙ্গী খুঁজে নিন।")}</p></div>
