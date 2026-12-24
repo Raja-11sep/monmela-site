@@ -2284,3 +2284,10 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
   .nh main .nh-closing h2 { white-space: nowrap; font-size: min(34px, calc((100vw - 40px) / 12.4)); }
   .nh main .nh-closing h2 [lang="bn"] { font-size: min(34px, calc((100vw - 40px) / 12.07)); }
 }
+
+/* Closing band (Raja 24 Dec, option A): teal instead of yellow; white heading, white button. */
+.nh-closing { background: #0F766E; }   /* the app teal, as previewed (var(--teal) is redefined lighter on these pages) */
+.nh main .nh-closing h2 { color: #fff; }
+.nh-closing .btn-primary { background: #fff; color: var(--ink); }
+.nh-closing .btn-primary:hover { background: #E3F1EC; color: var(--ink); }
+.nh-closing .btn-primary:focus-visible { outline-color: #fff; }
