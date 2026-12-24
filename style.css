@@ -2076,25 +2076,23 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-chip { position: absolute; z-index: 2; right: 250px; top: 540px; display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 999px; background: var(--card); box-shadow: 0 10px 24px -8px rgba(29, 42, 36, .25); font: 600 15px/1 var(--sans); }
 .nh-chip i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--mint-2); color: #fff; font-style: normal; font-size: 13px; }
 
-/* ways to meet */
+/* ways to meet: three whole app screens side by side (Raja picked option B, 24 Dec); phones swipe */
 .nh-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; }
 .nh-head p { max-width: 36ch; margin: 0; color: var(--muted); font-size: 18px; }
-.nh-ways { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 18px; }
-.nh-way { position: relative; display: flex; flex-direction: column; min-height: 300px; padding: 30px 30px 0; border-radius: 30px; overflow: hidden; }
-.nh-way h3::before { content: ""; display: block; width: 36px; height: 6px; margin-bottom: 16px; border-radius: 3px; background: currentColor; }
-.nh-way p { margin: 10px 0 24px; max-width: 30ch; color: var(--ink); }
-.nh-crop { margin-top: auto; align-self: center; width: 78%; overflow: hidden; border: 8px solid var(--ink); border-bottom: 0; border-radius: 22px 22px 0 0; }
-.nh-crop img { display: block; width: 100%; height: 230px; object-fit: cover; object-position: top; }
-.nh-adda { grid-row: span 2; background: var(--sun-soft); }
-.nh-adda h3::before { background: var(--sun); }
-.nh-adda .nh-crop img { height: 500px; }
-.nh-ludo { background: var(--pink-soft); } .nh-ludo h3::before { background: var(--pink); }
-.nh-study { background: var(--mint-soft); } .nh-study h3::before { background: var(--mint-2); }
-.nh-travel { grid-column: span 2; flex-direction: row; align-items: center; gap: 30px; padding-bottom: 30px; background: var(--sky-soft); min-height: 0; }
-.nh-travel h3::before { background: var(--sky); }
-.nh-travel p { margin-bottom: 0; }
+.nh-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.nh-shot { display: flex; flex-direction: column; align-items: center; padding: 30px 26px; border-radius: 30px; text-align: center; }
+.nh main .nh-shot h3 { font-size: 26px; margin-bottom: 8px; }
+.nh-shot p { max-width: 28ch; margin: 0 0 26px; color: var(--ink); }
+.nh-shot-phone { width: min(240px, 80%); margin-top: auto; padding: 8px; border-radius: 34px; background: var(--ink); box-shadow: 0 24px 44px -22px rgba(29, 42, 36, .55); }
+.nh-shot-phone img { display: block; width: 100%; height: auto; border-radius: 27px; }
+.nh-shot-sun { background: var(--sun-soft); }
+.nh-shot-pink { background: var(--pink-soft); }
+.nh-shot-mint { background: var(--mint-soft); }
+.nh-trip { display: flex; align-items: center; gap: 30px; margin-top: 18px; padding: 30px; border-radius: 30px; background: var(--sky-soft); }
+.nh main .nh-trip h3 { font-size: 26px; }
+.nh-trip p { margin: 8px 0 0; }
 .nh-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 420px; margin-left: auto; }
-.nh-tags span { padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1.5px solid #C9D3FF; font-weight: 600; font-size: 15px; }
+.nh-tags > span { padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1.5px solid #C9D3FF; font-weight: 600; font-size: 15px; }
 
 /* steps: a real sequence, so numbered */
 .nh-band { background: var(--bg-2); }
@@ -2138,6 +2136,28 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-rating p { max-width: 46ch; margin: 0 0 22px; color: var(--muted); }
 .nh-link, .nh-more a { color: var(--ink); font-weight: 600; text-underline-offset: 5px; }
 
+/* Play reviews: a slow moving strip that pauses under the mouse (option C, 24 Dec) */
+.rs { grid-column: 1 / -1; margin: 18px calc(-1 * var(--gutter)) 0; overflow: hidden;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.rs-track { display: flex; gap: 16px; width: max-content; padding: 6px 0 16px; animation: rs-move 40s linear infinite; }
+.rs:hover .rs-track { animation-play-state: paused; }
+@keyframes rs-move { to { transform: translateX(-50%); } }
+.rs-item { margin: 0; width: 320px; padding: 20px 22px; border-radius: 22px; background: var(--card); box-shadow: 0 1px 0 var(--line), 0 16px 34px -28px rgba(29, 42, 36, .45); }
+.rs-item blockquote { margin: 12px 0 0; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.rv-who { display: flex; align-items: center; gap: 12px; }
+.rv-av { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; color: #fff; font: 700 17px/1 var(--sans); }
+.rv-c1 { background: #5B7CFF; } .rv-c2 { background: #1C8A68; } .rv-c3 { background: #E2683C; }
+.rv-name { font-weight: 600; font-size: 16px; }
+.rv-who .play-icon { width: 18px; height: 18px; margin-left: auto; }
+.rv-meta { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+.rv-stars { display: inline-flex; gap: 2px; }
+.rv-stars svg { width: 15px; height: 15px; fill: var(--sun); }
+@media (prefers-reduced-motion: reduce) {
+  .rs { overflow-x: auto; -webkit-mask: none; mask: none; padding-inline: var(--gutter); }
+  .rs-track { animation: none; }
+  .rs-copy { display: none; }
+}
+
 /* questions */
 .nh-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; }
 .nh-faq details { margin-bottom: 12px; padding: 0 26px; border-radius: 20px; background: var(--card); }
@@ -2170,9 +2190,11 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
   .nh-b1 { top: 40px; } .nh-b2 { top: 260px; left: 0; } .nh-b3 { bottom: 40px; right: 6px; }
   .nh-chip { right: auto; left: 10px; top: 450px; }
   .nh-head { flex-direction: column; align-items: flex-start; }
-  .nh-ways { grid-template-columns: 1fr; }
-  .nh-adda { grid-row: auto; } .nh-adda .nh-crop img { height: 280px; }
-  .nh-travel { grid-column: auto; flex-direction: column; align-items: flex-start; }
+  .nh-shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+              margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .nh-shots::-webkit-scrollbar { display: none; }
+  .nh-shot { flex: 0 0 78%; padding: 24px 20px; scroll-snap-align: center; }
+  .nh-trip { flex-direction: column; align-items: flex-start; }
   .nh-tags { margin-left: 0; justify-content: flex-start; }
   .nh-steps { grid-template-columns: 1fr; }
   .nh-safe-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -2190,3 +2212,20 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 /* Fix (24 Dec 2026): the story section's .st (padding, paper background) also hit the Adda card's
    state spans (.st), which made the Join pages' cards tall empty boxes. */
 .adda-card .st { padding: 0; background: none; scroll-margin-top: 0; }
+
+/* Download page: iPhone waitlist (24 Dec 2026) */
+.ios-wait { margin-top: 28px; max-width: 520px; padding: 22px 24px; border-radius: 24px; background: var(--card); box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgba(29, 42, 36, .35); }
+.ios-wait h2, .home .intro .ios-wait h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; color: var(--ink); }
+.ios-wait p { margin: 0; color: var(--muted); font-size: 16px; }
+.ios-row { display: flex; gap: 10px; margin: 16px 0 10px; }
+.ios-row[hidden] { display: none; }
+.ios-row input[type=email] { flex: 1; min-width: 0; padding: 13px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font: 400 16px/1.2 var(--sans); color: var(--ink); }
+.ios-row input[type=email]:focus { outline: none; border-color: var(--mint-2); box-shadow: 0 0 0 3px var(--mint-soft); }
+.ios-row .btn { flex: none; padding: 13px 22px; }
+.ios-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ios-small { font-size: 13px !important; }
+.ios-small a { color: var(--ink); }
+.ios-msg { margin-top: 10px !important; font-weight: 600; }
+.ios-ok { color: var(--teal-deep) !important; }
+.ios-bad, .ios-fail { color: #B4321F !important; }
+@media (max-width: 480px) { .ios-row { flex-direction: column; } .ios-row .btn { width: 100%; } }

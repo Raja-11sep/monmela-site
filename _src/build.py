@@ -1277,6 +1277,14 @@ def home():
 STAT_DOWNLOADS = 250      # Raja 24 Dec 2026; next update when Play shows 500+
 STAT_VERIFIED = 120       # photo-verified members, Raja 24 Dec 2026
 STAT_RATING = "4.8"       # the average shown on the Play listing
+# Real Google Play reviews, word for word (Raja's screenshots, 24 Dec 2026). First name + initial only,
+# a letter circle instead of their photo. Add new ones the same way; never edit what people wrote.
+# (name, letter, circle colour class, date en, date bn, text)
+PLAY_REVIEWS = [
+    ("Lavkesh M.", "L", "rv-c1", "21 Dec 2026", "২১ ডিসেম্বর ২০২৬", "Great app with smooth experience."),
+    ("Sarmistha D.", "S", "rv-c2", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬", "must try ! unique idea."),
+    ("Suman M.", "S", "rv-c3", "19 Dec 2026", "১৯ ডিসেম্বর ২০২৬", "it's a Fantastic experience 💘"),
+]
 HOME_DESIGN = "sage"      # "sage": this page; "old": the marigold home below
 
 
@@ -1289,9 +1297,10 @@ def nh_bubble(cls, en, bn, sub_en, sub_bn):
     return f'<div class="nh-bubble {cls}">{both(en, bn)}<small>{both(sub_en, sub_bn)}</small></div>'
 
 
-def nh_way(cls, title_en, title_bn, text_en, text_bn, img):
-    shot = f'<div class="nh-crop"><img src="{asset(img)}" alt="" loading="lazy" width="720" height="1560"></div>' if img else ""
-    return f'<article class="nh-way {cls}"><h3>{both(title_en, title_bn)}</h3><p>{both(text_en, text_bn)}</p>{shot}</article>'
+def nh_shot(cls, title_en, title_bn, text_en, text_bn, img):
+    """One way to meet: title, a line, and the whole app screen in a phone (Raja picked option B, 24 Dec)."""
+    return (f'<article class="nh-shot {cls}"><h3>{both(title_en, title_bn)}</h3><p>{both(text_en, text_bn)}</p>'
+            f'<div class="nh-shot-phone"><img src="{asset(img)}" alt="" loading="lazy" width="720" height="1560"></div></article>')
 
 
 SAFETY_ICONS = {
@@ -1304,26 +1313,41 @@ SAFETY_ICONS = {
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.4.7-5.6 4.9 1.7 7.3L12 18l-6.5 3.8 1.7-7.3L1.6 9.6 9 8.9z"/></svg>'
 
 
+def review_strip():
+    """The Play reviews as a slow moving strip (Raja picked option C, 24 Dec). The set is repeated so
+    the loop has no seam; the copies are hidden from screen readers, and from everyone who asks for
+    reduced motion (they get one set to swipe instead)."""
+    stars = f'<span class="rv-stars" role="img" aria-label="5 out of 5">{STAR * 5}</span>'
+    def item(r, copy):
+        name, letter, colour, d_en, d_bn, text = r
+        hidden = ' aria-hidden="true"' if copy else ""
+        return (f'<figure class="rs-item{" rs-copy" if copy else ""}"{hidden}>'
+                f'<div class="rv-who"><span class="rv-av {colour}">{letter}</span><span class="rv-name">{name}</span>{PLAY_ICON}</div>'
+                f'<div class="rv-meta">{stars}<span>{both(d_en, d_bn)}</span></div><blockquote>{text}</blockquote></figure>')
+    sets = "".join(item(r, False) for r in PLAY_REVIEWS) + "".join(item(r, True) for _ in range(3) for r in PLAY_REVIEWS)
+    return f'<div class="rs" aria-label="Reviews on Google Play"><div class="rs-track">{sets}</div></div>'
+
+
 def home_sage():
     play = PLAY_URL or TEST_PLAY_URL or "download.html"
     dl = f'<a class="btn btn-primary nh-dl" href="{play}">{PLAY_ICON}{both("Free on Google Play", "Google Play-তে ফ্রি")}</a>'
     reviews = f"{play}&amp;showAllReviews=true" if "?" in play else play
 
     ways = "".join([
-        nh_way("nh-adda", "Adda Tables", "আড্ডা টেবিল",
+        nh_shot("nh-shot-sun", "Adda Tables", "আড্ডা টেবিল",
                "Small meetups of 3–10 at a café, phuchka stall or park. Ask for a seat; the host says yes.",
                "৩–১০ জনের ছোট আড্ডা: ক্যাফে, ফুচকার দোকান বা পার্কে। জায়গা চান, আয়োজক রাজি হলে যোগ দিন।",
                "img/app-addas.webp"),
-        nh_way("nh-ludo", "Ludo &amp; games", "লুডো আর খেলা",
+        nh_shot("nh-shot-pink", "Ludo &amp; games", "লুডো আর খেলা",
                "Live Ludo with friends, Connect 4 and a daily puzzle.",
                "বন্ধুদের সঙ্গে লাইভ লুডো, চার-কোণা আর রোজের ধাঁধা।", "img/app-ludo.webp"),
-        nh_way("nh-study", "Study partners", "পড়ার সঙ্গী",
+        nh_shot("nh-shot-mint", "Study partners", "পড়ার সঙ্গী",
                "Same exam, same subject: study together.",
                "একই পরীক্ষা, একই বিষয়: একসঙ্গে পড়ুন।", "img/app-looking-for.webp"),
     ])
     tags = [("Darjeeling", "দার্জিলিং"), ("Digha", "দিঘা"), ("Pandal hopping", "পুজোয় ঠাকুর দেখা"),
             ("Santiniketan", "শান্তিনিকেতন"), ("Trekking", "ট্রেকিং")]
-    travel = f"""<article class="nh-way nh-travel">
+    travel = f"""<article class="nh-trip">
         <div><h3>{both("Travel buddies", "ঘোরার সঙ্গী")}</h3>
         <p>{both("Hills, sea or pandal hopping: find someone to go with.", "পাহাড়, সমুদ্র বা পুজোয় ঠাকুর দেখা: সঙ্গী খুঁজে নিন।")}</p></div>
         <div class="nh-tags">{"".join(f"<span>{both(en, bn)}</span>" for en, bn in tags)}</div>
@@ -1392,7 +1416,8 @@ def home_sage():
       <h2>{both("Meet the way you like", "যেভাবে চান, সেভাবে আলাপ")}</h2>
       <p>{both("Not just chat. Small addas, studying together, games and trips.", "শুধু চ্যাট নয়। ছোট আড্ডা, একসঙ্গে পড়া, খেলা আর ঘোরা।")}</p>
     </div>
-    <div class="nh-ways">{ways}{travel}</div>
+    <div class="nh-shots">{ways}</div>
+    {travel}
   </section>
 
   <section class="nh-sec nh-band" id="how">
@@ -1419,6 +1444,7 @@ def home_sage():
       <p>{both("Mon Mela is free. No ads, and we never sell your data.", "মনমেলা বিনামূল্যে। কোনো বিজ্ঞাপন নেই, আর আপনার তথ্য কখনও বিক্রি হয় না।")}</p>
       <a class="nh-link" href="{reviews}">{both("Read the reviews on Google Play", "Google Play-তে রিভিউ পড়ুন")}</a>
     </div>
+    {review_strip()}
   </section>
 
   <section class="nh-sec nh-band nh-faq" id="qa">
@@ -1546,6 +1572,34 @@ def qr_svg(url):
     return svg[svg.index("<svg"):]  # drop the <?xml ...?> line
 
 
+# iPhone waitlist (24 Dec 2026): Download page only (Raja: not on the home page), email only.
+# waitlist.js calls public.join_ios_waitlist (app repo migration 20261228000000_ios_waitlist.sql).
+# The publishable key is the public one the app also ships with (never the secret/service key).
+# Empty key: the form is left out and the page keeps its "comes later" line.
+SUPABASE_URL = "https://jcbhxvbdpxjaqjkbglci.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = ""
+
+
+def ios_waitlist():
+    if not SUPABASE_PUBLISHABLE_KEY:
+        return f'<p class="dl-meta">{both("On iPhone? The iPhone version comes later.", "iPhone? iPhone ভার্সন পরে আসবে।")}</p>'
+    return f"""<form class="ios-wait" id="ios-wait" novalidate data-url="{SUPABASE_URL}" data-key="{SUPABASE_PUBLISHABLE_KEY}">
+        <h2>{both("On iPhone?", "iPhone ব্যবহার করেন?")}</h2>
+        <p>{both("Mon Mela is on Android for now. Leave your email and we'll write once, when it's on the App Store.",
+                 "মনমেলা এখন শুধু Android-এ। ইমেল দিন, App Store-এ এলে একবার জানিয়ে দেব।")}</p>
+        <div class="ios-row">
+          <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@gmail.com" aria-label="Email">
+          <input type="text" name="website" class="ios-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit">{both("Notify me", "জানিয়ে দিন")}</button>
+        </div>
+        <p class="ios-small">{both('Used only for that one email. <a href="privacy.html">Privacy</a>',
+                                   'শুধু ওই একটা ইমেলের জন্য। <a href="privacy.html">প্রাইভেসি</a>')}</p>
+        <p class="ios-msg ios-ok" role="status" hidden>{both("Done! We'll email you when Mon Mela is on iPhone.", "হয়ে গেছে! iPhone-এ এলে আপনাকে ইমেল করব।")}</p>
+        <p class="ios-msg ios-bad" role="alert" hidden>{both("Please check the email address.", "ইমেল ঠিকানাটা একবার দেখে নিন।")}</p>
+        <p class="ios-msg ios-fail" role="alert" hidden>{both("Couldn't save it just now. Please try again in a minute.", "এখন রাখা গেল না। এক মিনিট পরে আবার চেষ্টা করুন।")}</p>
+      </form>"""
+
+
 def download():
     """monmela.in/download: the address to share everywhere. Its target changes, the link never does."""
     page_url = f"{SITE}/download"
@@ -1562,7 +1616,7 @@ def download():
         html = f"""{head("Download Mon Mela – Free Bengali Friendship App on Google Play",
                         "মনমেলা ডাউনলোড – Google Play-তে বিনামূল্যে",
                         "Download Mon Mela (মনমেলা), the free Bengali friendship app for Kolkata and West Bengal, from Google Play. "
-                        "Photo-verified people near you. Friendship, not dating.", "download")}
+                        "Photo-verified people near you. Friendship, not dating.", "download", script("waitlist.js"))}
 <body class="home dl">
 {header()}
 <section class="intro">
@@ -1575,7 +1629,7 @@ def download():
           "কলকাতা আর পশ্চিমবঙ্গের বিনামূল্যের বাঙালি বন্ধুত্বের অ্যাপ। কাছের ছবি-যাচাই করা মানুষের সঙ্গে আলাপ করুন, যাঁদের সঙ্গে পছন্দ মেলে।")}</p>
       <a class="btn btn-primary btn-big" href="{PLAY_URL}" rel="noopener">{both("Download free on Google Play", "Google Play থেকে ফ্রি ডাউনলোড")}</a>
       <ul class="dl-ticks">{ticks}</ul>
-      <p class="dl-meta">{both("On iPhone? The iPhone version comes later.", "iPhone? iPhone ভার্সন পরে আসবে।")}</p>
+      {ios_waitlist()}
     </div>
   </div>
 </section>
