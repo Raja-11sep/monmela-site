@@ -1343,7 +1343,7 @@ def review_strip():
 
 def home_sage():
     play = PLAY_URL or TEST_PLAY_URL or "download.html"
-    dl = f'<a class="btn btn-primary nh-dl" href="{play}">{PLAY_ICON}{both("Free on Google Play", "Google Play-তে ফ্রি")}</a>'
+    dl = f'<a class="btn btn-primary nh-dl" href="{play}">{PLAY_ICON}{both("Download the app from Google Play", "Google Play থেকে অ্যাপ ডাউনলোড করুন")}</a>'
     reviews = f"{play}&amp;showAllReviews=true" if "?" in play else play
 
     ways = "".join([

@@ -2266,3 +2266,21 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-shot-phone { box-shadow: 0 30px 54px -20px rgba(29, 42, 36, .65); }
 /* Option B: teal phone frames, like the app icon */
 .nh-phone, .nh-shot-phone { background: #0F766E; }
+
+/* Hero (Raja 24 Dec, option D): heading fades from dark to teal; browsers without text
+   gradients keep the plain dark heading. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .nh-hero h1 .l { background: linear-gradient(90deg, var(--ink) 0%, #0F766E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+/* Hero download button: a little bigger; on phones it spans the full width, text on one line. */
+.nh-cta .nh-dl { padding: 17px 30px; font-size: 18px; }
+.nh-cta .nh-dl svg { width: 22px; height: 22px; flex: none; }
+@media (max-width: 900px) {
+  .nh-cta .nh-dl { width: 100%; justify-content: center; padding: 18px 14px; gap: 9px; white-space: nowrap; font-size: clamp(14px, 4.3vw, 18px); }
+}
+/* Phones: "Make the city feel smaller" on ONE line, just as big as fits (≈12.2 × font for
+   English, ≈11.9 × for Bengali, 1.5% margin); never bigger than before (34px). */
+@media (max-width: 900px) {
+  .nh main .nh-closing h2 { white-space: nowrap; font-size: min(34px, calc((100vw - 40px) / 12.4)); }
+  .nh main .nh-closing h2 [lang="bn"] { font-size: min(34px, calc((100vw - 40px) / 12.07)); }
+}
