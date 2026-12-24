@@ -1382,7 +1382,16 @@ def home_sage():
     def safe_card(ic, cls, t_en, t_bn, d_en, d_bn, extra=""):
         return (f'<article class="nh-sc {cls}"><i><svg viewBox="0 0 24 24" aria-hidden="true">{SAFETY_ICONS[ic]}</svg></i>'
                 f'<h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p>{extra}</article>')
-    selfie = f'<div class="nh-crop"><img src="{asset("img/app-verify.webp")}" alt="" loading="lazy" width="720" height="1560"></div>'
+    # The selfie check as three steps and a badge (Raja picked option A, 24 Dec), not a screenshot:
+    # the app screen was dark on dark, too small to read and half empty.
+    cam = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'
+    shield = f'<svg viewBox="0 0 24 24" aria-hidden="true">{SAFETY_ICONS["badge"]}</svg>'
+    selfie = f"""<ol class="nh-vs">
+        <li><span class="nh-vs-ic">{cam}</span>{both("Take a live selfie", "একটা লাইভ সেলফি তুলুন")}</li>
+        <li><span class="nh-vs-ic nh-vs-emoji">✌️</span>{both("Copy the hand sign we show", "যে ভঙ্গি দেখানো হয়, সেটা করুন")}</li>
+        <li><span class="nh-vs-ic">{shield}</span>{both("A real person on our team checks it", "আমাদের টিমের একজন নিজে দেখে নেন")}</li>
+      </ol>
+      <span class="nh-vs-done">✓ {both("Photo-verified", "ছবি যাচাই করা")}</span>"""
     safety_html = "".join([
         safe_card("badge", "nh-sc-main", "Live selfie check", "লাইভ সেলফিতে যাচাই",
                   "Every member takes a live selfie, and our team checks it. So everyone here is real.",
