@@ -199,6 +199,9 @@ def social_links():
 
 
 UP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
+MAIL_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+             'stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/>'
+             '<path d="M3.5 7.5l8.5 6 8.5-6"/></svg>')
 
 
 def footer(on_home=False):
@@ -223,7 +226,7 @@ def footer(on_home=False):
     </nav>
     <div class="foot-write">
       <div class="foot-card">
-        <h2>{both("Write to us", "আমাদের লিখুন")}</h2>
+        <a class="foot-mail-btn" href="mailto:{EMAIL}">{MAIL_ICON}{both("Write to us", "আমাদের লিখুন")}</a>
         <a class="foot-mail" href="mailto:{EMAIL}">{EMAIL}</a>
         <p>{both("Grievance Officer: Dhritisha Palmal", "অভিযোগ আধিকারিক: Dhritisha Palmal")}</p>
       </div>
@@ -232,7 +235,7 @@ def footer(on_home=False):
   </div>
   <div class="foot-base">
     <a class="foot-up" href="#">{UP_ICON}<span>{both("Back to top", "ওপরে যান")}</span></a>
-    <p>{both("© 2026 Mon Mela · Made in West Bengal", "© ২০২৬ মনমেলা · পশ্চিমবঙ্গে তৈরি")}</p>
+    <p>{both("© 2026 Mon Mela · Made in India", "© ২০২৬ মনমেলা · ভারতে তৈরি")}</p>
   </div>
 </footer>"""
 

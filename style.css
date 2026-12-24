@@ -2291,3 +2291,12 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-closing .btn-primary { background: #fff; color: var(--ink); }
 .nh-closing .btn-primary:hover { background: #E3F1EC; color: var(--ink); }
 .nh-closing .btn-primary:focus-visible { outline-color: #fff; }
+
+/* Footer contact (Raja 24 Dec, option B): a "Write to us" button that opens the email app,
+   with the address small underneath for anyone who wants to copy it. */
+.site-foot .foot-mail-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 999px; background: #13201E; color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; box-shadow: 0 10px 24px -10px rgba(19, 32, 30, .5); }
+.site-foot .foot-mail-btn svg { width: 20px; height: 20px; flex: none; }
+.site-foot .foot-mail-btn:hover { background: #0F766E; color: #fff; }
+.site-foot .foot-mail, .site-foot .foot-mail:hover { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; font-weight: 400; }
+.site-foot .foot-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
+.site-foot .foot-card p { margin-top: 12px; }
