@@ -227,7 +227,6 @@ def footer(on_home=False):
     <div class="foot-write">
       <div class="foot-card">
         <a class="foot-mail-btn" href="mailto:{EMAIL}">{MAIL_ICON}{both("Write to us", "আমাদের লিখুন")}</a>
-        <a class="foot-mail" href="mailto:{EMAIL}">{EMAIL}</a>
         <p>{both("Grievance Officer: Dhritisha Palmal", "অভিযোগ আধিকারিক: Dhritisha Palmal")}</p>
       </div>
       {social_links()}

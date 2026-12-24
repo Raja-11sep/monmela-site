@@ -2292,13 +2292,11 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-closing .btn-primary:hover { background: #E3F1EC; color: var(--ink); }
 .nh-closing .btn-primary:focus-visible { outline-color: #fff; }
 
-/* Footer contact (Raja 24 Dec, option B): a "Write to us" button that opens the email app,
-   with the address small underneath for anyone who wants to copy it. */
-.site-foot .foot-mail-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 999px; background: #13201E; color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; box-shadow: 0 10px 24px -10px rgba(19, 32, 30, .5); }
-.site-foot .foot-mail-btn svg { width: 20px; height: 20px; flex: none; }
+/* Footer contact (Raja 24 Dec): a small "Write to us" button that opens the email app. The address
+   itself is not shown here (it is on the Contact page and in the Terms, with the Grievance Officer). */
+.site-foot .foot-mail-btn { align-self: center; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: #13201E; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 8px 18px -10px rgba(19, 32, 30, .45); }
+.site-foot .foot-mail-btn svg { width: 17px; height: 17px; flex: none; }
 .site-foot .foot-mail-btn:hover { background: #0F766E; color: #fff; }
-.site-foot .foot-mail, .site-foot .foot-mail:hover { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; font-weight: 400; }
-.site-foot .foot-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
 .site-foot .foot-card p { margin-top: 12px; }
 
 /* Contact page (Raja 24 Dec): one row per reason; email rows open a ready email to the team. */
@@ -2312,11 +2310,13 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .cx-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .cx-row em { flex: none; font-style: normal; font-weight: 600; font-size: 14px; color: #0F766E; }
 .cx-officer { margin: 22px 0 0; color: var(--muted); font-size: 14px; text-align: center; }
-/* Footer links on phones: six links now (Contact added), so they wrap onto centred lines
-   instead of running off the screen; the dots between them go, a gap separates them. */
+/* Footer links on phones (Raja 24 Dec, option B): one line of five. "Help" is left out on phones
+   (it is on the Contact page and under the home questions); no dots, a small gap instead. */
 @media (max-width: 600px) {
-  .site-foot .foot-cols ul { flex-wrap: wrap; justify-content: center; column-gap: 20px; row-gap: 10px; }
+  .site-foot .foot-cols ul { flex-wrap: nowrap; justify-content: center; column-gap: 12px; }
   .site-foot .foot-cols li + li::before { display: none; }
+  .site-foot .foot-cols li:first-child { display: none; }
+  .site-foot .foot-cols a { font-size: clamp(12px, 3.55vw, 14px); }
 }
 /* Contact page on phones: less padding around and inside the rows so the text has room. */
 @media (max-width: 600px) {
