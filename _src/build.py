@@ -233,7 +233,6 @@ def footer(on_home=False):
     </div>
   </div>
   <div class="foot-base">
-    <a class="foot-up" href="#">{UP_ICON}<span>{both("Back to top", "ওপরে যান")}</span></a>
     <p>{both("© 2026 Mon Mela · Made in India", "© ২০২৬ মনমেলা · ভারতে তৈরি")}</p>
   </div>
 </footer>"""
