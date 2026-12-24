@@ -214,7 +214,7 @@ def footer(on_home=False):
         return f'<div class="foot-col"><h2>{both(title_en, title_bn)}</h2><ul>{lis}</ul></div>'
 
     help_ = group("Help", "সাহায্য", [
-        ("help.html", "Help", "সাহায্য"), ("terms.html", "Terms", "শর্তাবলি"), ("privacy.html", "Privacy", "প্রাইভেসি"),
+        ("help.html", "Help", "সাহায্য"), ("contact.html", "Contact", "যোগাযোগ"), ("terms.html", "Terms", "শর্তাবলি"), ("privacy.html", "Privacy", "প্রাইভেসি"),
         ("child-safety.html", "Child safety", "শিশু সুরক্ষা"), ("delete-account.html", "Delete account", "অ্যাকাউন্ট মুছুন")])
     return f"""<footer class="site-foot">
   <div class="foot-inner">
@@ -267,6 +267,52 @@ def page(file, title_en, title_bn, sub_en, sub_bn, body_en, body_bn):
 def load(name):
     return (PAGES / name).read_text(encoding="utf-8").replace("{EMAIL}", EMAIL) \
         .replace("{UPDATED_EN}", UPDATED_EN).replace("{UPDATED_BN}", UPDATED_BN)
+
+
+# ---------------------------------------------------------------- contact page
+
+# Contact (Raja 24 Dec, idea from a reference site): four clear choices. Each email row opens
+# the mail app to the one team address with a subject already filled in, so the inbox sorts itself.
+CONTACT_ICONS = {
+    "mail": MAIL_ICON,
+    "safety": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+               'stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/>'
+               '<path d="M9 12l2 2 4-4"/></svg>'),
+    "bug": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true"><rect x="7" y="8" width="10" height="12" rx="5"/>'
+            '<path d="M12 8v12M7 13H3M21 13h-4M8 9L5 6M16 9l3-3M8 18l-3 3M16 18l3 3M9 5.5a3 3 0 0 1 6 0"/></svg>'),
+    "help": ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+             'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+             '<path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></svg>'),
+}
+# (icon, link, (title en, bn), (line en, bn), (action en, bn)). Subjects stay in English for sorting.
+CONTACT_ROWS = [
+    ("mail", f"mailto:{EMAIL}?subject=Question%20or%20feedback",
+     ("Write to us", "আমাদের লিখুন"), ("Questions, ideas or feedback", "প্রশ্ন, ভাবনা বা মতামত"), ("Email", "ইমেল")),
+    ("safety", f"mailto:{EMAIL}?subject=Safety%20concern",
+     ("Safety concern", "নিরাপত্তা নিয়ে চিন্তা"), ("Someone or something worried you", "কেউ বা কিছু আপনাকে চিন্তায় ফেলেছে"),
+     ("Report", "জানান")),
+    ("bug", f"mailto:{EMAIL}?subject=App%20problem&amp;body=What%20happened%3A%0A%0APhone%20model%3A%0A",
+     ("Something not working?", "কিছু কাজ করছে না?"), ("Tell us what happened in the app", "অ্যাপে কী হয়েছে জানান"),
+     ("Report", "জানান")),
+    ("help", "help.html",
+     ("Help", "সাহায্য"), ("Answers to common questions", "সাধারণ প্রশ্নের উত্তর"), ("Open", "খুলুন")),
+]
+
+
+def contact_page():
+    def body(i):
+        rows = "".join(
+            f'<a class="cx-row" href="{href}"><i>{CONTACT_ICONS[icon]}</i>'
+            f'<span><b>{title[i]}</b><small>{line[i]}</small></span><em>{action[i]}</em></a>'
+            for icon, href, title, line, action in CONTACT_ROWS)
+        officer = ("Grievance Officer: Dhritisha Palmal", "অভিযোগ আধিকারিক: Dhritisha Palmal")[i]
+        return (f'<div class="cx-list">{rows}</div>\n'
+                f'<p class="cx-officer">{officer} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>')
+    page("contact.html", "Contact us", "যোগাযোগ",
+         "Pick what fits. Each one opens an email to our team.",
+         "যেটা দরকার বেছে নিন। প্রতিটা থেকে সরাসরি আমাদের টিমকে ইমেল করা যাবে।",
+         body(0), body(1))
 
 
 # ---------------------------------------------------------------- help page
@@ -1563,7 +1609,7 @@ def sitemap():
     """sitemap.xml: every public page with today's date, so Google finds and re-reads them.
     The URLs match each page's canonical link."""
     today = datetime.date.today().isoformat()
-    paths = ["", "download", "join", "ambassador", "partners", "creators", "host", "help.html", "privacy.html", "terms.html", "delete-account.html", "child-safety.html"]
+    paths = ["", "download", "join", "ambassador", "partners", "creators", "host", "help.html", "contact.html", "privacy.html", "terms.html", "delete-account.html", "child-safety.html"]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>\n" for p in paths)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -2462,6 +2508,7 @@ page("child-safety.html", "Child Safety Standards", "শিশু সুরক�
      f"Last updated: {UPDATED_EN}", f"সর্বশেষ আপডেট: {UPDATED_BN}",
      load("child.en.html"), load("child.bn.html"))
 help_page()
+contact_page()
 adda()
 ludo()
 get_link()

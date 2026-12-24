@@ -2300,3 +2300,27 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .site-foot .foot-mail, .site-foot .foot-mail:hover { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; font-weight: 400; }
 .site-foot .foot-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
 .site-foot .foot-card p { margin-top: 12px; }
+
+/* Contact page (Raja 24 Dec): one row per reason; email rows open a ready email to the team. */
+.cx-list { display: grid; gap: 12px; }
+.cx-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 14px; border-radius: 20px; background: #F4F8F5; border: 1px solid #DCE8DE; color: var(--ink); text-decoration: none; }
+.cx-row:hover { background: #EAF4EF; border-color: #BFD8CC; color: var(--ink); }
+.cx-row i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #E3F1EC; color: #0F766E; }
+.cx-row i svg { width: 22px; height: 22px; }
+.cx-row span { flex: 1; min-width: 0; }
+.cx-row b { display: block; font: 700 17px/1.25 var(--display); }
+.cx-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.cx-row em { flex: none; font-style: normal; font-weight: 600; font-size: 14px; color: #0F766E; }
+.cx-officer { margin: 22px 0 0; color: var(--muted); font-size: 14px; text-align: center; }
+/* Footer links on phones: six links now (Contact added), so they wrap onto centred lines
+   instead of running off the screen; the dots between them go, a gap separates them. */
+@media (max-width: 600px) {
+  .site-foot .foot-cols ul { flex-wrap: wrap; justify-content: center; column-gap: 20px; row-gap: 10px; }
+  .site-foot .foot-cols li + li::before { display: none; }
+}
+/* Contact page on phones: less padding around and inside the rows so the text has room. */
+@media (max-width: 600px) {
+  .doc .card:has(.cx-list) { padding: 14px; }
+  .cx-row { gap: 12px; padding: 12px 14px 12px 12px; border-radius: 18px; }
+  .cx-row i { width: 42px; height: 42px; border-radius: 13px; }
+}
