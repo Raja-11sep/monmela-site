@@ -1288,8 +1288,9 @@ PLAY_REVIEWS = [
     (None, "", "rv-c4", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬",
      "⭐⭐⭐⭐⭐ Amazing App! ❤️ Really impressed with this app! The interface is smooth,"),
     ("Suman M.", "S", "rv-c3", "19 Dec 2026", "১৯ ডিসেম্বর ২০২৬", "it's a Fantastic experience 💘"),
-    (None, "", "rv-c4", "18 Dec 2026", "১৮ ডিসেম্বর ২০২৬", "Awesome app!!"),
-    (None, "", "rv-c4", "10 Dec 2026", "১০ ডিসেম্বর ২০২৬", "NYC App"),
+    ("Sameer R.", "S", "rv-c5", "18 Dec 2026", "১৮ ডিসেম্বর ২০২৬", "Awesome app!!"),
+    # Play shows this one "Translated from Swedish"; if the original differs, use the original.
+    ("Sunil V.", "S", "rv-c6", "10 Dec 2026", "১০ ডিসেম্বর ২০২৬", "NYC App"),
 ]
 PERSON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="#fff"/>'
           '<path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="#fff"/></svg>')
