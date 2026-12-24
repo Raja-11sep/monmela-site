@@ -1954,3 +1954,218 @@ html[data-lang="bn"] .hx--b h1.hx-title { font-size: clamp(42px, 4.6vw, 68px) !i
   .st-shot, .st-ch:nth-child(even) .st-shot { width: min(250px, 66vw); border-width: 7px; border-radius: 36px; }
   .st-shot img { border-radius: 29px; }
 }
+
+/* ================================================================ SAGE REDESIGN (24 Dec 2026)
+   Raja: "modern colour which is eye soothing and light" → Sage. A soft green-grey page instead of
+   dark dusk and cream, one ink colour for text and buttons, bright accents only in soft tints,
+   bold Anek Bangla headings, no mela lights. This block comes last, so it wins over the old rules. */
+:root {
+  --bg: #E6EFE7;          /* page */
+  --bg-2: #D9E7DB;        /* bands, page tops, footer */
+  --ink: #1D2A24;         /* text and buttons */
+  --muted: #56645C;
+  --line: rgba(29, 42, 36, .12);
+  --card: #FBFDFB;        /* cards sit a little lighter than the page */
+  --sun: #FFC83D; --sun-soft: #FFF3CF;
+  --coral: #FF6B57; --coral-soft: #FFE6E1;
+  --pink: #FF7EB6; --pink-soft: #FFE5F1;
+  --mint-2: #22B98F; --mint-soft: #DDF6EE;
+  --sky: #5B7CFF; --sky-soft: #E6ECFF;
+  /* the old names, re-pointed so every older page follows. --dusk stays dark (it is also the
+     heading/link colour on light parts); the big dark sections are turned light below. */
+  --dusk: #1D2A24; --dusk-deep: #16211C;
+  --paper: var(--bg); --haldi: var(--sun-soft); --mint: var(--mint-soft);
+  --teal: #1C8A68; --teal-deep: #156B51; --sindoor: var(--coral);
+  --marigold: var(--sun); --marigold-soft: #FFD666;
+  --display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--ink); }
+h1, h2 { font-weight: 800; letter-spacing: -.02em; }
+h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
+.festoon { display: none; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+/* buttons: ink pills; the Download one keeps the coloured Play mark */
+.btn-primary, .sticky-dl { background: var(--ink); color: #fff; box-shadow: 0 10px 22px -12px rgba(29, 42, 36, .55); }
+.btn-primary:hover { background: #2C3D35; color: #fff; }
+.btn-ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn-ghost:hover { background: rgba(29, 42, 36, .05); color: var(--ink); }
+
+/* header: a light glass bar */
+.top, .doc .top, .top.scrolled { background: transparent; }
+.top-inner {
+  background: rgba(246, 250, 246, .82); box-shadow: inset 0 0 0 1px var(--line), 0 14px 34px -22px rgba(29, 42, 36, .45);
+}
+.top-inner::after { background: var(--mint-2); }
+.brand, .brand:hover { color: var(--ink); }
+.brand svg circle:first-child { stroke: var(--line); stroke-width: 1; }
+.top-nav a { color: var(--muted); }
+.top-nav a:hover { color: var(--ink); background: rgba(29, 42, 36, .05); }
+.top-nav a.on { color: var(--ink); background: rgba(29, 42, 36, .08); }
+.lang-switch { background: rgba(29, 42, 36, .06); }
+.lang-switch button { color: var(--muted); }
+.lang-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 1060px) { .top-nav { border-top-color: var(--line); } }
+@media (max-width: 480px) { .lang-switch button { box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); } }
+
+/* page tops and the big bands that were dark: sage, ink text. Re-pointing --on-dusk inside them
+   makes every "light text on dark" rule within read as ink on sage. */
+.hero, .home .intro, .home .cta-band, .gxa, .site-foot, .top-inner {
+  --on-dusk: var(--ink); --on-dusk-muted: var(--muted);
+}
+.hero, .home .intro, .home .cta-band, .gxa { background: var(--bg-2); color: var(--ink); }
+.home .intro::before, .home .intro::after, .home .cta-band::before, .home .cta-band::after { display: none; }
+.hero h1 { color: var(--ink); }
+.hero p { color: var(--muted); }
+.card { background: var(--card); box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgba(29, 42, 36, .35); }
+
+/* footer */
+.site-foot { background: var(--bg-2); color: var(--ink); border-top: 1px solid var(--line); }
+.foot-wm, .foot-wm:hover { color: var(--ink); }
+.site-foot .foot-col a, .site-foot .foot-up { color: var(--ink); }
+.site-foot .foot-card h2, .site-foot .foot-base p { color: var(--muted); }
+.site-foot .foot-social a { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.site-foot .foot-social a:hover { background: var(--ink); }
+.site-foot .foot-social svg { color: var(--ink); }
+.site-foot .foot-social a:hover svg { color: #fff; }
+.site-foot .foot-social svg path[fill="#FF0000"] { fill: var(--bg-2); }
+.site-foot .foot-social a:hover svg path[fill="#FF0000"] { fill: var(--ink); }
+.site-foot .foot-cols li + li::before { background: var(--line); }
+.site-foot .foot-up svg { background: var(--card); stroke: var(--ink); }
+.foot-mail, .foot-mail:hover { color: var(--ink); }
+
+/* ---------------------------------------------------------------- home page, Sage (24 Dec 2026)
+   Body class .nh; every class starts nh- so nothing from the old home applies. */
+.nh main { overflow: hidden; }
+.nh-sec, .nh-hero, .nh-closing { padding: 104px var(--gutter); }
+.nh main h2 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; margin: 0; color: var(--ink); }
+.nh main h3 { font: 800 26px/1.1 var(--display); letter-spacing: -.01em; margin: 0; }
+.nh [lang="bn"] h3, .nh h3 [lang="bn"] { letter-spacing: 0; }
+.nh .play-icon { width: 22px; height: 22px; flex: none; }
+.nh-dl { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; }
+
+/* hero */
+.nh-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; padding-top: 56px; padding-bottom: 40px; align-items: center; }
+.nh-hero h1 { font-size: clamp(46px, 7vw, 94px); line-height: .95; margin: 0; max-width: 11ch; color: var(--ink); }
+.nh-hero h1 [lang="bn"] { line-height: 1.12; }
+.nh-sub { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 34ch; margin: 24px 0 32px; }
+.nh-cta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.nh-cta > span, .nh-closing > div > span { color: var(--muted); font-size: 15px; }
+.nh-stats { display: flex; margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 620px; }
+.nh-stats > div { flex: 1; padding-right: 18px; color: var(--muted); font-size: 15px; }
+.nh-stats > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+.nh-stats b { display: block; margin-bottom: 4px; color: var(--ink); font: 800 clamp(32px, 3.4vw, 46px)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nh-stats b i { font-style: normal; font-weight: 600; font-size: .66em; vertical-align: .2em; margin-left: 1px; }
+.nh-stats b em { font-style: normal; color: var(--sun); font-size: .78em; margin-left: 4px; }
+
+.nh-art { position: relative; min-height: 680px; }
+.nh-art::before { content: ""; position: absolute; width: 460px; height: 460px; border-radius: 50%; background: var(--sun-soft); right: -10px; top: 80px; }
+.nh-art::after { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--sky-soft); left: 40px; bottom: 90px; }
+.nh-phone { width: 300px; padding: 10px; border-radius: 42px; background: var(--ink); box-shadow: 0 30px 60px -20px rgba(29, 42, 36, .45); }
+.nh-phone img { display: block; width: 100%; height: auto; border-radius: 33px; }
+.nh-art .nh-phone { position: absolute; z-index: 1; right: 40px; top: 20px; transform: rotate(4deg); }
+.nh-bubble { position: absolute; z-index: 2; max-width: 250px; padding: 14px 20px; border-radius: 24px; font: 600 17px/1.3 var(--sans); color: var(--ink); box-shadow: 0 12px 28px -8px rgba(29, 42, 36, .25); }
+.nh-bubble small { display: block; font-weight: 400; font-size: 13px; opacity: .78; }
+.nh-b1 { background: var(--pink); left: 0; top: 70px; border-bottom-left-radius: 6px; transform: rotate(-4deg); }
+.nh-b2 { background: var(--sun); left: 30px; top: 330px; border-bottom-left-radius: 6px; transform: rotate(3deg); }
+.nh-b3 { background: var(--mint-2); color: #fff; right: 0; bottom: 60px; border-bottom-right-radius: 6px; transform: rotate(-3deg); }
+.nh-chip { position: absolute; z-index: 2; right: 250px; top: 540px; display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 999px; background: var(--card); box-shadow: 0 10px 24px -8px rgba(29, 42, 36, .25); font: 600 15px/1 var(--sans); }
+.nh-chip i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--mint-2); color: #fff; font-style: normal; font-size: 13px; }
+
+/* ways to meet */
+.nh-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; }
+.nh-head p { max-width: 36ch; margin: 0; color: var(--muted); font-size: 18px; }
+.nh-ways { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 18px; }
+.nh-way { position: relative; display: flex; flex-direction: column; min-height: 300px; padding: 30px 30px 0; border-radius: 30px; overflow: hidden; }
+.nh-way h3::before { content: ""; display: block; width: 36px; height: 6px; margin-bottom: 16px; border-radius: 3px; background: currentColor; }
+.nh-way p { margin: 10px 0 24px; max-width: 30ch; color: var(--ink); }
+.nh-crop { margin-top: auto; align-self: center; width: 78%; overflow: hidden; border: 8px solid var(--ink); border-bottom: 0; border-radius: 22px 22px 0 0; }
+.nh-crop img { display: block; width: 100%; height: 230px; object-fit: cover; object-position: top; }
+.nh-adda { grid-row: span 2; background: var(--sun-soft); }
+.nh-adda h3::before { background: var(--sun); }
+.nh-adda .nh-crop img { height: 500px; }
+.nh-ludo { background: var(--pink-soft); } .nh-ludo h3::before { background: var(--pink); }
+.nh-study { background: var(--mint-soft); } .nh-study h3::before { background: var(--mint-2); }
+.nh-travel { grid-column: span 2; flex-direction: row; align-items: center; gap: 30px; padding-bottom: 30px; background: var(--sky-soft); min-height: 0; }
+.nh-travel h3::before { background: var(--sky); }
+.nh-travel p { margin-bottom: 0; }
+.nh-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 420px; margin-left: auto; }
+.nh-tags span { padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1.5px solid #C9D3FF; font-weight: 600; font-size: 15px; }
+
+/* steps: a real sequence, so numbered */
+.nh-band { background: var(--bg-2); }
+.nh-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+.nh-steps li { padding: 30px; border-radius: 26px; background: var(--card); counter-increment: s; }
+.nh-steps li::before { content: counter(s); display: block; margin-bottom: 16px; font: 800 64px/1 var(--display); }
+.nh-steps li:nth-child(1)::before { color: var(--coral); }
+.nh-steps li:nth-child(2)::before { color: var(--mint-2); }
+.nh-steps li:nth-child(3)::before { color: var(--sky); }
+.nh-steps h3 { font-size: 24px; margin-bottom: 8px; }
+.nh-steps p { margin: 0; color: var(--muted); }
+
+/* safety */
+.nh-safe { display: grid; grid-template-columns: 1fr 320px; gap: 60px; align-items: center; background: var(--mint-soft); }
+.nh-safe h2 { margin-bottom: 36px; }
+.nh-safe ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; }
+.nh-safe li { display: flex; gap: 16px; align-items: flex-start; }
+.nh-safe li i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--card); }
+.nh-safe li svg { width: 22px; height: 22px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nh-safe li p { margin: 0; padding-top: 9px; color: var(--ink); }
+.nh-safe .nh-phone { width: 100%; transform: rotate(-3deg); }
+
+/* rating */
+.nh-rating { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center; }
+.nh-score { font: 800 clamp(110px, 14vw, 176px)/.85 var(--display); letter-spacing: -.04em; color: var(--ink); }
+.nh-stars { display: flex; gap: 6px; margin: 16px 0 8px; }
+.nh-stars svg { width: 30px; height: 30px; fill: var(--sun); }
+.nh-of { color: var(--muted); }
+.nh main .nh-rating h2 { font-size: clamp(30px, 3.4vw, 44px); max-width: 18ch; margin-bottom: 16px; }
+.nh-rating p { max-width: 46ch; margin: 0 0 22px; color: var(--muted); }
+.nh-link, .nh-more a { color: var(--ink); font-weight: 600; text-underline-offset: 5px; }
+
+/* questions */
+.nh-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; }
+.nh-faq details { margin-bottom: 12px; padding: 0 26px; border-radius: 20px; background: var(--card); }
+.nh-faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; list-style: none; cursor: pointer; font: 700 20px/1.3 var(--display); }
+.nh-faq summary::-webkit-details-marker { display: none; }
+.nh-faq summary::after { content: "+"; color: var(--coral); font-size: 28px; line-height: .8; }
+.nh-faq details[open] summary::after { content: "–"; }
+.nh-faq details p { margin: 0 0 22px; color: var(--muted); }
+.nh-faq details p a { color: var(--ink); }
+.nh-more { margin: 18px 0 0; }
+
+/* closing: the one bright band */
+.nh-closing { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding-block: 90px; background: var(--sun); }
+.nh main .nh-closing h2 { font-size: clamp(40px, 6vw, 84px); line-height: .95; max-width: 12ch; }
+.nh-closing > div { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.nh-closing > div > span { color: var(--ink); font-weight: 600; }
+.nh .site-foot { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .nh-sec, .nh-closing { padding-block: 72px; }
+  .nh-hero { grid-template-columns: 1fr; padding-top: 32px; }
+  .nh-stats { margin-top: 40px; }
+  .nh-stats > div { font-size: 13px; padding-right: 10px; }
+  .nh-stats > div + div { padding-left: 12px; }
+  .nh-stats b { font-size: 30px; }
+  .nh-art { min-height: 600px; margin-inline: -10px; }
+  .nh-art::before { width: 320px; height: 320px; right: -40px; top: 40px; }
+  .nh-art .nh-phone { width: 250px; right: 18px; top: 20px; }
+  .nh-b1 { top: 40px; } .nh-b2 { top: 260px; left: 0; } .nh-b3 { bottom: 40px; right: 6px; }
+  .nh-chip { right: auto; left: 10px; top: 450px; }
+  .nh-head { flex-direction: column; align-items: flex-start; }
+  .nh-ways { grid-template-columns: 1fr; }
+  .nh-adda { grid-row: auto; } .nh-adda .nh-crop img { height: 280px; }
+  .nh-travel { grid-column: auto; flex-direction: column; align-items: flex-start; }
+  .nh-tags { margin-left: 0; justify-content: flex-start; }
+  .nh-steps, .nh-safe ul { grid-template-columns: 1fr; }
+  .nh-safe { grid-template-columns: 1fr; }
+  .nh-safe .nh-phone { max-width: 260px; margin: 0 auto; }
+  .nh-rating { grid-template-columns: 1fr; gap: 20px; }
+  .nh-faq { grid-template-columns: 1fr; gap: 26px; }
+  .nh-closing { flex-direction: column; align-items: flex-start; }
+}
+
+/* Fix (24 Dec 2026): the story section's .st (padding, paper background) also hit the Adda card's
+   state spans (.st), which made the Join pages' cards tall empty boxes. */
+.adda-card .st { padding: 0; background: none; scroll-margin-top: 0; }

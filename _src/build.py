@@ -122,7 +122,7 @@ def head(title_en, title_bn, description, path="", extra=""):
 <meta name="title-en" content="{title_en}">
 <meta name="title-bn" content="{title_bn}">
 <meta name="description" content="{description}">
-{'<meta name="robots" content="noindex, nofollow">' + chr(10) if NOINDEX else ""}<meta name="theme-color" content="#0B3B37">
+{'<meta name="robots" content="noindex, nofollow">' + chr(10) if NOINDEX else ""}<meta name="theme-color" content="#E6EFE7">
 <link rel="canonical" href="{SITE}/{path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mon Mela">
@@ -1176,35 +1176,41 @@ def with_home_brand(html):
     return html.replace("Mon Mela", HOME_BRAND[0]).replace("মনমেলা", HOME_BRAND[1])
 
 
+# Home page safety points and questions (shared by the old and the Sage home, 24 Dec 2026).
+HOME_SAFETY = [
+    ("badge", "Every member is checked with a live selfie.", "প্রত্যেক সদস্য লাইভ সেলফিতে যাচাই করা।"),
+    ("chat", "Chat opens only when both of you say yes.", "দুজনেই রাজি হলে তবেই চ্যাট।"),
+    ("lock", "Screenshots are blocked in the app, so your photos and chats stay private.",
+     "অ্যাপে স্ক্রিনশট নেওয়া যায় না, তাই আপনার ছবি আর চ্যাট থাকে নিরাপদে।"),
+    ("pin", "Only your district and area are shown, never your exact location.",
+     "শুধু আপনার জেলা আর এলাকা দেখা যায়, ঠিক কোথায় আছেন তা কখনও নয়।"),
+    ("flag", "Block or report in two taps. Call 112 or 181 from any chat.", "দু-ট্যাপে ব্লক বা রিপোর্ট। যেকোনো চ্যাট থেকে ১১২ বা ১৮১-এ ফোন।"),
+]
+
+HOME_FAQ = [
+    ("Is Mon Mela a dating app?", "মনমেলা কি ডেটিং অ্যাপ?",
+     "No. It's for friendship: adda, study partners, travel buddies, people to go pandal hopping with.",
+     "না। এটা বন্ধুত্বের জন্য: আড্ডা, পড়াশোনার সঙ্গী, ঘোরার সঙ্গী, পুজোয় ঠাকুর দেখার দল।"),
+    ("What are Adda Tables?", "আড্ডা টেবিল কী?",
+     "Small group meetups of 3 to 10 people at a café, phuchka stall, park or College Street. A photo-verified member hosts, you ask for a seat, and the host says yes. The exact spot and the group chat open only for the people at the table, and women can host women-only addas.",
+     "৩ থেকে ১০ জনের ছোট আড্ডা, ক্যাফে, ফুচকার দোকান, পার্ক বা কলেজ স্ট্রিটে। ছবি-যাচাই করা কেউ আয়োজন করেন, আপনি জায়গা চান, আয়োজক রাজি হলে যোগ দিন। ঠিক জায়গা আর গ্রুপ চ্যাট শুধু আড্ডার মানুষদের জন্য, আর মহিলারা শুধু মহিলাদের আড্ডা বসাতে পারেন।"),
+    ("Does it cost anything?", "এর জন্য কি টাকা লাগে?",
+     "No. Mon Mela is free, with no ads, and we never sell your data.",
+     "না। মনমেলা বিনামূল্যে, কোনো বিজ্ঞাপন নেই, আর আপনার তথ্য কখনও বিক্রি হয় না।"),
+    ("Who can see my photos?", "আমার ছবি কারা দেখতে পান?",
+     "Members who get you as a suggestion, your friends, people you have a request with, and people who joined from your invite link. On Top players, in Game Zone or in a Ludo room, others see only your first name and main photo (plus your age and area in Game Zone). Never anyone you block, and never the open internet.",
+     "যাঁদের তালিকায় আপনি সাজেস্ট হন, আপনার বন্ধুরা, যাঁদের সঙ্গে রিকোয়েস্ট আছে, আর যাঁরা আপনার ইনভাইট লিংক থেকে যোগ দিয়েছেন। সেরা খেলোয়াড় তালিকায়, গেম জোনে বা লুডো রুমে অন্যরা শুধু আপনার নামের প্রথম অংশ আর মূল ছবি দেখেন (গেম জোনে বয়স আর এলাকাও)। যাঁদের ব্লক করেছেন তাঁরা কখনও নন, আর ইন্টারনেটে খোলা কখনও নয়।"),
+    ("Who runs Mon Mela?", "মনমেলা কে চালান?",
+     f'Mon Mela is run by Dhritisha Palmal in West Bengal, who is also our Grievance Officer. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
+     f'মনমেলা পরিচালনা করেন পশ্চিমবঙ্গের Dhritisha Palmal, যিনি আমাদের অভিযোগ আধিকারিকও। লিখুন <a href="mailto:{EMAIL}">{EMAIL}</a>-এ।'),
+]
+
+
 def home():
-    safety = [
-        ("badge", "Every member is checked with a live selfie.", "প্রত্যেক সদস্য লাইভ সেলফিতে যাচাই করা।"),
-        ("chat", "Chat opens only when both of you say yes.", "দুজনেই রাজি হলে তবেই চ্যাট।"),
-        ("lock", "Screenshots are blocked in the app, so your photos and chats stay private.",
-         "অ্যাপে স্ক্রিনশট নেওয়া যায় না, তাই আপনার ছবি আর চ্যাট থাকে নিরাপদে।"),
-        ("pin", "Only your district and area are shown, never your exact location.",
-         "শুধু আপনার জেলা আর এলাকা দেখা যায়, ঠিক কোথায় আছেন তা কখনও নয়।"),
-        ("flag", "Block or report in two taps. Call 112 or 181 from any chat.", "দু-ট্যাপে ব্লক বা রিপোর্ট। যেকোনো চ্যাট থেকে ১১২ বা ১৮১-এ ফোন।"),
-    ]
+    safety = HOME_SAFETY
     safety_html = "".join(f'<li>{icon(i)}<p>{both(en, bn)}</p></li>' for i, en, bn in safety)
 
-    faq = [
-        ("Is Mon Mela a dating app?", "মনমেলা কি ডেটিং অ্যাপ?",
-         "No. It's for friendship: adda, study partners, travel buddies, people to go pandal hopping with.",
-         "না। এটা বন্ধুত্বের জন্য: আড্ডা, পড়াশোনার সঙ্গী, ঘোরার সঙ্গী, পুজোয় ঠাকুর দেখার দল।"),
-        ("What are Adda Tables?", "আড্ডা টেবিল কী?",
-         "Small group meetups of 3 to 10 people at a café, phuchka stall, park or College Street. A photo-verified member hosts, you ask for a seat, and the host says yes. The exact spot and the group chat open only for the people at the table, and women can host women-only addas.",
-         "৩ থেকে ১০ জনের ছোট আড্ডা, ক্যাফে, ফুচকার দোকান, পার্ক বা কলেজ স্ট্রিটে। ছবি-যাচাই করা কেউ আয়োজন করেন, আপনি জায়গা চান, আয়োজক রাজি হলে যোগ দিন। ঠিক জায়গা আর গ্রুপ চ্যাট শুধু আড্ডার মানুষদের জন্য, আর মহিলারা শুধু মহিলাদের আড্ডা বসাতে পারেন।"),
-        ("Does it cost anything?", "এর জন্য কি টাকা লাগে?",
-         "No. Mon Mela is free, with no ads, and we never sell your data.",
-         "না। মনমেলা বিনামূল্যে, কোনো বিজ্ঞাপন নেই, আর আপনার তথ্য কখনও বিক্রি হয় না।"),
-        ("Who can see my photos?", "আমার ছবি কারা দেখতে পান?",
-         "Members who get you as a suggestion, your friends, people you have a request with, and people who joined from your invite link. On Top players, in Game Zone or in a Ludo room, others see only your first name and main photo (plus your age and area in Game Zone). Never anyone you block, and never the open internet.",
-         "যাঁদের তালিকায় আপনি সাজেস্ট হন, আপনার বন্ধুরা, যাঁদের সঙ্গে রিকোয়েস্ট আছে, আর যাঁরা আপনার ইনভাইট লিংক থেকে যোগ দিয়েছেন। সেরা খেলোয়াড় তালিকায়, গেম জোনে বা লুডো রুমে অন্যরা শুধু আপনার নামের প্রথম অংশ আর মূল ছবি দেখেন (গেম জোনে বয়স আর এলাকাও)। যাঁদের ব্লক করেছেন তাঁরা কখনও নন, আর ইন্টারনেটে খোলা কখনও নয়।"),
-        ("Who runs Mon Mela?", "মনমেলা কে চালান?",
-         f'Mon Mela is run by Dhritisha Palmal in West Bengal, who is also our Grievance Officer. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
-         f'মনমেলা পরিচালনা করেন পশ্চিমবঙ্গের Dhritisha Palmal, যিনি আমাদের অভিযোগ আধিকারিকও। লিখুন <a href="mailto:{EMAIL}">{EMAIL}</a>-এ।'),
-    ]
+    faq = HOME_FAQ
     # Questions as a chat with Mon Mela: each question is a message you tap, the answer is Mon Mela's
     # reply (motion.js shows it "typing" first). The first one starts open to show how it works.
     typing = '<span class="ask-typing" aria-hidden="true"><i></i><i></i><i></i></span>'
@@ -1263,6 +1269,160 @@ def home():
 </html>
 """
     (ROOT / "index.html").write_text(with_home_brand(html), encoding="utf-8")
+
+
+
+# ------------------------------------------------------------ home page, Sage design (24 Dec 2026)
+# Real numbers only, from Play Console / Play listing / Supabase. Update them before a build.
+STAT_DOWNLOADS = 250      # Raja 24 Dec 2026; next update when Play shows 500+
+STAT_VERIFIED = 120       # photo-verified members, Raja 24 Dec 2026
+STAT_RATING = "4.8"       # the average shown on the Play listing
+HOME_DESIGN = "sage"      # "sage": this page; "old": the marigold home below
+
+
+def count(value, dec=0):
+    """A number that counts up from 0 when it scrolls into view (home.js); the real value is in the HTML."""
+    return f'<span class="nh-count" data-to="{value}" data-dec="{dec}">{value}</span>'
+
+
+def nh_bubble(cls, en, bn, sub_en, sub_bn):
+    return f'<div class="nh-bubble {cls}">{both(en, bn)}<small>{both(sub_en, sub_bn)}</small></div>'
+
+
+def nh_way(cls, title_en, title_bn, text_en, text_bn, img):
+    shot = f'<div class="nh-crop"><img src="{asset(img)}" alt="" loading="lazy" width="720" height="1560"></div>' if img else ""
+    return f'<article class="nh-way {cls}"><h3>{both(title_en, title_bn)}</h3><p>{both(text_en, text_bn)}</p>{shot}</article>'
+
+
+SAFETY_ICONS = {
+    "badge": '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    "chat": '<path d="M4 5h16v11H8l-4 4z"/>',
+    "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "pin": '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    "flag": '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+}
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.4.7-5.6 4.9 1.7 7.3L12 18l-6.5 3.8 1.7-7.3L1.6 9.6 9 8.9z"/></svg>'
+
+
+def home_sage():
+    play = PLAY_URL or TEST_PLAY_URL or "download.html"
+    dl = f'<a class="btn btn-primary nh-dl" href="{play}">{PLAY_ICON}{both("Free on Google Play", "Google Play-তে ফ্রি")}</a>'
+    reviews = f"{play}&amp;showAllReviews=true" if "?" in play else play
+
+    ways = "".join([
+        nh_way("nh-adda", "Adda Tables", "আড্ডা টেবিল",
+               "Small meetups of 3–10 at a café, phuchka stall or park. Ask for a seat; the host says yes.",
+               "৩–১০ জনের ছোট আড্ডা: ক্যাফে, ফুচকার দোকান বা পার্কে। জায়গা চান, আয়োজক রাজি হলে যোগ দিন।",
+               "img/app-addas.webp"),
+        nh_way("nh-ludo", "Ludo &amp; games", "লুডো আর খেলা",
+               "Live Ludo with friends, Connect 4 and a daily puzzle.",
+               "বন্ধুদের সঙ্গে লাইভ লুডো, চার-কোণা আর রোজের ধাঁধা।", "img/app-ludo.webp"),
+        nh_way("nh-study", "Study partners", "পড়ার সঙ্গী",
+               "Same exam, same subject: study together.",
+               "একই পরীক্ষা, একই বিষয়: একসঙ্গে পড়ুন।", "img/app-looking-for.webp"),
+    ])
+    tags = [("Darjeeling", "দার্জিলিং"), ("Digha", "দিঘা"), ("Pandal hopping", "পুজোয় ঠাকুর দেখা"),
+            ("Santiniketan", "শান্তিনিকেতন"), ("Trekking", "ট্রেকিং")]
+    travel = f"""<article class="nh-way nh-travel">
+        <div><h3>{both("Travel buddies", "ঘোরার সঙ্গী")}</h3>
+        <p>{both("Hills, sea or pandal hopping: find someone to go with.", "পাহাড়, সমুদ্র বা পুজোয় ঠাকুর দেখা: সঙ্গী খুঁজে নিন।")}</p></div>
+        <div class="nh-tags">{"".join(f"<span>{both(en, bn)}</span>" for en, bn in tags)}</div>
+      </article>"""
+
+    steps = [
+        ("Sign up and take a selfie", "সাইন আপ আর সেলফি",
+         "A quick live selfie lets our team check you are really you.",
+         "একটা লাইভ সেলফিতে আমাদের টিম দেখে নেয় আপনি সত্যিই আপনি।"),
+        ("Get people every day", "রোজ নতুন মানুষ",
+         "See people near you who share your interests, language and plans.",
+         "আপনার পছন্দ, ভাষা আর পরিকল্পনা মিলিয়ে কাছের মানুষদের দেখবেন।"),
+        ("Chat when both say yes", "দুজনে রাজি হলে চ্যাট",
+         "Chat opens only when both of you agree. No one can message you out of the blue.",
+         "দুজনেই রাজি হলে তবেই চ্যাট খোলে। কেউ হঠাৎ মেসেজ করতে পারেন না।"),
+    ]
+    steps_html = "".join(f"<li><h3>{both(a, b)}</h3><p>{both(c, d)}</p></li>" for a, b, c, d in steps)
+
+    safety_html = "".join(
+        f'<li><i><svg viewBox="0 0 24 24" aria-hidden="true">{SAFETY_ICONS[ic]}</svg></i><p>{both(en, bn)}</p></li>'
+        for ic, en, bn in HOME_SAFETY)
+    faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary>{both(q_en, q_bn)}</summary><p>{both(a_en, a_bn)}</p></details>"
+                       for i, (q_en, q_bn, a_en, a_bn) in enumerate(HOME_FAQ))
+
+    html = f"""{head(HOME_TITLE_EN, HOME_TITLE_BN, HOME_DESCRIPTION, "", script("home.js") + home_schema(HOME_FAQ))}
+<body class="nh">
+{header(on_home=True)}
+<main>
+  <section class="nh-hero">
+    <div class="nh-hero-text">
+      <h1>{both("Make real friends in Bengal.", "বাংলায় নতুন বন্ধু, সত্যিকারের।")}</h1>
+      <p class="nh-sub">{both("Adda, study partners, travel buddies and Ludo, with people near you. Every member is checked with a live selfie.",
+                              "আড্ডা, পড়ার সঙ্গী, ঘোরার সঙ্গী আর লুডো, কাছের মানুষদের সঙ্গে। প্রত্যেক সদস্য লাইভ সেলফিতে যাচাই করা।")}</p>
+      <div class="nh-cta">{dl}<span>{both("Free. No ads. We never sell your data.", "বিনামূল্যে। বিজ্ঞাপন নেই। তথ্য বিক্রি হয় না।")}</span></div>
+      <div class="nh-stats">
+        <div><b>{count(STAT_DOWNLOADS)}<i>+</i></b>{both("downloads", "ডাউনলোড")}</div>
+        <div><b>{count(STAT_VERIFIED)}<i>+</i></b>{both("verified members", "যাচাই করা সদস্য")}</div>
+        <div><b>{count(STAT_RATING, 1)}<em>★</em></b>{both("rating on Google Play", "Google Play-তে রেটিং")}</div>
+      </div>
+    </div>
+    <div class="nh-art" aria-hidden="true">
+      {nh_bubble("nh-b1", "Adda this evening?", "আজ সন্ধ্যায় আড্ডা হবে?", "Riti · Howrah", "রিতি · হাওড়া")}
+      {nh_bubble("nh-b2", "College Street, Saturday 5 pm", "কলেজ স্ট্রিট, শনিবার ৫টা", "4 people going", "৪ জন যাচ্ছেন")}
+      <div class="nh-phone"><img src="{asset("img/app-picks.webp")}" alt="" width="720" height="1560"></div>
+      <div class="nh-chip"><i>✓</i>{both("Photo-verified", "ছবি যাচাই করা")}</div>
+      {nh_bubble("nh-b3", "Ludo after work?", "অফিসের পর এক দান লুডো?", "Ayan opened a room", "আয়ান ঘর খুলেছেন")}
+    </div>
+  </section>
+
+  <section class="nh-sec">
+    <div class="nh-head">
+      <h2>{both("Meet the way you like", "যেভাবে চান, সেভাবে আলাপ")}</h2>
+      <p>{both("Not just chat. Small addas, studying together, games and trips.", "শুধু চ্যাট নয়। ছোট আড্ডা, একসঙ্গে পড়া, খেলা আর ঘোরা।")}</p>
+    </div>
+    <div class="nh-ways">{ways}{travel}</div>
+  </section>
+
+  <section class="nh-sec nh-band" id="how">
+    <div class="nh-head"><h2>{both("Start in three steps", "তিন ধাপে শুরু")}</h2></div>
+    <ol class="nh-steps">{steps_html}</ol>
+  </section>
+
+  <section class="nh-sec nh-safe" id="safe">
+    <div>
+      <h2>{both("Safe by design", "শুরু থেকেই নিরাপদ")}</h2>
+      <ul>{safety_html}</ul>
+    </div>
+    <div class="nh-phone"><img src="{asset("img/app-verify.webp")}" alt="" loading="lazy" width="720" height="1560"></div>
+  </section>
+
+  <section class="nh-sec nh-rating">
+    <div>
+      <div class="nh-score">{count(STAT_RATING, 1)}</div>
+      <div class="nh-stars" role="img" aria-label="{STAT_RATING} out of 5">{STAR * 5}</div>
+      <div class="nh-of">{both("on Google Play", "Google Play-তে")}</div>
+    </div>
+    <div>
+      <h2>{both(f"Rated {STAT_RATING} by the people using it", f"যাঁরা ব্যবহার করছেন, তাঁদের রেটিং {bn_num(STAT_RATING)}")}</h2>
+      <p>{both("Mon Mela is free. No ads, and we never sell your data.", "মনমেলা বিনামূল্যে। কোনো বিজ্ঞাপন নেই, আর আপনার তথ্য কখনও বিক্রি হয় না।")}</p>
+      <a class="nh-link" href="{reviews}">{both("Read the reviews on Google Play", "Google Play-তে রিভিউ পড়ুন")}</a>
+    </div>
+  </section>
+
+  <section class="nh-sec nh-band nh-faq" id="qa">
+    <h2>{both("Questions", "প্রশ্ন")}</h2>
+    <div>{faq_html}<p class="nh-more"><a href="help.html">{both("More answers in Help", "আরও উত্তর সাহায্যে")}</a></p></div>
+  </section>
+
+  <section class="nh-closing">
+    <h2>{both("Your people are already here.", "আপনার মানুষরা এখানেই আছেন।")}</h2>
+    <div>{get_app_button("btn btn-primary nh-dl")}<span>{both("iPhone coming soon", "আইফোন শীঘ্রই")}</span></div>
+  </section>
+</main>
+<a class="sticky-dl" href="{play}" aria-hidden="true" tabindex="-1">{PLAY_ICON}{both("Download free on Google Play", "Google Play-তে ফ্রি ডাউনলোড")}</a>
+{footer(on_home=True)}
+</body>
+</html>
+"""
+    (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 
 # ------------------------------------------------------------ app download
@@ -2195,7 +2355,7 @@ def host():
 
 
 (ROOT / "img" / "alpana.svg").write_text(alpana_tile(), encoding="utf-8")
-home()
+home_sage() if HOME_DESIGN == "sage" else home()
 download()
 page("privacy.html", "Privacy Policy", "প্রাইভেসি পলিসি",
      f"Last updated: {UPDATED_EN}", f"সর্বশেষ আপডেট: {UPDATED_BN}",
