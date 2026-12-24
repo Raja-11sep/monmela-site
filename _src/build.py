@@ -1468,7 +1468,6 @@ def home_sage():
     </div>
     <div class="nh-art" aria-hidden="true">
       {nh_bubble("nh-b1", "Adda this evening?", "আজ সন্ধ্যায় আড্ডা হবে?", "Riti · Howrah", "রিতি · হাওড়া")}
-      {nh_bubble("nh-b2", "College Street, Saturday 5 pm", "কলেজ স্ট্রিট, শনিবার ৫টা", "4 people going", "৪ জন যাচ্ছেন")}
       <div class="nh-phone"><img src="{asset("img/app-picks.webp")}" alt="" width="720" height="1560"></div>
       {nh_bubble("nh-b3", "Ludo after work?", "অফিসের পর এক দান লুডো?", "Ayan opened a room", "আয়ান ঘর খুলেছেন")}
     </div>
