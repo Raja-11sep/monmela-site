@@ -2073,8 +2073,6 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-b1 { background: var(--lav); left: 0; top: 70px; border-bottom-left-radius: 6px; transform: rotate(-4deg); }
 .nh-b2 { background: var(--sun); left: 30px; top: 330px; border-bottom-left-radius: 6px; transform: rotate(3deg); }
 .nh-b3 { background: var(--mint-2); color: #fff; right: 0; bottom: 60px; border-bottom-right-radius: 6px; transform: rotate(-3deg); }
-.nh-chip { position: absolute; z-index: 2; right: 250px; top: 540px; display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 999px; background: var(--card); box-shadow: 0 10px 24px -8px rgba(29, 42, 36, .25); font: 600 15px/1 var(--sans); }
-.nh-chip i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--mint-2); color: #fff; font-style: normal; font-size: 13px; }
 
 /* ways to meet: three whole app screens side by side (Raja picked option B, 24 Dec); phones swipe */
 .nh-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; }
@@ -2179,7 +2177,7 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 
 /* closing: the one bright band */
 .nh-closing { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding-block: 90px; background: var(--sun); }
-.nh main .nh-closing h2 { font-size: clamp(40px, 6vw, 84px); line-height: .95; max-width: 12ch; }
+.nh main .nh-closing h2 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.05; }   /* one line on desktop (Raja 24 Dec) */
 .nh-closing > div { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .nh-closing > div > span { color: var(--ink); font-weight: 600; }
 .nh .site-foot { margin-top: 0; }
@@ -2196,8 +2194,7 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
   .nh-art::before { width: 320px; height: 320px; right: -40px; top: 40px; }
   .nh-art .nh-phone { width: 250px; right: 18px; top: 20px; }
   .nh-b1 { top: 40px; } .nh-b2 { top: 260px; left: 0; } .nh-b3 { bottom: 40px; right: 6px; }
-  .nh-chip { right: auto; left: 10px; top: 450px; }
-  .nh-head { flex-direction: column; align-items: flex-start; }
+    .nh-head { flex-direction: column; align-items: flex-start; }
   .nh-shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
               margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .nh-shots::-webkit-scrollbar { display: none; }

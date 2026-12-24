@@ -1423,7 +1423,6 @@ def home_sage():
       {nh_bubble("nh-b1", "Adda this evening?", "আজ সন্ধ্যায় আড্ডা হবে?", "Riti · Howrah", "রিতি · হাওড়া")}
       {nh_bubble("nh-b2", "College Street, Saturday 5 pm", "কলেজ স্ট্রিট, শনিবার ৫টা", "4 people going", "৪ জন যাচ্ছেন")}
       <div class="nh-phone"><img src="{asset("img/app-picks.webp")}" alt="" width="720" height="1560"></div>
-      <div class="nh-chip"><i>✓</i>{both("Photo-verified", "ছবি যাচাই করা")}</div>
       {nh_bubble("nh-b3", "Ludo after work?", "অফিসের পর এক দান লুডো?", "Ayan opened a room", "আয়ান ঘর খুলেছেন")}
     </div>
     <div class="nh-stats">
@@ -1475,8 +1474,8 @@ def home_sage():
   </section>
 
   <section class="nh-closing">
-    <h2>{both("Your people are already here.", "আপনার মানুষরা এখানেই আছেন।")}</h2>
-    <div>{get_app_button("btn btn-primary nh-dl")}<span>{both("iPhone coming soon", "আইফোন শীঘ্রই")}</span></div>
+    <h2>{both("Make the city feel smaller", "শহরটাকে আপন করে নিন")}</h2>
+    <div>{get_app_button("btn btn-primary nh-dl")}</div>
   </section>
 </main>
 <a class="sticky-dl" href="{play}" aria-hidden="true" tabindex="-1">{PLAY_ICON}{both("Download free on Google Play", "Google Play-তে ফ্রি ডাউনলোড")}</a>
