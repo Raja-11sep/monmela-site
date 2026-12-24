@@ -1,5 +1,7 @@
-// Home page (Sage, Dec 2026): downloads and verified members count up from 0 once (2.5 s), when they
-// first scroll into view (the 4.8 rating stays still); Bengali digits when the page is in Bengali. The phone Download bar shows once the top
+// Home page (Sage, Dec 2026): downloads and verified members count up from 1 to the final number
+// (2.5 s), stay there 3 s, then start again, for as long as they are on screen (the 4.8 rating stays
+// still). Off-screen, in a hidden tab or with reduced motion they simply show the final number.
+// Bengali digits when the page is in Bengali. The phone Download bar shows once the top
 // section has scrolled away and hides at the footer.
 (function () {
   var BN = '০১২৩৪৫৬৭৮৯';
@@ -8,33 +10,38 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var nums = Array.prototype.slice.call(document.querySelectorAll('.nh-count'));
-    nums.forEach(function (el) {
-      el.dataset.done = '1';
-      el.textContent = digits(parseFloat(el.dataset.to).toFixed(+el.dataset.dec || 0));
-    });
-    // Language switch: redraw the numbers in the new digits.
-    new MutationObserver(function () {
+    var UP = 2500, HOLD = 3000;   // count up, then stay on the final number
+    var raf = 0, t0 = 0, inView = false;
+
+    // k = 0..1 through the count-up; 1 = the final number.
+    function show(k) {
       nums.forEach(function (el) {
-        if (el.dataset.done) el.textContent = digits(parseFloat(el.dataset.to).toFixed(+el.dataset.dec || 0));
+        var to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0;
+        var v = k >= 1 ? to : 1 + (to - 1) * (1 - Math.pow(1 - k, 2));   // gentle slow-down near the end
+        el.textContent = digits(dec ? v.toFixed(dec) : String(k >= 1 ? to : Math.floor(v)));
       });
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+    }
+    function tick(now) {
+      show(Math.min(1, ((now - t0) % (UP + HOLD)) / UP));
+      raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } show(1); }
+
+    show(1);
+    // Language switch: redraw in the new digits (the loop does it by itself while running).
+    new MutationObserver(function () { if (!raf) show(1); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still && 'IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          var el = e.target, to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0, t0 = performance.now();
-          delete el.dataset.done;
-          (function step(now) {
-            var k = Math.min(1, (now - t0) / 2500), eased = 1 - Math.pow(1 - k, 2);   // 2.5 s, gentle slow-down
-            el.textContent = digits((to * eased).toFixed(dec));
-            if (k < 1) requestAnimationFrame(step); else el.dataset.done = '1';
-          })(t0);
-        });
-      }, { threshold: 0.6 });
-      nums.forEach(function (el) { io.observe(el); });
+    if (nums.length && !still && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[entries.length - 1].isIntersecting;
+        if (inView && !document.hidden) start(); else stop();
+      }, { threshold: 0.6 }).observe(nums[0].closest('.nh-stats') || nums[0]);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stop(); else if (inView) start();
+      });
     }
 
     var bar = document.querySelector('.sticky-dl'), hero = document.querySelector('.nh-hero'),
