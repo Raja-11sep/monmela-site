@@ -1279,12 +1279,20 @@ STAT_VERIFIED = 120       # photo-verified members, Raja 24 Dec 2026
 STAT_RATING = "4.8"       # the average shown on the Play listing
 # Real Google Play reviews, word for word (Raja's screenshots, 24 Dec 2026). First name + initial only,
 # a letter circle instead of their photo. Add new ones the same way; never edit what people wrote.
-# (name, letter, circle colour class, date en, date bn, text)
+# A review longer than one line is cut with "…" on the page (Raja 24 Dec). No name yet → None
+# ("Google Play user"), never a made-up name. The 20 Dec 5:50 pm one is only as far as Play Console showed it.
+# (name or None, letter, circle colour class, date en, date bn, text)
 PLAY_REVIEWS = [
     ("Lavkesh M.", "L", "rv-c1", "21 Dec 2026", "২১ ডিসেম্বর ২০২৬", "Great app with smooth experience."),
     ("Sarmistha D.", "S", "rv-c2", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬", "must try ! unique idea."),
+    (None, "", "rv-c4", "20 Dec 2026", "২০ ডিসেম্বর ২০২৬",
+     "⭐⭐⭐⭐⭐ Amazing App! ❤️ Really impressed with this app! The interface is smooth,"),
     ("Suman M.", "S", "rv-c3", "19 Dec 2026", "১৯ ডিসেম্বর ২০২৬", "it's a Fantastic experience 💘"),
+    (None, "", "rv-c4", "18 Dec 2026", "১৮ ডিসেম্বর ২০২৬", "Awesome app!!"),
+    (None, "", "rv-c4", "10 Dec 2026", "১০ ডিসেম্বর ২০২৬", "NYC App"),
 ]
+PERSON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="#fff"/>'
+          '<path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="#fff"/></svg>')
 HOME_DESIGN = "sage"      # "sage": this page; "old": the marigold home below
 
 
@@ -1321,11 +1329,13 @@ def review_strip():
     def item(r, copy):
         name, letter, colour, d_en, d_bn, text = r
         hidden = ' aria-hidden="true"' if copy else ""
+        who = name or both("Google Play user", "Google Play ব্যবহারকারী")
         return (f'<figure class="rs-item{" rs-copy" if copy else ""}"{hidden}>'
-                f'<div class="rv-who"><span class="rv-av {colour}">{letter}</span><span class="rv-name">{name}</span>{PLAY_ICON}</div>'
-                f'<div class="rv-meta">{stars}<span>{both(d_en, d_bn)}</span></div><blockquote>{text}</blockquote></figure>')
+                f'<div class="rv-who"><span class="rv-av {colour}">{letter or PERSON}</span><span class="rv-name">{who}</span>{PLAY_ICON}</div>'
+                f'<div class="rv-meta">{stars}<span>{both(d_en, d_bn)}</span></div><blockquote title="{text}">{text}</blockquote></figure>')
     sets = "".join(item(r, False) for r in PLAY_REVIEWS) + "".join(item(r, True) for _ in range(3) for r in PLAY_REVIEWS)
-    return f'<div class="rs" aria-label="Reviews on Google Play"><div class="rs-track">{sets}</div></div>'
+    # same slow speed whatever the number of reviews: about 18 s per review
+    return f'<div class="rs" aria-label="Reviews on Google Play" style="--rs-time: {18 * len(PLAY_REVIEWS)}s"><div class="rs-track">{sets}</div></div>'
 
 
 def home_sage():

@@ -2139,14 +2139,16 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 /* Play reviews: a slow moving strip that pauses under the mouse (option C, 24 Dec) */
 .rs { grid-column: 1 / -1; margin: 18px calc(-1 * var(--gutter)) 0; overflow: hidden;
       -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.rs-track { display: flex; gap: 16px; width: max-content; padding: 6px 0 16px; animation: rs-move 40s linear infinite; }
+.rs-track { display: flex; gap: 16px; width: max-content; padding: 6px 0 16px; animation: rs-move var(--rs-time, 60s) linear infinite; }
 .rs:hover .rs-track { animation-play-state: paused; }
 @keyframes rs-move { to { transform: translateX(-50%); } }
-.rs-item { margin: 0; width: 320px; padding: 20px 22px; border-radius: 22px; background: var(--card); box-shadow: 0 1px 0 var(--line), 0 16px 34px -28px rgba(29, 42, 36, .45); }
-.rs-item blockquote { margin: 12px 0 0; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.rs-item { margin: 0; width: 340px; padding: 20px 22px; border-radius: 22px; background: var(--card); box-shadow: 0 1px 0 var(--line), 0 16px 34px -28px rgba(29, 42, 36, .45); }
+.rs-item blockquote { margin: 12px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* one line; longer ones end in … (Raja 24 Dec) */
 .rv-who { display: flex; align-items: center; gap: 12px; }
 .rv-av { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; color: #fff; font: 700 17px/1 var(--sans); }
-.rv-c1 { background: #5B7CFF; } .rv-c2 { background: #1C8A68; } .rv-c3 { background: #E2683C; }
+.rv-c1 { background: #5B7CFF; } .rv-c2 { background: #1C8A68; } .rv-c3 { background: #E2683C; } .rv-c4 { background: #9AA7A0; }
+.rv-av svg { width: 22px; height: 22px; }
 .rv-name { font-weight: 600; font-size: 16px; }
 .rv-who .play-icon { width: 18px; height: 18px; margin-left: auto; }
 .rv-meta { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 13px; }
