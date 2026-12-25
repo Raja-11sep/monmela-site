@@ -404,8 +404,8 @@ HELP = [
          ("Your first finish of the day counts. A wrong tap adds 5 seconds and a hint 10. Teer today, also a tab in Top players, lists the fastest photo-verified players who are on Top players, with first names only.",
           "দিনে প্রথমবার শেষ করাটাই ধরা হয়। ভুল ট্যাপে ৫ সেকেন্ড আর হিন্টে ১০ সেকেন্ড যোগ হয়। \"আজকের তীর\" (সেরা খেলোয়াড়ের একটা ট্যাবও) তালিকায় থাকেন সবচেয়ে দ্রুত ছবি ভেরিফায়েড খেলোয়াড়রা, যাঁরা সেরা খেলোয়াড় তালিকায় আছেন, শুধু নামের প্রথম অংশ সহ।")),
         (("How do I play a game?", "খেলা কীভাবে খেলব?"),
-         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Ludo, Tic-Tac-Toe, Connect 4, Dots & Boxes and Gomoku. Your friend accepts the invite, then you go first. In an adda's group chat, tap 🎲 to play Ludo with people at the table. Everyone playing needs to be photo verified. Teer you can play on your own, verified or not.",
-          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। লুডো, কাটাকুটি, চার মেলাও, বিন্দু-ঘর আর পাঁচ মেলাও খেলা যায়। বন্ধু আমন্ত্রণে রাজি হলে প্রথম চাল আপনার। আড্ডার গ্রুপ চ্যাটে 🎲-এ ট্যাপ করে টেবিলের লোকেদের সঙ্গে লুডো খেলুন। যাঁরা খেলবেন সবার ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
+         ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Ludo, Tic-Tac-Toe, Connect 4, Dots & Boxes, Penalty Shootout, Hand Cricket and Stone Paper, and play any of them against the computer to practise. Your friend accepts the invite, then you go first. In an adda's group chat, tap 🎲 to play Ludo with people at the table. Everyone playing needs to be photo verified. Teer you can play on your own, verified or not.",
+          "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। লুডো, কাটাকুটি, চার মেলাও, বিন্দু-ঘর, পেনাল্টি শুটআউট, হ্যান্ড ক্রিকেট আর পাথর কাগজ খেলা যায়, আর অভ্যাসের জন্য যেকোনোটা কম্পিউটারের সঙ্গেও। বন্ধু আমন্ত্রণে রাজি হলে প্রথম চাল আপনার। আড্ডার গ্রুপ চ্যাটে 🎲-এ ট্যাপ করে টেবিলের লোকেদের সঙ্গে লুডো খেলুন। যাঁরা খেলবেন সবার ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
         (("How does Ludo work on Mon Mela?", "মনমেলায় লুডো কীভাবে চলে?"),
          ("2 to 4 friends play live, about a minute a turn. Mon Mela rolls the dice for everyone, and every 6 rolls you get each number once, so it's less luck and more skill. You start with one token already out. The game starts when everyone joins; after 5 minutes the one who started can begin with whoever joined.",
           "২ থেকে ৪ জন বন্ধু লাইভ খেলেন, এক চালে প্রায় এক মিনিট। সবার ছক্কা মন মেলা ফেলে, আর প্রতি ৬ বারে প্রত্যেক সংখ্যা একবার করে ওঠে, তাই ভাগ্য কম, বুদ্ধি বেশি। শুরু থেকেই একটা গুটি বাইরে থাকে। সবাই যোগ দিলে খেলা শুরু; ৫ মিনিট পরে যিনি শুরু করেছেন তিনি যাঁরা এসেছেন তাঁদের নিয়েই শুরু করতে পারেন।")),
@@ -933,6 +933,20 @@ DOTS_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx
            '<path d="M30 30h18v18" stroke="#2BB3A3" fill="none"/></g>'
            '<g fill="#FFF6E5">' + ''.join(f'<circle cx="{x}" cy="{y}" r="3.2"/>' for y in (12, 30, 48) for x in (12, 30, 48)) +
            '</g></svg>')
+# Build 35 (25 Dec 2026): Penalty Shootout, Hand Cricket, Stone Paper in, Gomoku out.
+PENALTY_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#1A6B60"/>'
+              '<g stroke="#FFF6E5" stroke-opacity=".35" stroke-width="1.5">' + ''.join(f'<path d="M{x} 14v22"/>' for x in (18, 26, 34, 42)) +
+              ''.join(f'<path d="M10 {y}h40"/>' for y in (21, 28)) + '</g>'
+              '<path d="M10 37V14h40v23" fill="none" stroke="#FFF6E5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+              '<circle cx="36" cy="46" r="8" fill="#F5B023"/><path d="M36 42.5l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="#082B28"/></svg>')
+HC_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#082B28"/>'
+         '<g transform="rotate(-40 26 30)"><rect x="19" y="20" width="14" height="32" rx="5" fill="#E3B778"/>'
+         '<rect x="23.5" y="8" width="5" height="14" rx="2.5" fill="#FFF6E5"/></g>'
+         '<circle cx="43" cy="43" r="8" fill="#E0483E"/><path d="M38.5 38.5a7 7 0 0 1 0 9" fill="none" stroke="#FFF6E5" stroke-width="1.6"/></svg>')
+SPS_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#2B4A3A"/>'
+          '<g transform="rotate(10 34 26)"><rect x="20" y="9" width="28" height="34" rx="4" fill="#FFF6E5"/>'
+          '<g stroke="#9DB3A8" stroke-width="2" stroke-linecap="round"><path d="M26 18h16M26 24h16M26 30h12"/></g></g>'
+          '<ellipse cx="22" cy="44" rx="14" ry="10" fill="#8FA39A"/><ellipse cx="17" cy="40" rx="5" ry="2.5" fill="#FFF6E5" fill-opacity=".4"/></svg>')
 GOMOKU_IC = ('<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#2B4A3A"/>'
              '<g stroke="#5E8270" stroke-width="1.5">' + ''.join(f'<path d="M{v} 8v44M8 {v}h44"/>' for v in (8, 19, 30, 41, 52)) +
              '</g>' + ''.join(f'<circle cx="{8 + 11 * i}" cy="{8 + 11 * i}" r="5" fill="#F5B023"/>' for i in range(5)) +
@@ -1035,7 +1049,8 @@ def home_story():
     games = "".join(f'<span class="st-game"><span class="gx-ic" aria-hidden="true">{ic}</span>{both(en, bn)}</span>'
                     for ic, en, bn in [(LUDO_IC, "Ludo", "লুডো"), (XO_IC, "Tic-Tac-Toe", "কাটাকুটি"),
                                        (C4_IC, "Connect 4", "চার মেলাও"), (DOTS_IC, "Dots & Boxes", "বিন্দু-ঘর"),
-                                       (GOMOKU_IC, "Gomoku", "পাঁচ মেলাও")])
+                                       (PENALTY_IC, "Penalty Shootout", "পেনাল্টি শুটআউট"),
+                                       (HC_IC, "Hand Cricket", "হ্যান্ড ক্রিকেট"), (SPS_IC, "Stone Paper", "পাথর কাগজ")])
     chapters = [
         ("app-verify", "Get photo-verified", "ছবি যাচাই করান",
          "Add your photos and take a quick selfie. Our team checks it is really you, so everyone you meet here is real.",
@@ -1401,8 +1416,8 @@ def home_sage():
                "৩–১০ জনের ছোট আড্ডা: ক্যাফে, ফুচকার দোকান বা পার্কে। জায়গা চান, আয়োজক রাজি হলে যোগ দিন।",
                "img/app-addas.webp"),
         nh_shot("nh-shot-pink", "Ludo &amp; games", "লুডো আর খেলা",
-               "Live Ludo with friends, Connect 4 and a daily puzzle.",
-               "বন্ধুদের সঙ্গে লাইভ লুডো, চার-কোণা আর রোজের ধাঁধা।", "img/app-ludo.webp"),
+               "Live Ludo, Hand Cricket, Penalty Shootout and a daily puzzle.",
+               "লাইভ লুডো, হ্যান্ড ক্রিকেট, পেনাল্টি শুটআউট আর রোজের ধাঁধা।", "img/app-ludo.webp"),
         nh_shot("nh-shot-mint", "Study partners", "পড়ার সঙ্গী",
                "Same exam, same subject: study together.",
                "একই পরীক্ষা, একই বিষয়: একসঙ্গে পড়ুন।", "img/app-looking-for.webp"),
