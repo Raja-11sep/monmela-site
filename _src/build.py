@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "23 December 2026"
-UPDATED_BN = "২৩ ডিসেম্বর ২০২৬"
+UPDATED_EN = "26 December 2026"
+UPDATED_BN = "২৬ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -367,6 +367,9 @@ HELP = [
         (("Where do I see waves and friend requests?", "হাত নাড়া আর ফ্রেন্ড রিকোয়েস্ট কোথায় দেখব?"),
          ("At the top of the People tab, under Waiting for you. The number on the People tab shows how many are waiting, and See all opens them.",
           "বন্ধু ট্যাবের একদম ওপরে, \"আপনার অপেক্ষায়\"-তে। বন্ধু ট্যাবের ওপরের সংখ্যা বলে কতগুলো অপেক্ষা করছে, আর \"সব দেখুন\"-এ সবগুলো খোলে।")),
+        (("Can people find me by name?", "কেউ কি নাম দিয়ে আমাকে খুঁজে পাবেন?"),
+         ("Only if you turn on Let people find me by name, in Me, then Safety. It's off at first. Then photo-verified members can tap 🔍 in People, type the first 3 or more letters of your first name and wave at you. They see your first name, age, district and photo, never your full name. You can search up to 20 times a day.",
+          "শুধু যদি আমি → নিরাপত্তা-তে \"নাম দিয়ে আমাকে খুঁজে পাওয়া যাবে\" চালু করেন। শুরুতে এটা বন্ধ থাকে। চালু করলে ছবি ভেরিফায়েড সদস্যরা বন্ধু ট্যাবে 🔍-এ ট্যাপ করে আপনার নামের প্রথম অংশের অন্তত ৩টে অক্ষর লিখে খুঁজে হাত নাড়তে পারেন। তাঁরা দেখেন আপনার নামের প্রথম অংশ, বয়স, জেলা আর ছবি, পুরো নাম কখনও নয়। দিনে ২০ বার পর্যন্ত খোঁজা যায়।")),
     ]),
     (("Chats and addas", "চ্যাট আর আড্ডা"), [
         (("Why can't I message someone?", "কাউকে মেসেজ করতে পারছি না কেন?"),
@@ -422,8 +425,11 @@ HELP = [
          ("Yes. Open any game from the Games tab and tap Play the computer. Pick Easy or Hard. There's no clock, and these games never count for Top players.",
           "হ্যাঁ। খেলা ট্যাব থেকে যেকোনো খেলা খুলে কম্পিউটারের সঙ্গে খেলুন-এ ট্যাপ করুন। সহজ বা কঠিন বেছে নিন। কোনো ঘড়ি নেই, আর এই খেলাগুলো সেরা খেলোয়াড় তালিকায় গোনা হয় না।")),
         (("What is Top players?", "সেরা খেলোয়াড় কী?"),
-         ("A list of the best players across Bengal, all time and this week. It ranks by how often you win, not how many games you play: a draw counts as half a win, and everyone starts as if they had played 10 games and won 5, so one lucky win can't put you on top. Only your first 10 games a day with the same friend count. You join after 2 games, with your first name and a small photo. It updates every 5 minutes.",
-          "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, সব সময়ের আর এই সপ্তাহের। কটা খেলা খেলেছেন তা নয়, কত বার জিতেছেন তার হার দেখে র‍্যাঙ্ক হয়: ড্র মানে অর্ধেক জয়, আর সবাই শুরু করেন যেন ১০টা খেলায় ৫টা জিতেছেন, তাই একটা ভাগ্যের জয়ে কেউ শীর্ষে যায় না। একই বন্ধুর সঙ্গে দিনে প্রথম ১০টা খেলাই গোনা হয়। ২টো খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ৫ মিনিটে আপডেট হয়।")),
+         ("A list of the best players across Bengal, all time and this week. It ranks by how often you win, not how many games you play: a draw counts as half a win, and everyone starts as if they had played 10 games and won 5, so one lucky win can't put you on top. Only your first 10 games a day with the same friend count. You join after 2 games, with your first name and a small photo. It updates every 5 minutes. The Skill games list counts Tic-Tac-Toe, Connect 4 and Dots & Boxes; Ludo, Penalty Shootout, Hand Cricket and Stone Paper each have their own list.",
+          "সারা বাংলার সেরা খেলোয়াড়দের তালিকা, সব সময়ের আর এই সপ্তাহের। কটা খেলা খেলেছেন তা নয়, কত বার জিতেছেন তার হার দেখে র‍্যাঙ্ক হয়: ড্র মানে অর্ধেক জয়, আর সবাই শুরু করেন যেন ১০টা খেলায় ৫টা জিতেছেন, তাই একটা ভাগ্যের জয়ে কেউ শীর্ষে যায় না। একই বন্ধুর সঙ্গে দিনে প্রথম ১০টা খেলাই গোনা হয়। ২টো খেলার পরে আপনি নামের প্রথম অংশ আর ছোট ছবি নিয়ে তালিকায় আসেন। প্রতি ৫ মিনিটে আপডেট হয়। বুদ্ধির খেলার তালিকায় গোনা হয় কাটাকুটি, চার মেলাও আর বিন্দু-ঘর; লুডো, পেনাল্টি শুটআউট, হ্যান্ড ক্রিকেট আর পাথর কাগজের প্রত্যেকটার আলাদা তালিকা।")),
+        (("How do I share a win?", "জয় কীভাবে শেয়ার করব?"),
+         ("When you win a game with a friend, tap Share your win at the end. Mon Mela makes a picture for a Story or a post, with your photo, the score and your friend's first name only. It's made on your phone and goes only where you send it.",
+          "বন্ধুর সঙ্গে খেলায় জিতলে শেষে \"জয়টা শেয়ার করুন\"-এ ট্যাপ করুন। মনমেলা স্টোরি বা পোস্টের জন্য একটা ছবি বানিয়ে দেয়, তাতে থাকে আপনার ছবি, স্কোর আর বন্ধুর নামের শুধু প্রথম অংশ। ছবিটা আপনার ফোনেই তৈরি হয়, আর শুধু আপনি যেখানে পাঠান সেখানেই যায়।")),
         (("How do I hide myself from Top players?", "সেরা খেলোয়াড় তালিকা থেকে নিজেকে কীভাবে লুকোব?"),
          ("Open Top players from the Games tab and turn off Show me on Top players, at the bottom of the list. You're removed at once. Nobody can open your profile or message you from the list.",
           "খেলা ট্যাব থেকে সেরা খেলোয়াড় খুলুন, তালিকার একদম নিচে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করুন। সঙ্গে সঙ্গে সরে যাবেন। তালিকা থেকে কেউ আপনার প্রোফাইল খুলতে বা মেসেজ করতে পারেন না।")),
@@ -463,6 +469,12 @@ HELP = [
         (("Can I take a break?", "কিছুদিনের বিরতি নেওয়া যায়?"),
          ("Yes. Pause your profile in Account and you stop appearing in People. Your chats stay.",
           "হ্যাঁ। অ্যাকাউন্টে প্রোফাইল পজ করলে আপনাকে আর কারও মানুষ ট্যাবে দেখাবে না। চ্যাট থেকে যাবে।")),
+        (("Is there a dark mode?", "ডার্ক মোড আছে?"),
+         ("Yes. In Me, then Account, turn on Dark mode for evening colours that are easier on the eyes at night. It's saved only on that phone.",
+          "হ্যাঁ। আমি → অ্যাকাউন্ট-এ ডার্ক মোড চালু করুন: সন্ধ্যার রং, রাতে চোখের আরাম। শুধু ওই ফোনে সেভ থাকে।")),
+        (("What do founding members get?", "প্রথম দিকের সদস্যরা কী পান?"),
+         ("Invite 10 friends who join with your invite link and get photo verified, and you earn the 🌱 Founding member badge with your own number, like #37. You also get a gold ring round your photo on your profile and in chats, a gold chat background, green-and-gold dice in Ludo, and a gold outline and 🌱 tag in the Community.",
+          "আপনার ইনভাইট লিংক দিয়ে ১০ জন বন্ধু মনমেলায় এসে ছবি যাচাই করালে আপনি পান 🌱 প্রথম দিকের সদস্য ব্যাজ, নিজের নম্বর সমেত, যেমন #37। সঙ্গে প্রোফাইলে আর চ্যাটে ছবির চারপাশে সোনালি রিং, চ্যাটে সোনালি ব্যাকগ্রাউন্ড, লুডোয় সবুজ-সোনালি ছক্কা, আর কমিউনিটিতে সোনালি রেখা ও 🌱 চিহ্ন।")),
         (("How do I delete my account?", "অ্যাকাউন্ট কীভাবে মুছব?"),
          ('Go to Me, then Account, then Delete account. It removes your profile, photos and chats. <a href="delete-account.html">More on deleting</a>.',
           'আমি → অ্যাকাউন্ট → অ্যাকাউন্ট মুছুন। এতে প্রোফাইল, ছবি আর চ্যাট মুছে যায়। <a href="delete-account.html">বিস্তারিত</a>।')),
