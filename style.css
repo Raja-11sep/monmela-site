@@ -2324,3 +2324,54 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
   .cx-row { gap: 12px; padding: 12px 14px 12px 12px; border-radius: 18px; }
   .cx-row i { width: 42px; height: 42px; border-radius: 13px; }
 }
+
+/* Ambassador page (Raja 28 Dec): certificate preview at the top, rewards as a ladder, apply on Instagram. */
+.amb-cert { position: relative; width: 100%; max-width: 420px; justify-self: center; margin: 8px 0 26px; rotate: -2deg; }
+.amb-cert-in {
+  position: relative; padding: 28px 30px 24px; border-radius: 22px; background: var(--card); color: var(--ink); text-align: center;
+  box-shadow: inset 0 0 0 2px var(--sun), inset 0 0 0 9px var(--card), inset 0 0 0 10px rgba(29, 42, 36, .14),
+              0 30px 50px -30px rgba(29, 42, 36, .5);
+}
+.amb-cert-brand { display: inline-flex; align-items: center; gap: 8px; font: 700 17px/1 var(--brand); }
+.amb-cert-brand svg { width: 28px; height: 28px; }
+.amb-cert-k { margin: 18px 0 2px; font-size: 14px; letter-spacing: .04em; color: var(--muted); }
+.amb-cert-title { margin: 0; font: 700 30px/1.1 var(--display); color: var(--teal-deep); }
+.amb-cert-to { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.amb-cert-name { margin: 2px auto 0; padding: 0 0 4px; max-width: 15em; font: 700 24px/1.2 var(--display); border-bottom: 1.5px dashed rgba(29, 42, 36, .3); }
+.amb-cert-college { margin: 6px 0 0; color: var(--muted); }
+.amb-cert-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 20px; text-align: left; }
+.amb-cert-sign { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.amb-cert-sign svg { display: block; width: 110px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.amb-cert-seal { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--sun); color: var(--ink); }
+.amb-cert .amb-cert-seal svg.icon { width: 30px; height: 30px; min-width: 30px; padding: 0; margin: 0; background: none; fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.amb-badge {
+  position: absolute; right: -6px; top: -16px; rotate: 6deg; padding: 8px 14px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap;
+  box-shadow: 0 12px 24px -14px rgba(29, 42, 36, .7);
+}
+.amb-apply { display: inline-flex; align-items: center; gap: 10px; }
+.amb-apply svg { width: 22px; height: 22px; flex: none; }
+.amb-note { font-size: 16px !important; margin: 14px auto 0 !important; }
+.amb-note a { color: var(--teal-deep); font-weight: 600; }
+.amb-ladder { list-style: none; margin: 0; padding: 0; max-width: 760px; display: grid; gap: 0; }
+.amb-ladder li { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 0 0 26px; }
+.amb-ladder li::before {   /* the rail */
+  content: ""; position: absolute; left: 160px; top: 14px; bottom: -14px; width: 2px; background: rgba(29, 42, 36, .14);
+}
+.amb-ladder li:last-child::before { display: none; }
+.amb-ladder li::after {    /* the step dot */
+  content: ""; position: absolute; left: 154px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--sun);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.amb-when { justify-self: start; padding: 3px 12px; border-radius: 999px; background: var(--sun-soft); font-weight: 600; font-size: 15px; height: fit-content; }
+.amb-ladder div { padding-left: 14px; }
+.amb-ladder h3 { margin: 2px 0 4px; font: 700 20px/1.3 var(--display); color: var(--ink); }
+.amb-ladder p { margin: 0; color: var(--muted); }
+@media (max-width: 600px) {
+  .amb-cert-in { padding: 24px 20px 20px; }
+  .amb-cert-title { font-size: 26px; }
+  .amb-ladder li { grid-template-columns: 1fr; gap: 8px; padding: 0 0 22px 30px; }
+  .amb-ladder li::before { left: 6px; top: 22px; }
+  .amb-ladder li::after { left: 0; top: 6px; }
+  .amb-ladder div { padding-left: 0; }
+}

@@ -2165,55 +2165,72 @@ def steps_list(items):
 
 
 def ambassador():
-    """monmela.in/ambassador: the Founding Ambassador programme for college students (tried here first,
-    then moved to monmela.in)."""
-    href, target = form_link("ambassador",
-                             "Name:\nCollege:\nCourse and year:\nAge:\nPhone / WhatsApp:\n"
-                             "Clubs or groups you run or are part of:\nThe first adda you'd host on campus:\n"
-                             "Android phone (yes/no):\nInstagram (optional):\n")
-    apply_btn = lambda cls: f'<a class="btn {cls}" href="{href}"{target}>{both("Apply now", "আবেদন করুন")}</a>'
+    """monmela.in/ambassador: the Founding Ambassador programme for college students.
+    28 Dec 2026 (Raja): made easy (share your invite link; hosting an adda is a bonus), rewards as a
+    ladder, a certificate preview at the top, apply by Instagram message, share on WhatsApp."""
+    mail_href, mail_target = form_link("ambassador",
+                                       "Name:\nCollege:\nCourse and year:\nAge:\nPhone / WhatsApp:\nInstagram (optional):\n")
+    dm = "https://ig.me/m/" + INSTAGRAM_HANDLE.lstrip("@")
+    apply_btn = (f'<a class="btn btn-primary btn-big amb-apply" href="{dm}" target="_blank" rel="noopener">'
+                 f'{INSTAGRAM_ICON}{both("Apply on Instagram", "Instagram-এ আবেদন করুন")}</a>')
+    how_to_apply = both(
+        f'Message us “Ambassador” with your name and college. No Instagram? <a href="{mail_href}"{mail_target}>Email us</a>.',
+        f'আপনার নাম আর কলেজের নাম দিয়ে “Ambassador” লিখে মেসেজ করুন। Instagram নেই? <a href="{mail_href}"{mail_target}>ইমেইল করুন</a>।')
+
+    page = f"{SITE}/ambassador"
+    share_en = quote(f"Mon Mela is looking for Campus Ambassadors at every college. Thought of you! {page}")
+    share_bn = quote(f"মনমেলা প্রতিটা কলেজে Campus Ambassador খুঁজছে। তোমার কথা মনে পড়ল! {page}")
+    share = both(
+        f'Know someone perfect for this? <a class="amb-share" href="https://wa.me/?text={share_en}" target="_blank" rel="noopener">Share on WhatsApp</a>',
+        f'এর জন্য একদম ঠিক কাউকে চেনেন? <a class="amb-share" href="https://wa.me/?text={share_bn}" target="_blank" rel="noopener">WhatsApp-এ শেয়ার করুন</a>')
 
     steps = steps_list([
-        ("Try the app before launch", "লঞ্চের আগেই অ্যাপ চালান",
-         "We add you to the test. Use it for a week and tell us what to fix.",
-         "আমরা আপনাকে টেস্টে যোগ করব। এক সপ্তাহ ব্যবহার করে বলুন কী ঠিক করা দরকার।"),
-        ("Plan two campus addas", "ক্যাম্পাসে দুটো আড্ডার পরিকল্পনা",
-         "A cha adda after class, a fest-prep meetup, a match screening: pick the date and place with us.",
-         "ক্লাসের পর চায়ের আড্ডা, ফেস্টের প্রস্তুতি, খেলা দেখা: তারিখ আর জায়গা আমাদের সঙ্গে ঠিক করুন।"),
-        ("Host them in launch week", "লঞ্চের সপ্তাহে আড্ডা বসান",
-         "Open them as Adda Tables in the app and welcome the people who join.",
-         "অ্যাপে আড্ডা টেবিল হিসেবে খুলুন, আর যাঁরা আসেন তাঁদের স্বাগত জানান।"),
-        ("Bring your people", "নিজের লোকেদের আনুন",
-         "From launch day, invite 10 classmates, and send us a short voice note each week.",
-         "লঞ্চের দিন থেকে ১০ জন সহপাঠীকে ডাকুন, আর প্রতি সপ্তাহে একটা ছোট ভয়েস নোট পাঠান।"),
+        ("Join and get the ✓", "যোগ দিন, ✓ পান",
+         "Install Mon Mela, finish your profile and take the quick selfie. Our team checks it and you get the ✓.",
+         "মনমেলা ইনস্টল করুন, প্রোফাইল শেষ করুন আর ছোট্ট সেলফিটা তুলুন। আমাদের টিম দেখে নিলেই ✓ পাবেন।"),
+        ("Share your invite link", "নিজের ইনভাইট লিংক শেয়ার করুন",
+         "In the app, open Me → Invite friends and share your link in your college WhatsApp groups and on your Insta story. "
+         "About 10 minutes a week.",
+         "অ্যাপে Me → Invite friends খুলে লিংকটা কলেজের WhatsApp গ্রুপ আর Insta story-তে শেয়ার করুন। "
+         "সপ্তাহে মোটে ১০ মিনিট।"),
+        ("Bonus: host one campus adda", "বোনাস: ক্যাম্পাসে একটা আড্ডা বসান",
+         "If you like, open an Adda Table for a cha adda after class or a fest-prep meetup, in a public place, "
+         "and welcome the people who join.",
+         "চাইলে ক্লাসের পর চায়ের আড্ডা বা ফেস্টের প্রস্তুতির জন্য একটা আড্ডা টেবিল খুলুন, খোলা জায়গায়, "
+         "আর যাঁরা আসেন তাঁদের স্বাগত জানান।"),
     ])
-    perks = [
-        ("award", "Founding Ambassador certificate", "ফাউন্ডিং অ্যাম্বাসাডর সার্টিফিকেট",
-         "Signed by the founder, plus a LinkedIn recommendation when you finish all four steps.",
-         "প্রতিষ্ঠাতার সই করা, আর চারটে ধাপ শেষ করলে LinkedIn-এ সুপারিশ।"),
-        ("star", "Your name on this page", "এই পেজে আপনার নাম",
-         "With your college, and a shout-out on our Instagram, if you agree.",
-         "কলেজের নাম সহ, আর আপনি রাজি থাকলে আমাদের Instagram-এ উল্লেখ।"),
-        ("spark", "Free premium for life", "সারাজীবন বিনামূল্যে প্রিমিয়াম",
-         "Whatever premium features come later, you never pay for them.",
-         "পরে যে প্রিমিয়াম ফিচারই আসুক, আপনাকে কখনও টাকা দিতে হবে না।"),
-        ("chat", "A real say in the app", "অ্যাপে আপনার কথার দাম",
-         "Talk to the founder directly, try new features first, and shape what we build.",
-         "সরাসরি প্রতিষ্ঠাতার সঙ্গে কথা বলুন, নতুন ফিচার সবার আগে চালান, আর ঠিক করুন আমরা কী বানাব।"),
-        ("people", "A path to City Lead", "সিটি লিড হওয়ার সুযোগ",
-         "After 30 days, the most active ambassador leads the next campuses in the city.",
-         "৩০ দিন পরে সবচেয়ে সক্রিয় অ্যাম্বাসাডর শহরের পরের ক্যাম্পাসগুলোর দায়িত্ব নেবেন।"),
+
+    # Rewards, in the order they come: a ladder.
+    ladder = [
+        ("Day 1", "প্রথম দিন", "🌱 Founding member badge", "🌱 ফাউন্ডিং মেম্বার ব্যাজ",
+         "On your Mon Mela profile as soon as you join the programme.",
+         "প্রোগ্রামে যোগ দিলেই আপনার মনমেলা প্রোফাইলে।"),
+        ("After 30 days", "৩০ দিন পরে", "Founding Ambassador certificate", "ফাউন্ডিং অ্যাম্বাসাডর সার্টিফিকেট",
+         "Signed by the founder. Good for your CV.",
+         "প্রতিষ্ঠাতার সই করা। আপনার CV-তে কাজে লাগবে।"),
+        ("Host an adda", "আড্ডা বসালে", "LinkedIn recommendation", "LinkedIn-এ সুপারিশ",
+         "From the founder, for the adda you hosted.",
+         "আপনার বসানো আড্ডার জন্য, প্রতিষ্ঠাতার কাছ থেকে।"),
+        ("Most active", "সবচেয়ে সক্রিয় হলে", "City Lead", "সিটি লিড",
+         "Lead the next campuses in your city, with your name and college on this page "
+         "and a shout-out on our Instagram, if you agree.",
+         "নিজের শহরের পরের ক্যাম্পাসগুলোর দায়িত্ব নিন। আপনি রাজি থাকলে এই পেজে কলেজের নাম সহ আপনার নাম, "
+         "আর আমাদের Instagram-এ উল্লেখ।"),
+        ("Always", "সবসময়", "Free premium for life, and a real say", "আজীবন ফ্রি প্রিমিয়াম, আর আপনার কথার দাম",
+         "Every premium feature we ever add stays free for you. Talk to the founder directly and try new features first.",
+         "ভবিষ্যতের সব প্রিমিয়াম ফিচার আপনার জন্য ফ্রি। সরাসরি প্রতিষ্ঠাতার সঙ্গে কথা বলুন, নতুন ফিচার সবার আগে চালান।"),
     ]
-    perks_html = "".join(f"<li>{icon(i)}<div><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></div></li>"
-                         for i, t_en, t_bn, d_en, d_bn in perks)
+    ladder_html = "".join(
+        f'<li><span class="amb-when">{both(w_en, w_bn)}</span><div><h3>{both(t_en, t_bn)}</h3><p>{both(d_en, d_bn)}</p></div></li>'
+        for w_en, w_bn, t_en, t_bn, d_en, d_bn in ladder)
 
     def bullets(items):
         return "<ul>" + "".join(f"<li>{both(en, bn)}</li>" for en, bn in items) + "</ul>"
 
     who = bullets([
         ("College students in West Bengal, 18 or older", "পশ্চিমবঙ্গের কলেজ পড়ুয়া, বয়স ১৮ বা তার বেশি"),
-        ("You already run or join things: a club, fest team, hostel group, sports team or quiz society",
-         "আপনি আগে থেকেই কিছু চালান বা তাতে আছেন: ক্লাব, ফেস্ট টিম, হস্টেলের দল, খেলার দল বা কুইজ সোসাইটি"),
+        ("In a few college groups: your class, hostel, club or fest team",
+         "কলেজের কয়েকটা গ্রুপে আছেন: ক্লাস, হস্টেল, ক্লাব বা ফেস্ট টিম"),
         ("An Android phone", "একটা অ্যান্ড্রয়েড ফোন"),
     ])
     know = bullets([
@@ -2223,17 +2240,35 @@ def ambassador():
          "আড্ডা হয় শুধু সবার জন্য খোলা জায়গায়, যেমন ক্যাফে, ক্যান্টিন আর খেলার মাঠ।"),
         ("We never ask you to add people to groups or to share anyone's number.",
          "আমরা কখনও কাউকে গ্রুপে যোগ করতে বা কারও নম্বর দিতে বলি না।"),
-        ("After you apply, we call you within a few days for a 10-minute chat.",
-         "আবেদনের পর কয়েক দিনের মধ্যে ১০ মিনিট কথা বলতে আমরা ফোন করব।"),
+        ("After you message us, we reply with the next steps.",
+         "মেসেজ করার পর আমরা পরের ধাপগুলো জানিয়ে দেব।"),
     ])
+
+    # A sample certificate with the badge, at the top (decorative).
+    cert = f"""<div class="amb-cert">
+      <div class="amb-cert-in">
+        <div class="amb-cert-brand">{LOGO}{both("Mon Mela", "মনমেলা")}</div>
+        <p class="amb-cert-k">{both("Certificate", "সার্টিফিকেট")}</p>
+        <p class="amb-cert-title">{both("Founding Ambassador", "ফাউন্ডিং অ্যাম্বাসাডর")}</p>
+        <p class="amb-cert-to">{both("awarded to", "প্রাপক")}</p>
+        <p class="amb-cert-name">{both("Your name", "আপনার নাম")}</p>
+        <p class="amb-cert-college">{both("Your college", "আপনার কলেজ")}</p>
+        <div class="amb-cert-foot">
+          <span class="amb-cert-sign"><svg viewBox="0 0 120 34"><path d="M4 26c10-14 18-20 22-16s-8 16-2 16 14-20 20-18-4 14 2 14 10-10 16-12 6 8 12 6 10-6 18-8 14 2 22-2"/></svg>
+            {both("Founder, Mon Mela", "প্রতিষ্ঠাতা, মনমেলা")}</span>
+          <span class="amb-cert-seal">{icon("award")}</span>
+        </div>
+      </div>
+      <span class="amb-badge">{both("🌱 Founding member", "🌱 ফাউন্ডিং মেম্বার")}</span>
+    </div>"""
 
     main = f"""  <section class="steps" aria-labelledby="do">
     <h2 id="do">{both("What you'll do", "আপনার কাজ")}</h2>
     {steps}
   </section>
-  <section class="perks" aria-labelledby="get">
+  <section class="perks amb-rewards" aria-labelledby="get">
     <h2 id="get">{both("What you get", "আপনি যা পাবেন")}</h2>
-    <ul>{perks_html}</ul>
+    <ol class="amb-ladder">{ladder_html}</ol>
   </section>
   <section class="fit">
     <div><h2>{both("Who can apply", "কারা আবেদন করতে পারেন")}</h2>{who}</div>
@@ -2242,27 +2277,26 @@ def ambassador():
   <section class="cta-band">
     {festoon()}
     <h2>{both("Your campus, your adda", "আপনার ক্যাম্পাস, আপনার আড্ডা")}</h2>
-    <p>{both("We're starting with a few colleges. Apply now to be one of the first.",
-             "আমরা কয়েকটা কলেজ দিয়ে শুরু করছি। প্রথম দিকের একজন হতে এখনই আবেদন করুন।")}</p>
-    <div class="actions">{apply_btn("btn-primary btn-big")}</div>
+    <p>{both("Every college can have ambassadors. Apply in a minute and start this week.",
+             "প্রতিটা কলেজেই অ্যাম্বাসাডর হতে পারে। এক মিনিটে আবেদন করুন, এই সপ্তাহেই শুরু করুন।")}</p>
+    <div class="actions">{apply_btn}</div>
+    <p class="amb-note">{how_to_apply}</p>
+    <p class="amb-note">{share}</p>
   </section>"""
 
     join_page("ambassador.html", "ambassador",
               ("Campus Ambassador programme | Mon Mela", "ক্যাম্পাস অ্যাম্বাসাডর প্রোগ্রাম | মনমেলা"),
-              "Become a Founding Ambassador of Mon Mela: plan small addas on your campus and lead the launch at your college.",
+              "Become a Founding Ambassador of Mon Mela: share the app at your college, about 10 minutes a week, "
+              "and get a certificate, a badge and free premium for life.",
               ("Bring adda back to your campus", "ক্যাম্পাসে আবার আড্ডা জমান",
-               "Become a Founding Ambassador of Mon Mela. Plan small addas with people from your college, "
-               "help shape the app before it opens to everyone, and lead its launch on your campus.",
-               "মনমেলার ফাউন্ডিং অ্যাম্বাসাডর হোন। কলেজের মানুষদের সঙ্গে ছোট ছোট আড্ডার পরিকল্পনা করুন, "
-               "সবার জন্য খোলার আগেই অ্যাপটা গড়তে সাহায্য করুন, আর নিজের ক্যাম্পাসে লঞ্চের নেতৃত্ব দিন।",
-               apply_btn("btn-primary btn-big"),
-               ("A 30-day volunteer pilot for college students aged 18 and over.",
-                "১৮ বা তার বেশি বয়সী কলেজ পড়ুয়াদের জন্য ৩০ দিনের স্বেচ্ছাসেবী পাইলট।")),
-              adda_card("back", "Fest-prep adda, campus lawn", "ফেস্টের প্রস্তুতি আড্ডা, ক্যাম্পাসের লন",
-                        "Friday, 4 pm", "শুক্রবার, বিকেল ৪টে", 3, 6, full=False)
-              + adda_card("front", "Cha after class, college canteen", "ক্লাসের পর চা, কলেজ ক্যান্টিন",
-                          "Wednesday, 5 pm", "বুধবার, বিকেল ৫টা", 3, 5,
-                          tag=("Campus adda", "ক্যাম্পাস আড্ডা")),
+               "Become a Founding Ambassador of Mon Mela. Share the app with your college in about 10 minutes a week, "
+               "and get a certificate for your CV, a badge on your profile and free premium for life.",
+               "মনমেলার ফাউন্ডিং অ্যাম্বাসাডর হোন। সপ্তাহে মোটে ১০ মিনিটে কলেজের সবার সঙ্গে অ্যাপটা শেয়ার করুন, "
+               "আর পান CV-র জন্য সার্টিফিকেট, প্রোফাইলে ব্যাজ আর আজীবন ফ্রি প্রিমিয়াম।",
+               apply_btn,
+               ("An unpaid 30-day volunteer role for college students aged 18 and over.",
+                "১৮ বা তার বেশি বয়সী কলেজ পড়ুয়াদের জন্য ৩০ দিনের অবৈতনিক স্বেচ্ছাসেবী ভূমিকা।")),
+              cert,
               main)
 
 
