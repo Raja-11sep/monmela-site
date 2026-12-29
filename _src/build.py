@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "27 December 2026"
-UPDATED_BN = "২৭ ডিসেম্বর ২০২৬"
+UPDATED_EN = "29 December 2026"
+UPDATED_BN = "২৯ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -458,6 +458,26 @@ HELP = [
         (("How do I hide myself from Top players?", "সেরা খেলোয়াড় তালিকা থেকে নিজেকে কীভাবে লুকোব?"),
          ("Open Top players from the Games tab and turn off Show me on Top players, at the bottom of the list. You're removed at once. Nobody can open your profile or message you from the list.",
           "খেলা ট্যাব থেকে সেরা খেলোয়াড় খুলুন, তালিকার একদম নিচে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করুন। সঙ্গে সঙ্গে সরে যাবেন। তালিকা থেকে কেউ আপনার প্রোফাইল খুলতে বা মেসেজ করতে পারেন না।")),
+    ]),
+    (("Learn", "শিখি"), [
+        (("What is the Learn tab?", "শিখি ট্যাব কী?"),
+         ("A few minutes of learning a day: Speed Maths and an English Word of the Day. It's open to everyone, even before photo verification.",
+          "রোজ কয়েক মিনিট শেখা: অঙ্কের দৌড় আর ইংরেজির আজকের শব্দ। সবার জন্য খোলা, ছবি যাচাইয়ের আগেও।")),
+        (("How does Speed Maths work?", "অঙ্কের দৌড় কীভাবে খেলে?"),
+         ("20 quick sums, adding and taking away, each with its own timer: 8 seconds at level 1 (7 + 5), 10 at level 2 (48 − 9), 15 at level 3 (63 + 28) and 20 at level 4 (245 − 87). Two right in a row takes you up a level; a miss takes you down one. A right answer scores the level (1 to 4), plus 1 if you answer within half the time. Miss one and you see the right answer and a quick tip.",
+          "২০টা ছোট যোগ-বিয়োগ, প্রতিটার নিজের সময়: লেভেল ১-এ ৮ সেকেন্ড (7 + 5), লেভেল ২-এ ১০ (48 − 9), লেভেল ৩-এ ১৫ (63 + 28) আর লেভেল ৪-এ ২০ (245 − 87)। পরপর ২টো ঠিক হলে লেভেল বাড়ে, ভুল হলে এক ধাপ কমে। ঠিক উত্তরে লেভেলের সমান পয়েন্ট (১ থেকে ৪), আর অর্ধেক সময়ের মধ্যে উত্তর দিলে আরও ১। ভুল হলে সঙ্গে সঙ্গে ঠিক উত্তর আর একটা ছোট টিপ দেখতে পান।")),
+        (("Why does only one round a day count?", "দিনে একটা রাউন্ডই কেন গোনা হয়?"),
+         ("So it's fair: everyone at the same level gets the same sums that day, and only your first round counts. Our server checks each answer and its time, so stay in the app until the end; a round left in the middle isn't counted. Practise as much as you like, with or without the timer, or race the computer. Practice is never sent to us.",
+          "যাতে সবার জন্য সমান হয়: একই দিনে একই লেভেলে সবাই একই অঙ্ক পান, আর শুধু প্রথম রাউন্ডটাই গোনা হয়। আমাদের সার্ভার প্রতিটা উত্তর আর তার সময় যাচাই করে, তাই শেষ না হওয়া পর্যন্ত অ্যাপে থাকুন; মাঝপথে ছেড়ে গেলে রাউন্ড গোনা হয় না। যত খুশি অনুশীলন করুন, সময় ধরে বা সময় ছাড়া, বা কম্পিউটারের সঙ্গে দৌড়ান। অনুশীলন কখনও আমাদের কাছে আসে না।")),
+        (("Who is on the Speed Maths leaderboard?", "অঙ্কের দৌড়ের তালিকায় কারা থাকেন?"),
+         ("Photo-verified members, for today and this week (this week adds up each day from Monday). It shows a first name with its first letter, never a photo, and nobody can open a profile from it. If you're not verified yet, you see where you would be. Turning off Show me on Top players (in the Games tab) hides you from this list too.",
+          "ছবি ভেরিফায়েড সদস্যরা, আজকের আর এই সপ্তাহের (সোমবার থেকে রোজের পয়েন্ট যোগ হয়)। তালিকায় থাকে নামের প্রথম অংশ আর তার প্রথম অক্ষর, কখনও ছবি নয়, আর সেখান থেকে কারও প্রোফাইল খোলা যায় না। ভেরিফায়েড না হলে দেখবেন আপনি কত নম্বরে থাকতেন। খেলা ট্যাবে \"সেরা খেলোয়াড় তালিকায় আমাকে দেখাও\" বন্ধ করলে এই তালিকা থেকেও সরে যাবেন।")),
+        (("How does the Word of the Day work?", "আজকের শব্দ কীভাবে কাজ করে?"),
+         ("Each day, one useful English word: how to say it (in Bengali letters), its meaning in Bengali and English, an example, and similar and opposite words. Then up to 4 quick questions on today's word and words from 1, 3 and 7 days before, so they stick. No timer and no scores.",
+          "রোজ একটা কাজের ইংরেজি শব্দ: কীভাবে বলবেন (বাংলা অক্ষরে), বাংলা আর ইংরেজিতে মানে, একটা উদাহরণ, আর একই রকম ও উল্টো শব্দ। তারপর আজকের শব্দ আর ১, ৩ ও ৭ দিন আগের শব্দ নিয়ে বড়জোর ৪টে ছোট প্রশ্ন, যাতে মনে থাকে। কোনো ঘড়ি নেই, কোনো স্কোর নেই।")),
+        (("What are My mistakes and the learning streak?", "আমার ভুল আর শেখার স্ট্রিক কী?"),
+         ("Sums and words you missed wait in My mistakes until you get them right. Your streak counts the days in a row you played the day's Speed Maths round or learnt the word; both on one day makes a full day ⭐. If you have a streak and haven't done anything by 8 pm, you get one reminder. Turn it off with Me, then Account, then Daily reminder.",
+          "যে অঙ্ক আর শব্দ ভুল হয়েছে, সেগুলো \"আমার ভুল\"-এ থাকে, যতক্ষণ না ঠিক করছেন। স্ট্রিক গোনে পরপর কত দিন সেদিনের অঙ্কের দৌড় খেলেছেন বা শব্দটা শিখেছেন; একই দিনে দুটোই হলে পুরো দিন ⭐। স্ট্রিক চলছে অথচ রাত ৮টা পর্যন্ত কিছু করেননি, তখন একটা রিমাইন্ডার আসে। বন্ধ করতে আমি → অ্যাকাউন্ট → রোজকার রিমাইন্ডার।")),
     ]),
     (("Mon Mela Community", "মনমেলা কমিউনিটি"), [
         (("What is the Mon Mela Community?", "মনমেলা কমিউনিটি কী?"),
@@ -1476,6 +1496,9 @@ def home_sage():
         nh_shot("nh-shot-mint", "Study partners", "পড়ার সঙ্গী",
                "Same exam, same subject: study together.",
                "একই পরীক্ষা, একই বিষয়: একসঙ্গে পড়ুন।", "img/app-looking-for.webp"),
+        nh_shot("nh-shot-lav", "Learn every day", "রোজ একটু শেখা",
+               "Speed Maths and an English word a day, a few minutes each. Open to everyone.",
+               "অঙ্কের দৌড় আর রোজ একটা ইংরেজি শব্দ, কয়েক মিনিটেই। সবার জন্য খোলা।", "img/app-learn.webp"),
     ])
     tags = [("Darjeeling", "দার্জিলিং"), ("Digha", "দিঘা"), ("Pandal hopping", "পুজোয় ঠাকুর দেখা"),
             ("Santiniketan", "শান্তিনিকেতন")]
@@ -1553,7 +1576,7 @@ def home_sage():
   <section class="nh-sec">
     <div class="nh-head">
       <h2>{both("Meet the way you like", "যেভাবে চান, সেভাবে আলাপ")}</h2>
-      <p>{both("Not just chat. Small addas, studying together, games and trips.", "শুধু চ্যাট নয়। ছোট আড্ডা, একসঙ্গে পড়া, খেলা আর ঘোরা।")}</p>
+      <p>{both("Not just chat. Small addas, studying together, games, learning and trips.", "শুধু চ্যাট নয়। ছোট আড্ডা, একসঙ্গে পড়া, খেলা, শেখা আর ঘোরা।")}</p>
     </div>
     <div class="nh-shots">{ways}</div>
     {travel}

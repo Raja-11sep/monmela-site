@@ -2077,7 +2077,7 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 /* ways to meet: three whole app screens side by side (Raja picked option B, 24 Dec); phones swipe */
 .nh-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; }
 .nh-head p { max-width: 36ch; margin: 0; color: var(--muted); font-size: 18px; }
-.nh-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.nh-shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }   /* 4 since Learn (29 Dec) */
 .nh-shot { display: flex; flex-direction: column; align-items: center; padding: 30px 26px; border-radius: 30px; text-align: center; }
 .nh main .nh-shot h3 { font-size: 26px; margin-bottom: 8px; }
 .nh-shot p { max-width: 28ch; margin: 0 0 26px; color: var(--ink); }
@@ -2086,6 +2086,7 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-shot-sun { background: var(--sun-soft); }
 .nh-shot-pink { background: var(--pink-soft); }
 .nh-shot-mint { background: var(--mint-soft); }
+.nh-shot-lav { background: var(--lav-soft); }
 .nh-trip { display: flex; align-items: center; gap: 30px; margin-top: 18px; padding: 30px; border-radius: 30px; background: var(--sky-soft); }
 .nh main .nh-trip h3 { font-size: 26px; }
 .nh-trip p { margin: 8px 0 0; }
@@ -2262,6 +2263,7 @@ h1 [lang="bn"], h2 [lang="bn"] { letter-spacing: 0; }
 .nh-shot-sun { background: #FFE08A; }
 .nh-shot-pink { background: #FFC6DE; }
 .nh-shot-mint { background: #B6EAD7; }
+.nh-shot-lav { background: var(--lav); }
 .nh-phone { box-shadow: 0 36px 70px -18px rgba(29, 42, 36, .55); }
 .nh-shot-phone { box-shadow: 0 30px 54px -20px rgba(29, 42, 36, .65); }
 /* Option B: teal phone frames, like the app icon */
