@@ -1416,7 +1416,7 @@ def home():
 # Real numbers only, from Play Console / Play listing / Supabase. Update them before a build.
 STAT_DOWNLOADS = 250      # Raja 24 Dec 2026
 SHOW_DOWNLOADS_FROM = 1000  # Raja 30 Dec 2026: hide the downloads number until Play shows 1,000+
-STAT_VERIFIED = 130       # photo-verified members, Raja 30 Dec 2026
+STAT_VERIFIED = 200       # photo-verified members, Raja 30 Dec 2026 (evening)
 STAT_RATING = "4.8"       # the average shown on the Play listing
 # Real Google Play reviews, word for word (Raja's screenshots, 24 Dec 2026). First name + initial only,
 # a letter circle instead of their photo. Add new ones the same way; never edit what people wrote.
