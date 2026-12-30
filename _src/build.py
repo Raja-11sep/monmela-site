@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "29 December 2026"
-UPDATED_BN = "২৯ ডিসেম্বর ২০২৬"
+UPDATED_EN = "30 December 2026"
+UPDATED_BN = "৩০ ডিসেম্বর ২০২৬"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -461,8 +461,8 @@ HELP = [
     ]),
     (("Learn", "শিখি"), [
         (("What is the Learn tab?", "শিখি ট্যাব কী?"),
-         ("A few minutes of learning a day: Speed Maths and an English Word of the Day. It's open to everyone, even before photo verification.",
-          "রোজ কয়েক মিনিট শেখা: অঙ্কের দৌড় আর ইংরেজির আজকের শব্দ। সবার জন্য খোলা, ছবি যাচাইয়ের আগেও।")),
+         ("A few minutes of learning a day: Speed Maths, an English Word of the Day, 10 Reasoning puzzles and a 10-question GK Quiz. It's open to everyone, even before photo verification.",
+          "রোজ কয়েক মিনিট শেখা: অঙ্কের দৌড়, ইংরেজির আজকের শব্দ, ১০টা রিজনিংয়ের ধাঁধা আর ১০ প্রশ্নের সাধারণ জ্ঞান। সবার জন্য খোলা, ছবি যাচাইয়ের আগেও।")),
         (("How does Speed Maths work?", "অঙ্কের দৌড় কীভাবে খেলে?"),
          ("20 quick sums, adding and taking away, each with its own timer: 8 seconds at level 1 (7 + 5), 10 at level 2 (48 − 9), 15 at level 3 (63 + 28) and 20 at level 4 (245 − 87). Two right in a row takes you up a level; a miss takes you down one. A right answer scores the level (1 to 4), plus 1 if you answer within half the time. Miss one and you see the right answer and a quick tip.",
           "২০টা ছোট যোগ-বিয়োগ, প্রতিটার নিজের সময়: লেভেল ১-এ ৮ সেকেন্ড (7 + 5), লেভেল ২-এ ১০ (48 − 9), লেভেল ৩-এ ১৫ (63 + 28) আর লেভেল ৪-এ ২০ (245 − 87)। পরপর ২টো ঠিক হলে লেভেল বাড়ে, ভুল হলে এক ধাপ কমে। ঠিক উত্তরে লেভেলের সমান পয়েন্ট (১ থেকে ৪), আর অর্ধেক সময়ের মধ্যে উত্তর দিলে আরও ১। ভুল হলে সঙ্গে সঙ্গে ঠিক উত্তর আর একটা ছোট টিপ দেখতে পান।")),
@@ -475,9 +475,12 @@ HELP = [
         (("How does the Word of the Day work?", "আজকের শব্দ কীভাবে কাজ করে?"),
          ("Each day, one useful English word: how to say it (in Bengali letters), its meaning in Bengali and English, an example, and similar and opposite words. Then up to 4 quick questions on today's word and words from 1, 3 and 7 days before, so they stick. No timer and no scores.",
           "রোজ একটা কাজের ইংরেজি শব্দ: কীভাবে বলবেন (বাংলা অক্ষরে), বাংলা আর ইংরেজিতে মানে, একটা উদাহরণ, আর একই রকম ও উল্টো শব্দ। তারপর আজকের শব্দ আর ১, ৩ ও ৭ দিন আগের শব্দ নিয়ে বড়জোর ৪টে ছোট প্রশ্ন, যাতে মনে থাকে। কোনো ঘড়ি নেই, কোনো স্কোর নেই।")),
+        (("How do Reasoning and the GK Quiz work?", "রিজনিং আর সাধারণ জ্ঞান কীভাবে কাজ করে?"),
+         ("Each day, 10 Reasoning puzzles (number series, codes and more) and 10 general knowledge questions, in English or Bengali, whichever language your app is in. Pick an answer and see a one-line reason why it's right. No timer and no leaderboard.",
+          "রোজ ১০টা রিজনিংয়ের ধাঁধা (সংখ্যার সারি, সংকেত আর আরও কিছু) আর সাধারণ জ্ঞানের ১০টা প্রশ্ন, অ্যাপ যে ভাষায় আছে সেই ভাষায়, বাংলা বা ইংরেজি। উত্তর বেছে নিন, এক লাইনে দেখুন কেন সেটা ঠিক। কোনো ঘড়ি নেই, কোনো তালিকা নেই।")),
         (("What are My mistakes and the learning streak?", "আমার ভুল আর শেখার স্ট্রিক কী?"),
-         ("Sums and words you missed wait in My mistakes until you get them right. Your streak counts the days in a row you played the day's Speed Maths round or learnt the word; both on one day makes a full day ⭐. If you have a streak and haven't done anything by 8 pm, you get one reminder. Turn it off with Me, then Account, then Daily reminder.",
-          "যে অঙ্ক আর শব্দ ভুল হয়েছে, সেগুলো \"আমার ভুল\"-এ থাকে, যতক্ষণ না ঠিক করছেন। স্ট্রিক গোনে পরপর কত দিন সেদিনের অঙ্কের দৌড় খেলেছেন বা শব্দটা শিখেছেন; একই দিনে দুটোই হলে পুরো দিন ⭐। স্ট্রিক চলছে অথচ রাত ৮টা পর্যন্ত কিছু করেননি, তখন একটা রিমাইন্ডার আসে। বন্ধ করতে আমি → অ্যাকাউন্ট → রোজকার রিমাইন্ডার।")),
+         ("Sums, words and questions you missed wait in My mistakes until you get them right. Your streak counts the days in a row you did at least one of the four tasks; all four on one day makes a full day ⭐. If you have a streak and haven't done anything by 8 pm, you get one reminder. Turn it off with Me, then Account, then Daily reminder.",
+          "যে অঙ্ক, শব্দ আর প্রশ্ন ভুল হয়েছে, সেগুলো \"আমার ভুল\"-এ থাকে, যতক্ষণ না ঠিক করছেন। স্ট্রিক গোনে পরপর কত দিন চারটে কাজের অন্তত একটা করেছেন; একই দিনে চারটেই হলে পুরো দিন ⭐। স্ট্রিক চলছে অথচ রাত ৮টা পর্যন্ত কিছু করেননি, তখন একটা রিমাইন্ডার আসে। বন্ধ করতে আমি → অ্যাকাউন্ট → রোজকার রিমাইন্ডার।")),
     ]),
     (("Mon Mela Community", "মনমেলা কমিউনিটি"), [
         (("What is the Mon Mela Community?", "মনমেলা কমিউনিটি কী?"),
@@ -1498,8 +1501,8 @@ def home_sage():
                "Same exam, same subject: study together.",
                "একই পরীক্ষা, একই বিষয়: একসঙ্গে পড়ুন।", "img/app-looking-for.webp"),
         nh_shot("nh-shot-lav", "Learn every day", "রোজ একটু শেখা",
-               "Speed Maths and an English word a day, a few minutes each. Open to everyone.",
-               "অঙ্কের দৌড় আর রোজ একটা ইংরেজি শব্দ, কয়েক মিনিটেই। সবার জন্য খোলা।", "img/app-learn.webp"),
+               "Speed Maths, an English word, puzzles and GK, a few minutes a day. Open to everyone.",
+               "অঙ্কের দৌড়, ইংরেজি শব্দ, রিজনিং আর সাধারণ জ্ঞান, রোজ কয়েক মিনিট। সবার জন্য খোলা।", "img/app-learn.webp"),
     ])
     tags = [("Darjeeling", "দার্জিলিং"), ("Digha", "দিঘা"), ("Pandal hopping", "পুজোয় ঠাকুর দেখা"),
             ("Santiniketan", "শান্তিনিকেতন")]
