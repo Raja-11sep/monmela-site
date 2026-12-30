@@ -44,6 +44,27 @@
       });
     }
 
+    // Two numbers only (downloads hidden): centre the row under the hero's Download button.
+    var row = document.querySelector('.nh-hero .nh-stats-2'), btn = document.querySelector('.nh-hero .nh-cta .nh-dl');
+    function centre() {
+      if (!row || !btn) return;
+      // Hold each number at its final width so the row doesn't shift while it counts.
+      nums.forEach(function (el) {
+        var now = el.textContent, to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0;
+        el.style.minWidth = '';
+        el.textContent = digits(dec ? to.toFixed(dec) : String(to));
+        el.style.minWidth = el.getBoundingClientRect().width + 'px';
+        el.textContent = now;
+      });
+      row.style.setProperty('--under-dl', '0px');
+      var b = btn.getBoundingClientRect(), r = row.getBoundingClientRect();
+      row.style.setProperty('--under-dl', Math.round((b.left + b.width / 2) - (r.left + r.width / 2)) + 'px');
+    }
+    centre();
+    window.addEventListener('resize', centre);
+    window.addEventListener('load', centre);   // after the web fonts, which change both widths
+    new MutationObserver(centre).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+
     var bar = document.querySelector('.sticky-dl'), hero = document.querySelector('.nh-hero'),
         foot = document.querySelector('.site-foot');
     if (!bar || !hero || !foot || !('IntersectionObserver' in window)) return;
