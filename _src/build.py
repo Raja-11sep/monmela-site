@@ -1413,7 +1413,7 @@ def home():
 # Real numbers only, from Play Console / Play listing / Supabase. Update them before a build.
 STAT_DOWNLOADS = 250      # Raja 24 Dec 2026
 SHOW_DOWNLOADS_FROM = 1000  # Raja 30 Dec 2026: hide the downloads number until Play shows 1,000+
-STAT_VERIFIED = 120       # photo-verified members, Raja 24 Dec 2026
+STAT_VERIFIED = 130       # photo-verified members, Raja 30 Dec 2026
 STAT_RATING = "4.8"       # the average shown on the Play listing
 # Real Google Play reviews, word for word (Raja's screenshots, 24 Dec 2026). First name + initial only,
 # a letter circle instead of their photo. Add new ones the same way; never edit what people wrote.
@@ -1555,7 +1555,7 @@ def home_sage():
 <body class="nh">
 {header(on_home=True)}
 <main>
-  <section class="nh-hero">
+  <section class="nh-hero{"" if STAT_DOWNLOADS >= SHOW_DOWNLOADS_FROM else " nh-hero-2"}">
     <div class="nh-hero-text">
       <h1>{both('Make real friends<br class="nh-br"> in Bengal.', 'বাংলায় নতুন বন্ধু,<br class="nh-br"> সত্যিকারের।')}</h1>
       <p class="nh-sub">{both("Adda, study partners and travel buddies. Play online games with verified people near you.",
@@ -1570,7 +1570,7 @@ def home_sage():
     <div class="nh-stats{"" if STAT_DOWNLOADS >= SHOW_DOWNLOADS_FROM else " nh-stats-2"}">
       {f'<div><b>{count(STAT_DOWNLOADS)}<i>+</i></b>{both("downloads", "ডাউনলোড")}</div>' if STAT_DOWNLOADS >= SHOW_DOWNLOADS_FROM else ""}
       <div><b>{count(STAT_VERIFIED)}<i>+</i></b>{both("verified members", "যাচাই করা সদস্য")}</div>
-      <div><b>{both(STAT_RATING, bn_num(STAT_RATING))}<em>★</em></b>{both("on Google Play", "Google Play-তে")}</div>
+      <div><b>{count(STAT_RATING, 1)}<em>★</em></b>{both("on Google Play", "Google Play-তে")}</div>
     </div>
   </section>
 

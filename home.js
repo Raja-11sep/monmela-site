@@ -1,6 +1,6 @@
-// Home page (Sage, Dec 2026): downloads and verified members count up from 1 to the final number
-// (2.5 s), stay there 3 s, then start again, for as long as they are on screen (the 4.8 rating stays
-// still). Off-screen, in a hidden tab or with reduced motion they simply show the final number.
+// Home page (Sage, Dec 2026): the hero numbers (verified members, the rating, and downloads once
+// shown) count up from 0 to the final number (2.5 s), stay there 3 s, then start again, for as long
+// as they are on screen (Raja 30 Dec). Off-screen, in a hidden tab or with reduced motion they simply show the final number.
 // Bengali digits when the page is in Bengali. The phone Download bar shows once the top
 // section has scrolled away and hides at the footer.
 (function () {
@@ -17,7 +17,7 @@
     function show(k) {
       nums.forEach(function (el) {
         var to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0;
-        var v = k >= 1 ? to : 1 + (to - 1) * (1 - Math.pow(1 - k, 2));   // gentle slow-down near the end
+        var v = k >= 1 ? to : to * (1 - Math.pow(1 - k, 2));   // from 0, gentle slow-down near the end
         el.textContent = digits(dec ? v.toFixed(dec) : String(k >= 1 ? to : Math.floor(v)));
       });
     }
