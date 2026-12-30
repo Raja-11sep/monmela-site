@@ -1555,7 +1555,7 @@ def home_sage():
 <body class="nh">
 {header(on_home=True)}
 <main>
-  <section class="nh-hero{"" if STAT_DOWNLOADS >= SHOW_DOWNLOADS_FROM else " nh-hero-2"}">
+  <section class="nh-hero">
     <div class="nh-hero-text">
       <h1>{both('Make real friends<br class="nh-br"> in Bengal.', 'বাংলায় নতুন বন্ধু,<br class="nh-br"> সত্যিকারের।')}</h1>
       <p class="nh-sub">{both("Adda, study partners and travel buddies. Play online games with verified people near you.",
