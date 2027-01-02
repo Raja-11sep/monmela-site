@@ -19,8 +19,8 @@ SITE = "https://monmela.in"
 # Mon Mela is the brand for good (20 Nov 2026), so Google may list every page again.
 # True = a "noindex" tag on every page and no sitemap (asks Google to drop the site).
 NOINDEX = False
-UPDATED_EN = "30 December 2026"
-UPDATED_BN = "৩০ ডিসেম্বর ২০২৬"
+UPDATED_EN = "2 January 2027"
+UPDATED_BN = "২ জানুয়ারি ২০২৭"
 EMAIL = "monmela.team@gmail.com"
 
 # Android app download (monmela.in/download).
@@ -420,11 +420,11 @@ HELP = [
     ]),
     (("Games and Top players", "খেলা আর সেরা খেলোয়াড়"), [
         (("What is Teer?", "তীর কী?"),
-         ("A puzzle you play on your own, in the Games tab. Tap an arrow and it flies off the board if nothing is in its way; clear the board to win. There's a new daily puzzle for all of Bengal each day, and endless levels.",
-          "খেলা ট্যাবে একা খেলার একটা ধাঁধা। কোনো তীরে ট্যাপ করুন, সামনে কিছু না থাকলে সেটা বোর্ড থেকে উড়ে যাবে; বোর্ড ফাঁকা করলেই জিত। রোজ সারা বাংলার জন্য একটা নতুন ধাঁধা, আর অগুনতি লেভেল।")),
+         ("A puzzle you play on your own, in the Games tab. Tap an arrow and it slides out along its line if nothing is in its way; clear the board to win. You have 3 hearts ❤️: a blocked tap costs one, and when all 3 are gone the board starts again. Each level gives you 2 hints. There's a new daily puzzle for all of Bengal each day, and endless levels.",
+          "খেলা ট্যাবে একা খেলার একটা ধাঁধা। কোনো তীরে ট্যাপ করুন, সামনে কিছু না থাকলে সেটা নিজের রেখা ধরে বোর্ড থেকে বেরিয়ে যাবে; বোর্ড ফাঁকা করলেই জিত। আপনার ৩টে ❤️: আটকে থাকা তীরে ট্যাপ করলে একটা যায়, তিনটেই গেলে বোর্ড আবার শুরু থেকে। প্রতি লেভেলে ২টো হিন্ট। রোজ সারা বাংলার জন্য একটা নতুন ধাঁধা, আর অগুনতি লেভেল।")),
         (("How does the daily Teer ranking work?", "রোজের তীরের তালিকা কীভাবে চলে?"),
-         ("Your first finish of the day counts. A wrong tap adds 5 seconds and a hint 10. Teer today, also a tab in Top players, lists the fastest photo-verified players who are on Top players, with first names only.",
-          "দিনে প্রথমবার শেষ করাটাই ধরা হয়। ভুল ট্যাপে ৫ সেকেন্ড আর হিন্টে ১০ সেকেন্ড যোগ হয়। \"আজকের তীর\" (সেরা খেলোয়াড়ের একটা ট্যাবও) তালিকায় থাকেন সবচেয়ে দ্রুত ছবি ভেরিফায়েড খেলোয়াড়রা, যাঁরা সেরা খেলোয়াড় তালিকায় আছেন, শুধু নামের প্রথম অংশ সহ।")),
+         ("Your first finish of the day counts. A wrong tap adds 10 seconds, and so does a hint. If your hearts run out, the board starts again and your clock keeps running. Teer today, also a tab in Top players, lists the fastest photo-verified players who are on Top players, with first names only.",
+          "দিনে প্রথমবার শেষ করাটাই ধরা হয়। ভুল ট্যাপে ১০ সেকেন্ড যোগ হয়, হিন্টেও ১০ সেকেন্ড। ❤️ শেষ হলে বোর্ড আবার শুরু থেকে, ঘড়ি চলতেই থাকে। \"আজকের তীর\" (সেরা খেলোয়াড়ের একটা ট্যাবও) তালিকায় থাকেন সবচেয়ে দ্রুত ছবি ভেরিফায়েড খেলোয়াড়রা, যাঁরা সেরা খেলোয়াড় তালিকায় আছেন, শুধু নামের প্রথম অংশ সহ।")),
         (("How do I play a game?", "খেলা কীভাবে খেলব?"),
          ("Open a chat with a friend and tap the game button, or start one from the Games tab. You can play Ludo, Tic-Tac-Toe, Connect 4, Dots & Boxes, Penalty Shootout, Hand Cricket and Stone Paper, and play any of them against the computer to practise. Your friend accepts the invite, then you go first. In an adda's group chat, tap 🎲 to play Ludo with people at the table. Everyone playing needs to be photo verified. Teer you can play on your own, verified or not.",
           "বন্ধুর সঙ্গে চ্যাট খুলে খেলার বোতামে ট্যাপ করুন, বা খেলা ট্যাব থেকে শুরু করুন। লুডো, কাটাকুটি, চার মেলাও, বিন্দু-ঘর, পেনাল্টি শুটআউট, হ্যান্ড ক্রিকেট আর পাথর কাগজ খেলা যায়, আর অভ্যাসের জন্য যেকোনোটা কম্পিউটারের সঙ্গেও। বন্ধু আমন্ত্রণে রাজি হলে প্রথম চাল আপনার। আড্ডার গ্রুপ চ্যাটে 🎲-এ ট্যাপ করে টেবিলের লোকেদের সঙ্গে লুডো খেলুন। যাঁরা খেলবেন সবার ছবি ভেরিফায়েড হতে হবে। তীর একাই খেলা যায়, ভেরিফায়েড হোন বা না হোন।")),
@@ -450,8 +450,8 @@ HELP = [
          ("When you win a game with a friend, tap Share your win at the end. Mon Mela makes a picture for a Story or a post, with your photo, the score and your friend's first name only. It's made on your phone and goes only where you send it.",
           "বন্ধুর সঙ্গে খেলায় জিতলে শেষে \"জয়টা শেয়ার করুন\"-এ ট্যাপ করুন। মনমেলা স্টোরি বা পোস্টের জন্য একটা ছবি বানিয়ে দেয়, তাতে থাকে আপনার ছবি, স্কোর আর বন্ধুর নামের শুধু প্রথম অংশ। ছবিটা আপনার ফোনেই তৈরি হয়, আর শুধু আপনি যেখানে পাঠান সেখানেই যায়।")),
         (("What is the Sunday Teer hour?", "রবিবারের তীর-ঘণ্টা কী?"),
-         ("Every Sunday from 8 to 9 pm, everyone gets the same bigger Teer puzzle, with one try each. The clock starts when you tap Start and keeps running even if you leave; a wrong tap adds 5 seconds and a hint 10. The fastest player wins the 🏹 Teer champion badge for a week, announced in the Community just after 9 pm. It's for photo-verified members.",
-          "প্রতি রবিবার রাত ৮টা থেকে ৯টা সবাই একই বড় তীরের ধাঁধা পান, প্রত্যেকে একবারই সুযোগ। \"শুরু করুন\"-এ ট্যাপ করলে ঘড়ি চালু হয়, বেরিয়ে গেলেও চলতে থাকে; ভুল ট্যাপে ৫ সেকেন্ড আর হিন্টে ১০ সেকেন্ড যোগ হয়। সবচেয়ে দ্রুত যিনি, তিনি এক সপ্তাহের জন্য 🏹 তীর চ্যাম্পিয়ন ব্যাজ পান, রাত ৯টার একটু পরে কমিউনিটিতে জানানো হয়। শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")),
+         ("Every Sunday from 8 to 9 pm, everyone gets the same bigger Teer puzzle, with one try each. The clock starts when you tap Start and keeps running even if you leave; a wrong tap adds 10 seconds, and so does a hint. The fastest player wins the 🏹 Teer champion badge for a week, announced in the Community just after 9 pm. It's for photo-verified members.",
+          "প্রতি রবিবার রাত ৮টা থেকে ৯টা সবাই একই বড় তীরের ধাঁধা পান, প্রত্যেকে একবারই সুযোগ। \"শুরু করুন\"-এ ট্যাপ করলে ঘড়ি চালু হয়, বেরিয়ে গেলেও চলতে থাকে; ভুল ট্যাপে ১০ সেকেন্ড যোগ হয়, হিন্টেও ১০ সেকেন্ড। সবচেয়ে দ্রুত যিনি, তিনি এক সপ্তাহের জন্য 🏹 তীর চ্যাম্পিয়ন ব্যাজ পান, রাত ৯টার একটু পরে কমিউনিটিতে জানানো হয়। শুধু ছবি ভেরিফায়েড সদস্যদের জন্য।")),
         (("Can I get a Teer reminder?", "তীরের রিমাইন্ডার পাওয়া যায়?"),
          ("Yes, if you've played Teer in the last 2 weeks. At about 7:30 pm, only on days you haven't solved it, you get one reminder. Turn it off in Me, then Account, then Teer reminder.",
           "হ্যাঁ, গত ২ সপ্তাহে তীর খেলে থাকলে। সন্ধে ৭:৩০ নাগাদ, শুধু যেদিন তীর মেলাননি, একটা রিমাইন্ডার আসে। বন্ধ করতে আমি → অ্যাকাউন্ট → তীর রিমাইন্ডার।")),
